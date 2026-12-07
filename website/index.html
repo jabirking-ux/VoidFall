@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOIDFALL — 2D Survival Action Roguelike</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="../assets/svg/ui/title_emblem.svg" alt="VOIDFALL" width="24" height="24" class="pixel-art">
+        <span>VOIDFALL</span>
+      </a>
+      <nav class="nav">
+        <a href="#roster">Roster</a>
+        <a href="#arsenal">Arsenal</a>
+        <a href="#architecture">Tech</a>
+        <a href="https://github.com/jabirking-ux/VoidFall" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">GODOT 4.7.2 + RUST GDEXTENSION // v0.1.0</p>
+        <h1>Survive the rift. Build broken synergies.</h1>
+        <p class="lead">
+          VOIDFALL is an original 2D top-down survival action roguelike. Fight through
+          hundreds of enemies, evolve weapons mid-run, and defeat multi-phase bosses
+          across procedurally generated arenas.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/jabirking-ux/VoidFall" target="_blank" rel="noopener">View Source on GitHub</a>
+          <a class="btn btn-secondary" href="#architecture">Build &amp; Run</a>
+        </div>
+        <dl class="metrics">
+          <div>
+            <dt>Simulation Step</dt>
+            <dd>140 µs <small>(400 enemies + 1,000 projectiles)</small></dd>
+          </div>
+          <div>
+            <dt>Handcrafted Art</dt>
+            <dd>90 SVGs <small>(strict palette, crispEdges)</small></dd>
+          </div>
+          <div>
+            <dt>Test Suite</dt>
+            <dd>45 / 45 <small>Godot + 21 Rust</small></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="hero-stage">
+        <div class="stage-frame">
+          <div class="stage-header">
+            <span>ARENA PREVIEW // 480×270</span>
+            <span>60 FPS TARGET</span>
+          </div>
+          <div class="stage-canvas">
+            <img src="../assets/svg/characters/vael_idle_0.svg" alt="Vael" width="64" height="64" class="pixel-art sprite-vael">
+            <img src="../assets/svg/enemies/void_mite_walk_0.svg" alt="Void Mite" width="40" height="40" class="pixel-art sprite-e1">
+            <img src="../assets/svg/enemies/dread_knight_walk_0.svg" alt="Dread Knight" width="72" height="72" class="pixel-art sprite-e2">
+            <img src="../assets/svg/bosses/archon_of_ashes_attack_0.svg" alt="Archon of Ashes" width="96" height="96" class="pixel-art sprite-boss">
+          </div>
+          <div class="stage-footer">
+            <span>WASD Move</span>
+            <span>SPACE Active Ability</span>
+            <span>ESC Pause</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roster" class="section container">
+      <div class="section-head">
+        <h2>Playable Roster</h2>
+        <p>Three distinct classes with unique starting weapons and active abilities.</p>
+      </div>
+      <div id="roster-grid" class="roster-grid"></div>
+    </section>
+
+    <section id="arsenal" class="section container">
+      <div class="section-head">
+        <h2>Weapons &amp; Evolutions</h2>
+        <p>Pair Lv 5 weapons with matching passives to unlock evolved forms.</p>
+      </div>
+      <div id="arsenal-grid" class="arsenal-grid"></div>
+    </section>
+
+    <section id="architecture" class="section container">
+      <div class="section-head">
+        <h2>Architecture &amp; Build</h2>
+        <p>GDScript handles scenes, UI, and audio; Rust handles spatial hashing and batched simulation.</p>
+      </div>
+      <div class="tech-split">
+        <div class="tech-box">
+          <h3>Rust Core (<code>VoidfallSim</code>)</h3>
+          <ul>
+            <li>Uniform 2D spatial hash grid (<code>spatial.rs</code>)</li>
+            <li>Batched enemy steering &amp; separation (<code>ai.rs</code>)</li>
+            <li>Homing &amp; pierce-tracked projectiles (<code>projectiles.rs</code>)</li>
+            <li>Seeded procedural biome generator (<code>procedural.rs</code>)</li>
+          </ul>
+        </div>
+        <div class="tech-box">
+          <h3>Local Build</h3>
+          <pre><code>git clone https://github.com/jabirking-ux/VoidFall.git
+cd VoidFall
+.\tools\build\build_all.ps1
+godot --path .</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>VOIDFALL — MIT License</span>
+    <span>Built with Godot 4.7.2 &amp; godot-rust</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
