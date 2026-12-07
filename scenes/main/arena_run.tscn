@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/arena_manager.gd" id="1_arena"]
+[ext_resource type="Script" path="res://scripts/systems/sim_bridge.gd" id="2_sim"]
+[ext_resource type="Script" path="res://scripts/systems/pickup_manager.gd" id="3_pickup"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_manager.gd" id="4_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_manager.gd" id="5_weapon"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+
+[node name="ArenaRun" type="Node2D"]
+script = ExtResource("1_arena")
+
+[node name="SimBridge" type="Node" parent="."]
+script = ExtResource("2_sim")
+
+[node name="EnvironmentLayer" type="Node2D" parent="."]
+
+[node name="PickupManager" type="Node2D" parent="."]
+script = ExtResource("3_pickup")
+
+[node name="WeaponManager" type="Node2D" parent="."]
+script = ExtResource("5_weapon")
+
+[node name="EnemyManager" type="Node2D" parent="."]
+script = ExtResource("4_enemy")
+
+[node name="Player" parent="." instance=ExtResource("6_player")]
+position = Vector2(800, 800)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+process_mode = 3

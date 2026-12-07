@@ -1,0 +1,99 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/progression_menu.gd" id="1_progression"]
+
+[node name="ProgressionMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_progression")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0470588, 0.101961, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="Button" parent="Margin/RootVBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 18)
+layout_mode = 2
+text = "Back"
+
+[node name="HeaderLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ARMORY & ARCHIVES"
+
+[node name="ShardsLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0 SHARDS"
+horizontal_alignment = 2
+
+[node name="Tabs" type="TabContainer" parent="Margin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Meta-Upgrades" type="ScrollContainer" parent="Margin/RootVBox/Tabs"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MetaUpgradesList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Meta-Upgrades"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Lifetime Stats" type="MarginContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+metadata/_tab_index = 1
+
+[node name="StatsList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Lifetime Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Achievements" type="ScrollContainer" parent="Margin/RootVBox/Tabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="AchievementsList" type="VBoxContainer" parent="Margin/RootVBox/Tabs/Achievements"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4

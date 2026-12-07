@@ -1,0 +1,179 @@
+extends CanvasLayer
+## In-game HUD for VOIDFALL (480x270).
+
+@onready var _root: Control = $Root
+@onready var _xp_bar: ProgressBar = %XPBar
+@onready var _level_label: Label = %LevelLabel
+@onready var _hp_bar: ProgressBar = %HPBar
+@onready var _hp_label: Label = %HPLabel
+@onready var _ability_bar: ProgressBar = %AbilityBar
+@onready var _ability_label: Label = %AbilityLabel
+@onready var _timer_label: Label = %TimerLabel
+@onready var _kills_label: Label = %KillsLabel
+@onready var _shards_label: Label = %ShardsLabel
+@onready var _weapon_slots: HBoxContainer = %WeaponSlots
+@onready var _passive_slots: HBoxContainer = %PassiveSlots
+@onready var _boss_panel: PanelContainer = %BossPanel
+@onready var _boss_name_label: Label = %BossNameLabel
+@onready var _boss_hp_bar: ProgressBar = %BossHPBar
+
+
+func _ready() -> void:
+	_root.theme = UITheme.get_theme()
+	_setup_bar_styles()
+
+	_boss_panel.visible = false
+	_level_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
+	_hp_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
+	_ability_label.add_theme_font_size_override("font_size", 6)
+	_timer_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_LG)
+	_kills_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
+	_shards_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
+	_shards_label.add_theme_color_override("font_color", UITheme.color("gold_bright", Color("#f4c430")))
+	_boss_name_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
+	_boss_name_label.add_theme_color_override("font_color", UITheme.color("crimson_glow", Color("#ff8fa3")))
+
+	GameState.hp_changed.connect(_on_hp_changed)
+	GameState.xp_changed.connect(_on_xp_changed)
+	GameState.level_up_triggered.connect(_on_level_up)
+	GameState.boss_spawned.connect(_on_boss_spawned)
+	GameState.boss_hp_changed.connect(_on_boss_hp_changed)
+	GameState.boss_defeated.connect(_on_boss_defeated)
+	GameState.ability_cooldown_changed.connect(_on_ability_cooldown_changed)
+	GameState.inventory_changed.connect(_on_inventory_changed)
+
+	_on_xp_changed(GameState.player_xp, GameState.next_xp_threshold, GameState.player_level)
+	_on_ability_cooldown_changed(0.0, 1.0)
+	_refresh_starting_weapon()
+
+
+func _process(_delta: float) -> void:
+	_timer_label.text = UITheme.format_time(GameState.run_elapsed)
+	_kills_label.text = "KILLS: %d" % GameState.run_kills
+	_shards_label.text = "SHARDS: %d" % GameState.run_shards_earned
+
+
+func _setup_bar_styles() -> void:
+	var bg_dark := UITheme.color("ui_bg_dark", Color("#0f0c1a"))
+	var border := UITheme.color("ui_border", Color("#4a3b75"))
+
+	_xp_bar.add_theme_stylebox_override("background", UITheme.make_panel_style(bg_dark, border, 1, 0, 0))
+	_xp_bar.add_theme_stylebox_override("fill", UITheme.make_panel_style(UITheme.color("astral_bright", Color("#4cc9f0")), border, 0, 0, 0))
+
+	_hp_bar.add_theme_stylebox_override("background", UITheme.make_panel_style(bg_dark, border, 1, 0, 0))
+	_hp_bar.add_theme_stylebox_override("fill", UITheme.make_panel_style(UITheme.color("crimson_bright", Color("#f7254e")), border, 0, 0, 0))
+
+	_ability_bar.add_theme_stylebox_override("background", UITheme.make_panel_style(bg_dark, border, 1, 0, 0))
+	_ability_bar.add_theme_stylebox_override("fill", UITheme.make_panel_style(UITheme.color("void_bright", Color("#9d4edd")), border, 0, 0, 0))
+
+	_boss_hp_bar.add_theme_stylebox_override("background", UITheme.make_panel_style(bg_dark, border, 1, 0, 0))
+	_boss_hp_bar.add_theme_stylebox_override("fill", UITheme.make_panel_style(UITheme.color("crimson_mid", Color("#a41623")), border, 0, 0, 0))
+
+
+func _on_hp_changed(current: float, max_hp: float) -> void:
+	_hp_bar.max_value = maxf(1.0, max_hp)
+	_hp_bar.value = clampf(current, 0.0, max_hp)
+	_hp_label.text = "%d / %d" % [ceili(maxf(0.0, current)), ceili(max_hp)]
+
+
+func _on_xp_changed(xp: int, next_threshold: int, level: int) -> void:
+	_xp_bar.max_value = maxf(1.0, float(next_threshold))
+	_xp_bar.value = clampf(float(xp), 0.0, float(next_threshold))
+	_level_label.text = "LV %d" % level
+
+
+func _on_level_up(new_level: int) -> void:
+	_level_label.text = "LV %d" % new_level
+
+
+func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
+	_boss_name_label.text = boss_name.to_upper()
+	_boss_hp_bar.max_value = maxf(1.0, max_hp)
+	_boss_hp_bar.value = max_hp
+	_boss_panel.visible = true
+
+
+func _on_boss_hp_changed(current: float, max_hp: float) -> void:
+	_boss_hp_bar.max_value = maxf(1.0, max_hp)
+	_boss_hp_bar.value = clampf(current, 0.0, max_hp)
+
+
+func _on_boss_defeated(_boss_name: String) -> void:
+	_boss_panel.visible = false
+
+
+func _on_ability_cooldown_changed(remaining: float, total: float) -> void:
+	var char_cfg: Dictionary = DataRegistry.characters.get(GameState.selected_character_id, {})
+	var ability_name: String = char_cfg.get("active_ability", {}).get("name", "Ability")
+	if remaining <= 0.01 or total <= 0.0:
+		_ability_bar.max_value = 1.0
+		_ability_bar.value = 1.0
+		_ability_label.text = "[SPC] %s: READY" % ability_name
+	else:
+		_ability_bar.max_value = total
+		_ability_bar.value = clampf(total - remaining, 0.0, total)
+		_ability_label.text = "[SPC] %s: %.1fs" % [ability_name, remaining]
+
+
+func _refresh_starting_weapon() -> void:
+	var char_cfg: Dictionary = DataRegistry.characters.get(GameState.selected_character_id, {})
+	var start_w: String = char_cfg.get("starting_weapon", "")
+	if start_w != "":
+		set_inventory([{"id": start_w, "level": 1}], [])
+
+
+func _on_inventory_changed() -> void:
+	if GameState.has_meta("weapons") or GameState.has_meta("passives"):
+		set_inventory(GameState.get_meta("weapons", []), GameState.get_meta("passives", []))
+
+
+func set_inventory(weapons: Array, passives: Array) -> void:
+	_populate_slots(_weapon_slots, weapons, true)
+	_populate_slots(_passive_slots, passives, false)
+
+
+func _populate_slots(container: HBoxContainer, items: Array, is_weapon: bool) -> void:
+	for child in container.get_children():
+		child.queue_free()
+
+	for entry in items:
+		var item_id := ""
+		var level := 1
+		var evolved := false
+		if entry is String:
+			item_id = entry
+		elif entry is Dictionary:
+			item_id = str(entry.get("id", ""))
+			level = int(entry.get("level", 1))
+			evolved = bool(entry.get("evolved", false))
+
+		var cfg: Dictionary = {}
+		if is_weapon:
+			cfg = DataRegistry.evolutions.get(item_id, DataRegistry.weapons.get(item_id, {}))
+		else:
+			cfg = DataRegistry.passives.get(item_id, {})
+
+		var slot := PanelContainer.new()
+		slot.custom_minimum_size = Vector2(16, 16)
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var border_col := UITheme.color("gold_bright", Color("#f4c430")) if evolved else UITheme.color("ui_border", Color("#4a3b75"))
+		slot.add_theme_stylebox_override("panel", UITheme.make_panel_style(UITheme.color("ui_bg_dark", Color("#0f0c1a")), border_col, 1, 1, 1))
+
+		var icon := TextureRect.new()
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.texture = UITheme.load_svg_texture(cfg.get("icon", ""))
+		slot.add_child(icon)
+
+		var lvl_lbl := Label.new()
+		lvl_lbl.text = "E" if evolved else str(level)
+		lvl_lbl.add_theme_font_size_override("font_size", 6)
+		lvl_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		lvl_lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		lvl_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if evolved:
+			lvl_lbl.add_theme_color_override("font_color", UITheme.color("gold_bright", Color("#f4c430")))
+		slot.add_child(lvl_lbl)
+
+		container.add_child(slot)

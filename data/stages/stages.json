@@ -1,0 +1,37 @@
+{
+  "stages": [
+    {
+      "id": "forgotten_forest",
+      "name": "Forgotten Forest",
+      "description": "Overgrown ancient woods tainted by encroaching void rifts.",
+      "biome_palette": "forest",
+      "duration_sec": 600.0,
+      "unlocked_by_default": true,
+      "ground_tile": "res://assets/svg/environment/forest_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/forest_tree.svg",
+      "hazard_sprite": "res://assets/svg/environment/void_bramble.svg"
+    },
+    {
+      "id": "ancient_ruins",
+      "name": "Ancient Ruins",
+      "description": "Shattered obsidian courtyards where forgotten runes still pulse.",
+      "biome_palette": "ruins",
+      "duration_sec": 600.0,
+      "unlocked_by_default": true,
+      "ground_tile": "res://assets/svg/environment/ruins_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/ruins_pillar.svg",
+      "hazard_sprite": "res://assets/svg/environment/void_rift_hazard.svg"
+    },
+    {
+      "id": "volcanic_wasteland",
+      "name": "Volcanic Wasteland",
+      "description": "Scorched basalt crags and magma fissures beneath an ash sky.",
+      "biome_palette": "volcanic",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/volcanic_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/volcanic_crag.svg",
+      "hazard_sprite": "res://assets/svg/environment/magma_vent.svg"
+    }
+  ]
+}

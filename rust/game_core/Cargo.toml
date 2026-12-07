@@ -1,0 +1,11 @@
+[package]
+name = "game_core"
+version = "0.1.0"
+edition = "2021"
+description = "VOIDFALL high-performance simulation core (Godot 4 GDExtension)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+godot = { version = "0.5.6", features = ["api-4-2"] }

@@ -1,0 +1,257 @@
+class_name ArenaManager
+extends Node2D
+## Orchestrates the 1600x1600 procedural arena, boundary walls, hazards,
+## gameplay managers, and UI modal connections.
+
+const ARENA_WIDTH := 1600.0
+const ARENA_HEIGHT := 1600.0
+const TILE_SIZE := 16
+const TILES_X := 100
+const TILES_Y := 100
+
+@onready var sim_bridge: SimBridge = $SimBridge
+@onready var environment_layer: Node2D = $EnvironmentLayer
+@onready var pickup_manager: PickupManager = $PickupManager
+@onready var enemy_manager: EnemyManager = $EnemyManager
+@onready var weapon_manager: WeaponManager = $WeaponManager
+@onready var player: PlayerController = $Player
+@onready var ui_layer: CanvasLayer = $UILayer
+
+var _hazards: Array[Dictionary] = []
+var _hazard_tick_timer: float = 0.0
+
+var _hud: Node = null
+var _upgrade_modal: Node = null
+var _pause_menu: Node = null
+var _results_screen: Node = null
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	if not GameState.is_run_active:
+		GameState.start_new_run(GameState.selected_character_id, GameState.selected_stage_id)
+
+	sim_bridge.reset(ARENA_WIDTH, ARENA_HEIGHT, 48.0)
+
+	_wire_systems()
+	_build_arena()
+	_setup_ui()
+
+	player.global_position = Vector2(ARENA_WIDTH * 0.5, ARENA_HEIGHT * 0.5)
+	player.initialize_character(GameState.selected_character_id)
+	weapon_manager.initialize_starting_weapon(GameState.selected_character_id)
+
+	GameState.level_up_triggered.connect(_on_level_up)
+	GameState.run_ended.connect(_on_run_ended)
+	AudioManager.start_ambient_music()
+
+
+func _wire_systems() -> void:
+	player.enemy_manager = enemy_manager
+	player.weapon_manager = weapon_manager
+
+	pickup_manager.player = player
+
+	enemy_manager.sim_bridge = sim_bridge
+	enemy_manager.player = player
+	enemy_manager.pickup_manager = pickup_manager
+	enemy_manager.weapon_manager = weapon_manager
+	enemy_manager.enemy_damaged.connect(_on_enemy_damaged)
+
+	weapon_manager.sim_bridge = sim_bridge
+	weapon_manager.player = player
+	weapon_manager.enemy_manager = enemy_manager
+
+
+func _build_arena() -> void:
+	var stage_id := GameState.selected_stage_id
+	var stage_cfg: Dictionary = DataRegistry.stages.get(stage_id, {})
+	if stage_cfg.is_empty() and not DataRegistry.stages.is_empty():
+		stage_id = DataRegistry.stages.keys()[0]
+		stage_cfg = DataRegistry.stages[stage_id]
+
+	var seed_val := int(Time.get_unix_time_from_system()) ^ stage_id.hash()
+	var arena_data := sim_bridge.generate_arena(seed_val, stage_id, TILES_X, TILES_Y)
+
+	var ground_col := Color(0.122, 0.220, 0.153)
+	var obs_col := Color(0.184, 0.420, 0.278)
+	var haz_col := Color(0.616, 0.306, 0.867)
+	if stage_id == "ancient_ruins":
+		ground_col = Color(0.208, 0.192, 0.278)
+		obs_col = Color(0.333, 0.314, 0.439)
+	elif stage_id == "volcanic_wasteland":
+		ground_col = Color(0.220, 0.129, 0.149)
+		obs_col = Color(0.341, 0.208, 0.235)
+		haz_col = Color(1.0, 0.482, 0.0)
+
+	var ground_tex := SimBridge.load_texture_or_fallback(str(stage_cfg.get("ground_tile", "")), Vector2i(16, 16), ground_col)
+	var obs_tex := SimBridge.load_texture_or_fallback(str(stage_cfg.get("obstacle_sprite", "")), Vector2i(32, 32), obs_col)
+	var haz_tex := SimBridge.load_texture_or_fallback(str(stage_cfg.get("hazard_sprite", "")), Vector2i(16, 16), haz_col)
+
+	# Tiled ground across 1600x1600 using texture repeat
+	var ground := Sprite2D.new()
+	ground.texture = ground_tex
+	ground.centered = false
+	ground.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	ground.region_enabled = true
+	ground.region_rect = Rect2(0.0, 0.0, ARENA_WIDTH, ARENA_HEIGHT)
+	ground.z_index = -10
+	environment_layer.add_child(ground)
+
+	# Decorations
+	for dec in arena_data.get("decorations", []):
+		var sp := Sprite2D.new()
+		sp.texture = ground_tex
+		sp.position = Vector2(float(dec.get("x", 0.0)), float(dec.get("y", 0.0)))
+		sp.modulate = Color(1.15, 1.15, 1.15, 0.45)
+		sp.z_index = -9
+		environment_layer.add_child(sp)
+
+	# Hazards (16x16 damaging zones)
+	_hazards.clear()
+	for haz in arena_data.get("hazards", []):
+		var hpos := Vector2(float(haz.get("x", 0.0)), float(haz.get("y", 0.0)))
+		var sp := Sprite2D.new()
+		sp.texture = haz_tex
+		sp.position = hpos
+		sp.z_index = -5
+		environment_layer.add_child(sp)
+		_hazards.append({
+			"pos": hpos,
+			"radius": float(haz.get("radius", 10.0)),
+			"dps": float(haz.get("dps", 6.0))
+		})
+
+	# Obstacles (32x32 with collision on layer 1)
+	for obs in arena_data.get("obstacles", []):
+		var opos := Vector2(float(obs.get("x", 0.0)), float(obs.get("y", 0.0)))
+		var body := StaticBody2D.new()
+		body.collision_layer = 1
+		body.collision_mask = 0
+		body.position = opos
+
+		var sp := Sprite2D.new()
+		sp.texture = obs_tex
+		body.add_child(sp)
+
+		var col := CollisionShape2D.new()
+		var shape := CircleShape2D.new()
+		shape.radius = float(obs.get("radius", 14.0))
+		col.shape = shape
+		body.add_child(col)
+
+		environment_layer.add_child(body)
+
+	_build_boundary_walls()
+
+
+func _build_boundary_walls() -> void:
+	var wall_defs := [
+		[Vector2(ARENA_WIDTH * 0.5, -16.0), Vector2(ARENA_WIDTH + 64.0, 32.0)],
+		[Vector2(ARENA_WIDTH * 0.5, ARENA_HEIGHT + 16.0), Vector2(ARENA_WIDTH + 64.0, 32.0)],
+		[Vector2(-16.0, ARENA_HEIGHT * 0.5), Vector2(32.0, ARENA_HEIGHT + 64.0)],
+		[Vector2(ARENA_WIDTH + 16.0, ARENA_HEIGHT * 0.5), Vector2(32.0, ARENA_HEIGHT + 64.0)]
+	]
+	for wd in wall_defs:
+		var wall := StaticBody2D.new()
+		wall.collision_layer = 1
+		wall.collision_mask = 0
+		wall.position = wd[0]
+		var col := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = wd[1]
+		col.shape = rect
+		wall.add_child(col)
+		environment_layer.add_child(wall)
+
+
+func _setup_ui() -> void:
+	if ResourceLoader.exists("res://scenes/ui/hud.tscn"):
+		_hud = (ResourceLoader.load("res://scenes/ui/hud.tscn") as PackedScene).instantiate()
+		ui_layer.add_child(_hud)
+		if _hud.has_method("bind_player"):
+			_hud.bind_player(player, weapon_manager)
+
+	if ResourceLoader.exists("res://scenes/ui/upgrade_modal.tscn"):
+		_upgrade_modal = (ResourceLoader.load("res://scenes/ui/upgrade_modal.tscn") as PackedScene).instantiate()
+		_upgrade_modal.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+		_upgrade_modal.visible = false
+		ui_layer.add_child(_upgrade_modal)
+		if _upgrade_modal.has_signal("upgrade_selected"):
+			_upgrade_modal.connect("upgrade_selected", _on_upgrade_selected)
+
+	if ResourceLoader.exists("res://scenes/ui/pause_menu.tscn"):
+		_pause_menu = (ResourceLoader.load("res://scenes/ui/pause_menu.tscn") as PackedScene).instantiate()
+		_pause_menu.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+		_pause_menu.visible = false
+		ui_layer.add_child(_pause_menu)
+
+	if ResourceLoader.exists("res://scenes/ui/results_screen.tscn"):
+		_results_screen = (ResourceLoader.load("res://scenes/ui/results_screen.tscn") as PackedScene).instantiate()
+		_results_screen.process_mode = Node.PROCESS_MODE_ALWAYS
+		_results_screen.visible = false
+		ui_layer.add_child(_results_screen)
+
+
+func _physics_process(delta: float) -> void:
+	if not GameState.is_run_active:
+		return
+
+	GameState.run_elapsed += delta
+	_step_hazards(delta)
+
+
+func _step_hazards(delta: float) -> void:
+	_hazard_tick_timer -= delta
+	if _hazard_tick_timer > 0.0:
+		return
+	_hazard_tick_timer = 0.5
+	var ppos := player.global_position
+	for h in _hazards:
+		if ppos.distance_to(h["pos"] as Vector2) <= float(h["radius"]) + 4.0:
+			player.take_damage(float(h["dps"]) * 0.5)
+			break
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause_game") and GameState.is_run_active:
+		if _upgrade_modal and _upgrade_modal.visible:
+			return
+		_toggle_pause()
+
+
+func _toggle_pause() -> void:
+	var paused := not get_tree().paused
+	get_tree().paused = paused
+	if _pause_menu:
+		_pause_menu.visible = paused
+		if paused and _pause_menu.has_method("open_menu"):
+			_pause_menu.open_menu()
+
+
+func _on_enemy_damaged(pos: Vector2, amount: float, is_crit: bool) -> void:
+	weapon_manager.spawn_damage_number(pos, amount, is_crit)
+
+
+func _on_level_up(_new_level: int) -> void:
+	AudioManager.play_sfx("level_up")
+	var choices := weapon_manager.get_upgrade_choices(3)
+	if _upgrade_modal and _upgrade_modal.has_method("show_choices"):
+		get_tree().paused = true
+		_upgrade_modal.show_choices(choices)
+	elif not choices.is_empty():
+		weapon_manager.apply_upgrade_choice(choices[0])
+
+
+func _on_upgrade_selected(choice: Dictionary) -> void:
+	weapon_manager.apply_upgrade_choice(choice)
+	if _upgrade_modal:
+		_upgrade_modal.visible = false
+	get_tree().paused = false
+
+
+func _on_run_ended(victory: bool, summary: Dictionary) -> void:
+	if _results_screen:
+		if _results_screen.has_method("show_results"):
+			_results_screen.show_results(victory, summary)
+		_results_screen.visible = true

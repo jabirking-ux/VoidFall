@@ -1,0 +1,161 @@
+extends Node
+## Procedural retro-arcane audio synthesizer and playback manager.
+## Generates crisp AudioStreamWAV clips in-memory so VOIDFALL has zero external copyright dependencies.
+
+const SAMPLE_RATE := 22050
+
+var _sfx_streams: Dictionary = {}
+var _players: Array[AudioStreamPlayer] = []
+var _next_player: int = 0
+var _music_player: AudioStreamPlayer
+var _master_vol: float = 0.85
+var _sfx_vol: float = 0.85
+var _music_vol: float = 0.65
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for i in range(12):
+		var p := AudioStreamPlayer.new()
+		add_child(p)
+		_players.append(p)
+	_music_player = AudioStreamPlayer.new()
+	add_child(_music_player)
+	_build_sfx_bank()
+	apply_settings()
+
+
+func apply_settings() -> void:
+	var s: Dictionary = SaveManager.data.get("settings", {})
+	_master_vol = float(s.get("master_volume", 0.85))
+	_sfx_vol = float(s.get("sfx_volume", 0.85))
+	_music_vol = float(s.get("music_volume", 0.65))
+	_music_player.volume_db = linear_to_db(maxf(0.001, _master_vol * _music_vol * 0.45))
+
+
+func play_sfx(sfx_name: String, pitch_jitter: float = 0.08) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	if not _sfx_streams.has(sfx_name):
+		return
+	var p := _players[_next_player]
+	_next_player = (_next_player + 1) % _players.size()
+	p.stream = _sfx_streams[sfx_name]
+	p.volume_db = linear_to_db(maxf(0.001, _master_vol * _sfx_vol * 0.65))
+	p.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
+	p.play()
+
+
+func start_ambient_music() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	if _music_player.playing:
+		return
+	if not _sfx_streams.has("ambient_loop"):
+		_sfx_streams["ambient_loop"] = _synth_ambient_loop()
+	_music_player.stream = _sfx_streams["ambient_loop"]
+	_music_player.play()
+
+
+func stop_music() -> void:
+	_music_player.stop()
+
+
+func _build_sfx_bank() -> void:
+	_sfx_streams["ui_click"] = _synth_tone(660.0, 440.0, 0.06, "square", 0.25)
+	_sfx_streams["slash"] = _synth_noise_sweep(0.11, 900.0, 220.0, 0.35)
+	_sfx_streams["bolt"] = _synth_tone(880.0, 320.0, 0.09, "triangle", 0.28)
+	_sfx_streams["hit"] = _synth_tone(210.0, 95.0, 0.07, "saw", 0.25)
+	_sfx_streams["player_hurt"] = _synth_tone(150.0, 60.0, 0.18, "saw", 0.45)
+	_sfx_streams["xp_pickup"] = _synth_tone(740.0, 1180.0, 0.07, "sine", 0.22)
+	_sfx_streams["level_up"] = _synth_arpeggio([440.0, 554.37, 659.25, 880.0], 0.08, 0.35)
+	_sfx_streams["dash"] = _synth_noise_sweep(0.14, 1400.0, 400.0, 0.30)
+	_sfx_streams["explosion"] = _synth_noise_sweep(0.28, 280.0, 45.0, 0.50)
+	_sfx_streams["boss_spawn"] = _synth_arpeggio([110.0, 103.8, 98.0, 73.4], 0.18, 0.48)
+
+
+func _synth_tone(freq_start: float, freq_end: float, duration: float, wave: String, gain: float) -> AudioStreamWAV:
+	var count := int(SAMPLE_RATE * duration)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var phase := 0.0
+	for i in range(count):
+		var t := float(i) / float(count)
+		var freq := lerpf(freq_start, freq_end, t)
+		phase += TAU * freq / float(SAMPLE_RATE)
+		var sample := 0.0
+		match wave:
+			"square":
+				sample = 1.0 if sin(phase) >= 0.0 else -1.0
+			"saw":
+				sample = fmod(phase / PI, 2.0) - 1.0
+			"triangle":
+				sample = asin(sin(phase)) * (2.0 / PI)
+			_:
+				sample = sin(phase)
+		var env := (1.0 - t) * gain
+		var s16 := int(clampf(sample * env, -1.0, 1.0) * 32767.0)
+		bytes.encode_s16(i * 2, s16)
+	return _make_wav(bytes, false)
+
+
+func _synth_noise_sweep(duration: float, _f1: float, _f2: float, gain: float) -> AudioStreamWAV:
+	var count := int(SAMPLE_RATE * duration)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var lp := 0.0
+	for i in range(count):
+		var t := float(i) / float(count)
+		var white := randf_range(-1.0, 1.0)
+		lp = lerpf(lp, white, lerpf(0.45, 0.08, t))
+		var env := (1.0 - t) * gain
+		var s16 := int(clampf(lp * env, -1.0, 1.0) * 32767.0)
+		bytes.encode_s16(i * 2, s16)
+	return _make_wav(bytes, false)
+
+
+func _synth_arpeggio(freqs: Array, step_dur: float, gain: float) -> AudioStreamWAV:
+	var step_samples := int(SAMPLE_RATE * step_dur)
+	var total := step_samples * freqs.size()
+	var bytes := PackedByteArray()
+	bytes.resize(total * 2)
+	var phase := 0.0
+	for idx in range(freqs.size()):
+		var f := float(freqs[idx])
+		for i in range(step_samples):
+			var t := float(i) / float(step_samples)
+			phase += TAU * f / float(SAMPLE_RATE)
+			var sample := (sin(phase) * 0.7 + (1.0 if sin(phase * 2.0) > 0.0 else -1.0) * 0.2)
+			var env := (1.0 - t * 0.65) * gain
+			var s16 := int(clampf(sample * env, -1.0, 1.0) * 32767.0)
+			bytes.encode_s16((idx * step_samples + i) * 2, s16)
+	return _make_wav(bytes, false)
+
+
+func _synth_ambient_loop() -> AudioStreamWAV:
+	var duration := 4.0
+	var count := int(SAMPLE_RATE * duration)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var notes := [110.0, 130.81, 146.83, 130.81]
+	for i in range(count):
+		var t := float(i) / float(SAMPLE_RATE)
+		var bar := int(t) % notes.size()
+		var root := float(notes[bar])
+		var pad := sin(TAU * root * t) * 0.35 + sin(TAU * (root * 1.5) * t) * 0.20 + sin(TAU * 55.0 * t) * 0.25
+		var pulse := 0.65 + 0.35 * sin(TAU * 0.5 * t)
+		var s16 := int(clampf(pad * pulse * 0.35, -1.0, 1.0) * 32767.0)
+		bytes.encode_s16(i * 2, s16)
+	return _make_wav(bytes, true)
+
+
+func _make_wav(bytes: PackedByteArray, looping: bool) -> AudioStreamWAV:
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = SAMPLE_RATE
+	wav.stereo = false
+	wav.data = bytes
+	if looping:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_end = bytes.size() / 2
+	return wav

@@ -1,0 +1,266 @@
+class_name BossController
+extends Node2D
+## Boss & Mini-Boss controller with telegraphed attacks and multi-phase transitions.
+
+signal boss_killed(boss_id: String, pos: Vector2, xp_value: int)
+
+const ARENA_SIZE := 1600.0
+
+@onready var sprite: Sprite2D = $Sprite2D
+
+var sim_id: int = -1
+var boss_id: String = "void_harbinger"
+var boss_name: String = "Void Harbinger"
+var max_hp: float = 850.0
+var hp: float = 850.0
+var speed: float = 54.0
+var damage: float = 28.0
+var armor: float = 4.0
+var radius: float = 18.0
+var xp_value: int = 50
+var phase: int = 1
+var is_dead: bool = false
+
+var player: PlayerController = null
+var enemy_manager: Node = null
+
+var _attack_timer: float = 2.2
+var _attack_pattern_idx: int = 0
+var _active_telegraph: Dictionary = {} # {type, timer, max_timer, target_pos, points, radius}
+var _dash_timer: float = 0.0
+var _dash_vel: Vector2 = Vector2.ZERO
+var _hit_flash_timer: float = 0.0
+var _textures: Array[Texture2D] = []
+var _anim_timer: float = 0.0
+var _anim_frame: int = 0
+
+
+func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerController, p_enemy_mgr: Node, hp_mult: float = 1.0) -> void:
+	sim_id = id
+	position = spawn_pos
+	player = p_player
+	enemy_manager = p_enemy_mgr
+
+	boss_id = str(cfg.get("id", "void_harbinger"))
+	boss_name = str(cfg.get("name", "Void Harbinger"))
+	max_hp = float(cfg.get("hp", 850.0)) * hp_mult
+	hp = max_hp
+	speed = float(cfg.get("speed", 54.0))
+	damage = float(cfg.get("damage", 28.0))
+	armor = float(cfg.get("armor", 4.0))
+	radius = float(cfg.get("radius", 18.0))
+	xp_value = int(cfg.get("xp_value", 50))
+	phase = 1
+	is_dead = false
+
+	var sprite_base := str(cfg.get("sprite", "res://assets/svg/bosses/void_harbinger"))
+	var fallback_col := Color(0.616, 0.306, 0.867) if boss_id == "void_harbinger" else Color(0.969, 0.145, 0.306)
+	_textures.clear()
+	for suffix in ["_0.svg", "_1.svg", ".svg"]:
+		var path: String = sprite_base + str(suffix)
+		if ResourceLoader.exists(path):
+			_textures.append(SimBridge.load_texture_or_fallback(path, Vector2i(48, 48), fallback_col))
+	if _textures.is_empty():
+		_textures.append(SimBridge.load_texture_or_fallback(sprite_base + ".svg", Vector2i(48, 48), fallback_col))
+
+	if sprite and not _textures.is_empty():
+		sprite.texture = _textures[0]
+
+	AudioManager.play_sfx("boss_spawn")
+	GameState.boss_spawned.emit(boss_name, max_hp)
+	GameState.boss_hp_changed.emit(hp, max_hp)
+
+
+func _physics_process(delta: float) -> void:
+	if is_dead or not GameState.is_run_active or player == null:
+		return
+
+	_update_visuals(delta)
+
+	if _dash_timer > 0.0:
+		_dash_timer = maxf(0.0, _dash_timer - delta)
+		position += _dash_vel * delta
+		_clamp_pos()
+		if _dash_timer <= 0.0:
+			_execute_slam_impact()
+		return
+
+	if not _active_telegraph.is_empty():
+		_step_telegraph(delta)
+		return
+
+	# Chase player smoothly when not mid-telegraph
+	var to_player := player.global_position - position
+	if to_player.length_squared() > 1.0:
+		var move_dir := to_player.normalized()
+		position += move_dir * speed * (1.18 if phase == 2 else 1.0) * delta
+		_clamp_pos()
+		if sprite:
+			sprite.flip_h = move_dir.x < 0.0
+
+	if position.distance_to(player.global_position) <= radius + 8.0:
+		player.take_damage(damage)
+
+	_attack_timer -= delta
+	if _attack_timer <= 0.0:
+		_start_next_telegraph()
+
+
+func _clamp_pos() -> void:
+	position.x = clampf(position.x, radius + 12.0, ARENA_SIZE - radius - 12.0)
+	position.y = clampf(position.y, radius + 12.0, ARENA_SIZE - radius - 12.0)
+
+
+func _start_next_telegraph() -> void:
+	var patterns := ["dash_slam", "radial_volley"]
+	if boss_id == "archon_of_ashes" or phase == 2:
+		patterns.append("void_pillars")
+
+	var pattern: String = patterns[_attack_pattern_idx % patterns.size()]
+	_attack_pattern_idx += 1
+
+	match pattern:
+		"dash_slam":
+			var target := player.global_position
+			_active_telegraph = {
+				"type": "dash_slam",
+				"timer": 0.80 if phase == 1 else 0.62,
+				"max_timer": 0.80 if phase == 1 else 0.62,
+				"target_pos": target,
+				"radius": 38.0
+			}
+		"radial_volley":
+			_active_telegraph = {
+				"type": "radial_volley",
+				"timer": 0.65,
+				"max_timer": 0.65,
+				"target_pos": position,
+				"radius": 30.0
+			}
+		"void_pillars":
+			var pts: Array[Vector2] = []
+			var count := 4 if phase == 1 else 6
+			for i in range(count):
+				var offset := Vector2(randf_range(-85.0, 85.0), randf_range(-85.0, 85.0))
+				if i == 0:
+					offset = Vector2.ZERO
+				var p := player.global_position + offset
+				p.x = clampf(p.x, 32.0, ARENA_SIZE - 32.0)
+				p.y = clampf(p.y, 32.0, ARENA_SIZE - 32.0)
+				pts.append(p)
+			_active_telegraph = {
+				"type": "void_pillars",
+				"timer": 0.95 if phase == 1 else 0.78,
+				"max_timer": 0.95 if phase == 1 else 0.78,
+				"points": pts,
+				"radius": 28.0
+			}
+	queue_redraw()
+
+
+func _step_telegraph(delta: float) -> void:
+	_active_telegraph["timer"] = float(_active_telegraph["timer"]) - delta
+	queue_redraw()
+	if float(_active_telegraph["timer"]) > 0.0:
+		return
+
+	var t_type: String = _active_telegraph["type"]
+	var saved := _active_telegraph.duplicate(true)
+	_active_telegraph.clear()
+	queue_redraw()
+
+	match t_type:
+		"dash_slam":
+			var target: Vector2 = saved["target_pos"]
+			var dir := (target - position)
+			var dist := dir.length()
+			_dash_timer = 0.25
+			_dash_vel = (dir.normalized() * minf(dist / 0.25, 340.0)) if dist > 1.0 else Vector2.ZERO
+		"radial_volley":
+			var count := 12 if phase == 1 else 18
+			var base_ang := randf() * TAU
+			for i in range(count):
+				var ang := base_ang + float(i) * (TAU / float(count))
+				var vel := Vector2(cos(ang), sin(ang)) * (135.0 if phase == 1 else 160.0)
+				if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+					enemy_manager.spawn_enemy_projectile(position, vel, damage * 0.75)
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 2.4 if phase == 1 else 1.7
+		"void_pillars":
+			var pts: Array = saved["points"]
+			var rad: float = saved["radius"]
+			for p in pts:
+				if player.global_position.distance_to(p as Vector2) <= rad:
+					player.take_damage(damage * 1.1)
+			AudioManager.play_sfx("explosion")
+			player.trigger_screen_shake(3.0)
+			_attack_timer = 2.6 if phase == 1 else 1.85
+
+
+func _execute_slam_impact() -> void:
+	AudioManager.play_sfx("explosion")
+	player.trigger_screen_shake(3.5)
+	if player.global_position.distance_to(position) <= 44.0:
+		player.take_damage(damage * 1.2)
+	_attack_timer = 2.2 if phase == 1 else 1.6
+
+
+func take_damage(amount: float) -> void:
+	if is_dead:
+		return
+	hp = maxf(0.0, hp - amount)
+	_hit_flash_timer = 0.10
+	if sprite:
+		sprite.modulate = Color(1.0, 0.4, 0.4, 1.0)
+	GameState.boss_hp_changed.emit(hp, max_hp)
+
+	if phase == 1 and hp > 0.0 and hp <= max_hp * 0.5:
+		phase = 2
+		AudioManager.play_sfx("boss_spawn")
+
+	if hp <= 0.0:
+		is_dead = true
+		GameState.boss_defeated.emit(boss_name)
+		if boss_id == "void_harbinger":
+			SaveManager.unlock_achievement("harbinger_down")
+		boss_killed.emit(boss_id, position, xp_value)
+
+
+func _update_visuals(delta: float) -> void:
+	if _hit_flash_timer > 0.0:
+		_hit_flash_timer = maxf(0.0, _hit_flash_timer - delta)
+		if _hit_flash_timer <= 0.0 and sprite:
+			sprite.modulate = Color(1.0, 0.65, 0.65, 1.0) if phase == 2 else Color.WHITE
+
+	if sprite and _textures.size() > 1:
+		_anim_timer += delta
+		if _anim_timer >= 0.25:
+			_anim_timer = 0.0
+			_anim_frame = (_anim_frame + 1) % _textures.size()
+			sprite.texture = _textures[_anim_frame]
+
+
+func _draw() -> void:
+	if _active_telegraph.is_empty():
+		return
+	var t_type: String = _active_telegraph["type"]
+	var progress := 1.0 - clampf(float(_active_telegraph["timer"]) / float(_active_telegraph["max_timer"]), 0.0, 1.0)
+	var fill_col := Color(0.969, 0.145, 0.306, 0.18 + progress * 0.28)
+	var border_col := Color(0.969, 0.145, 0.306, 0.85)
+
+	match t_type:
+		"dash_slam":
+			var target_local := to_local(_active_telegraph["target_pos"] as Vector2)
+			var rad: float = _active_telegraph["radius"]
+			draw_line(Vector2.ZERO, target_local, border_col, 2.0)
+			draw_circle(target_local, rad, fill_col)
+			draw_arc(target_local, rad, 0.0, TAU, 28, border_col, 1.5)
+		"radial_volley":
+			var rad := float(_active_telegraph["radius"]) * (0.6 + progress * 0.6)
+			draw_arc(Vector2.ZERO, rad, 0.0, TAU, 28, border_col, 2.0)
+		"void_pillars":
+			var rad: float = _active_telegraph["radius"]
+			for p in _active_telegraph["points"]:
+				var lp := to_local(p as Vector2)
+				draw_circle(lp, rad * progress, fill_col)
+				draw_arc(lp, rad, 0.0, TAU, 24, border_col, 1.5)

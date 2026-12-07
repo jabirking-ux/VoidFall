@@ -1,0 +1,437 @@
+class_name EnemyManager
+extends Node2D
+## Object-pooled enemy & boss manager integrated with SimBridge.
+
+signal enemy_damaged(pos: Vector2, amount: float, is_crit: bool)
+signal enemy_killed(pos: Vector2, xp_value: int)
+
+const MAX_ENEMIES := 150
+const MAX_ENEMY_PROJECTILES := 120
+const ARENA_SIZE := 1600.0
+
+var sim_bridge: SimBridge = null
+var player: PlayerController = null
+var pickup_manager: PickupManager = null
+var weapon_manager: Node = null
+
+var _enemy_scene: PackedScene = preload("res://scenes/enemies/enemy_base.tscn")
+var _boss_scene: PackedScene = preload("res://scenes/enemies/boss_base.tscn")
+
+var _pool: Array[EnemyUnit] = []
+var _active_by_id: Dictionary = {} # sim_id -> EnemyUnit
+var _bosses_by_id: Dictionary = {} # sim_id -> BossController
+var _next_sim_id: int = 1
+var _textures_cache: Dictionary = {} # enemy_id -> Array[Texture2D]
+
+var _wave_timer: float = 0.0
+var _spawned_bosses: Dictionary = {} # trigger_key -> bool
+
+# Enemy projectile pool
+var _enemy_projs: Array[Dictionary] = []
+var _enemy_proj_tex: Texture2D
+
+
+func _ready() -> void:
+	_preload_enemy_textures()
+	_enemy_proj_tex = SimBridge.load_texture_or_fallback(
+		"res://assets/svg/weapons/projectile_void.svg",
+		Vector2i(10, 10),
+		Color(0.969, 0.145, 0.306)
+	)
+
+	for _i in range(MAX_ENEMIES):
+		var unit: EnemyUnit = _enemy_scene.instantiate()
+		unit.visible = false
+		add_child(unit)
+		_pool.append(unit)
+
+	for _i in range(MAX_ENEMY_PROJECTILES):
+		var sp := Sprite2D.new()
+		sp.texture = _enemy_proj_tex
+		sp.visible = false
+		add_child(sp)
+		_enemy_projs.append({
+			"active": false,
+			"pos": Vector2.ZERO,
+			"vel": Vector2.ZERO,
+			"damage": 10.0,
+			"life": 0.0,
+			"sprite": sp
+		})
+
+
+func _preload_enemy_textures() -> void:
+	var fallback_colors := {
+		"void_mite": Color(0.616, 0.306, 0.867),
+		"shadow_stalker": Color(0.361, 0.153, 0.600),
+		"obsidian_golem": Color(0.333, 0.357, 0.439),
+		"rift_spitter": Color(0.969, 0.145, 0.306),
+		"volatile_husk": Color(1.0, 0.482, 0.0),
+		"aegis_construct": Color(0.298, 0.788, 0.941),
+		"cult_acolyte": Color(0.878, 0.667, 1.0),
+		"dread_knight": Color(0.643, 0.086, 0.137)
+	}
+	for eid in DataRegistry.enemies.keys():
+		var cfg: Dictionary = DataRegistry.enemies[eid]
+		var sprite_base: String = str(cfg.get("sprite", ""))
+		var rad := int(cfg.get("radius", 8))
+		var sz := Vector2i(16, 16) if rad <= 7 else (Vector2i(24, 24) if rad <= 10 else Vector2i(32, 32))
+		var col: Color = fallback_colors.get(eid, Color(0.616, 0.306, 0.867))
+		var arr: Array[Texture2D] = []
+		for suffix in ["_0.svg", "_1.svg", ".svg"]:
+			var path: String = sprite_base + str(suffix)
+			if ResourceLoader.exists(path):
+				arr.append(SimBridge.load_texture_or_fallback(path, sz, col))
+		if arr.is_empty():
+			arr.append(SimBridge.load_texture_or_fallback(sprite_base + ".svg", sz, col))
+		_textures_cache[eid] = arr
+
+
+func _physics_process(delta: float) -> void:
+	if not GameState.is_run_active or sim_bridge == null or player == null:
+		return
+
+	_step_wave_director(delta)
+	_step_sim_enemies(delta)
+	_step_enemy_behaviors(delta)
+	_step_enemy_projectiles(delta)
+
+
+func _step_wave_director(delta: float) -> void:
+	_wave_timer -= delta
+	if _wave_timer > 0.0:
+		return
+	_wave_timer = 0.85
+
+	var wave := sim_bridge.evaluate_wave(GameState.run_elapsed, _active_by_id.size(), MAX_ENEMIES)
+	var spawn_count := int(wave.get("spawn_count", 0))
+	var elite_chance := float(wave.get("elite_chance", 0.0))
+	var hp_mult := float(wave.get("hp_mult", 1.0))
+	var speed_mult := float(wave.get("speed_mult", 1.0))
+	var boss_trigger := str(wave.get("boss_trigger", ""))
+
+	if boss_trigger != "" and not _spawned_bosses.has(boss_trigger):
+		_spawned_bosses[boss_trigger] = true
+		var boss_id := "archon_of_ashes" if boss_trigger == "archon_of_ashes" else "void_harbinger"
+		spawn_boss(boss_id, hp_mult)
+
+	for _i in range(spawn_count):
+		var eid := _pick_enemy_for_time(GameState.run_elapsed, elite_chance)
+		var pos := _pick_spawn_position_around_player()
+		spawn_enemy(eid, pos, hp_mult, speed_mult)
+
+
+func _pick_enemy_for_time(elapsed: float, elite_chance: float) -> String:
+	if randf() < elite_chance:
+		return "dread_knight"
+
+	var pool_ids: Array[String] = ["void_mite", "shadow_stalker"]
+	if elapsed >= 90.0:
+		pool_ids.append("rift_spitter")
+		pool_ids.append("obsidian_golem")
+	if elapsed >= 180.0:
+		pool_ids.append("volatile_husk")
+		pool_ids.append("aegis_construct")
+		pool_ids.append("cult_acolyte")
+
+	return pool_ids[randi() % pool_ids.size()]
+
+
+func _pick_spawn_position_around_player() -> Vector2:
+	var ang := randf() * TAU
+	var dist := randf_range(260.0, 320.0)
+	var pos := player.global_position + Vector2(cos(ang), sin(ang)) * dist
+	pos.x = clampf(pos.x, 24.0, ARENA_SIZE - 24.0)
+	pos.y = clampf(pos.y, 24.0, ARENA_SIZE - 24.0)
+	return pos
+
+
+func spawn_enemy(enemy_id: String, pos: Vector2, hp_mult: float = 1.0, speed_mult: float = 1.0) -> EnemyUnit:
+	var cfg: Dictionary = DataRegistry.enemies.get(enemy_id, {})
+	if cfg.is_empty():
+		return null
+
+	var unit: EnemyUnit = null
+	for candidate in _pool:
+		if not candidate.active:
+			unit = candidate
+			break
+	if unit == null:
+		return null
+
+	var sim_id := _next_sim_id
+	_next_sim_id += 1
+	var texs: Array[Texture2D] = _textures_cache.get(enemy_id, [])
+	unit.activate(sim_id, pos, cfg, hp_mult, speed_mult, texs)
+	_active_by_id[sim_id] = unit
+
+	sim_bridge.spawn_enemy(
+		sim_id,
+		pos.x,
+		pos.y,
+		unit.current_speed,
+		unit.radius,
+		unit.hp,
+		unit.armor,
+		unit.ai_type
+	)
+	return unit
+
+
+func spawn_boss(boss_id: String, hp_mult: float = 1.0) -> void:
+	var cfg: Dictionary = DataRegistry.enemies.get(boss_id, {})
+	if cfg.is_empty():
+		return
+	var boss: BossController = _boss_scene.instantiate()
+	add_child(boss)
+
+	var sim_id := _next_sim_id
+	_next_sim_id += 1
+	var spawn_pos := _pick_spawn_position_around_player()
+	boss.setup(sim_id, cfg, spawn_pos, player, self, hp_mult)
+	boss.boss_killed.connect(_on_boss_killed.bind(sim_id))
+	_bosses_by_id[sim_id] = boss
+
+	# Register boss in SimBridge with speed 0 so player projectiles/queries can target it
+	sim_bridge.spawn_enemy(sim_id, spawn_pos.x, spawn_pos.y, 0.0, boss.radius, boss.hp, boss.armor, 6)
+
+
+func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) -> void:
+	_bosses_by_id.erase(sim_id)
+	sim_bridge.remove_enemy(sim_id)
+	GameState.run_kills += 1
+	if pickup_manager:
+		pickup_manager.spawn_xp(pos, xp_val)
+		pickup_manager.spawn_pickup("void_shard", pos + Vector2(12, 0), 15)
+		pickup_manager.spawn_pickup("health_orb", pos - Vector2(12, 0), 25)
+
+	if boss_id == "archon_of_ashes":
+		var extra := {}
+		if weapon_manager and weapon_manager.has_method("get_summary_data"):
+			extra = weapon_manager.get_summary_data()
+		GameState.finish_run(true, extra)
+
+
+func _step_sim_enemies(delta: float) -> void:
+	var ppos := player.global_position
+
+	# Keep boss positions synced in SimBridge
+	for b_id in _bosses_by_id.keys():
+		var b: BossController = _bosses_by_id[b_id]
+		if not b.is_dead:
+			sim_bridge.spawn_enemy(b_id, b.position.x, b.position.y, 0.0, b.radius, b.hp, b.armor, 6)
+
+	var packed := sim_bridge.step_enemies(delta, ppos.x, ppos.y)
+	var count := packed.size() / 4
+	for i in range(count):
+		var base := i * 4
+		var sim_id := int(packed[base])
+		var ex := packed[base + 1]
+		var ey := packed[base + 2]
+		var fx := packed[base + 3]
+
+		if _active_by_id.has(sim_id):
+			var u: EnemyUnit = _active_by_id[sim_id]
+			u.position = Vector2(ex, ey)
+			u.facing_x = fx
+			u.step_visuals(delta)
+
+			if u.position.distance_to(ppos) <= u.radius + 7.0:
+				player.take_damage(u.damage)
+
+
+func _step_enemy_behaviors(delta: float) -> void:
+	var ppos := player.global_position
+	var to_kill: Array[int] = []
+
+	for sim_id in _active_by_id.keys():
+		var u: EnemyUnit = _active_by_id[sim_id]
+		if not u.active:
+			continue
+
+		# Status ticks
+		var speed_dirty := false
+		if u.slow_timer > 0.0:
+			u.slow_timer = maxf(0.0, u.slow_timer - delta)
+			if u.slow_timer <= 0.0:
+				u.slow_factor = 1.0
+				speed_dirty = true
+		if u.stun_timer > 0.0:
+			u.stun_timer = maxf(0.0, u.stun_timer - delta)
+			speed_dirty = true
+		if u.bleed_timer > 0.0:
+			u.bleed_timer = maxf(0.0, u.bleed_timer - delta)
+			u.hp -= u.bleed_dps * delta
+			if u.hp <= 0.0:
+				to_kill.append(sim_id)
+				continue
+
+		if speed_dirty:
+			sim_bridge.set_enemy_ai_state(sim_id, u.ai_type, u.get_effective_speed())
+
+		if u.stun_timer > 0.0:
+			continue
+
+		u.action_timer -= delta
+		if u.action_timer > 0.0:
+			continue
+
+		match u.archetype_id:
+			"rift_spitter":
+				u.action_timer = 2.6
+				var dist := u.position.distance_to(ppos)
+				if dist <= 185.0 and dist > 16.0:
+					var dir := (ppos - u.position).normalized()
+					spawn_enemy_projectile(u.position, dir * 125.0, u.damage)
+			"cult_acolyte":
+				u.action_timer = 5.5
+				for _m in range(2):
+					var offset := Vector2(randf_range(-18.0, 18.0), randf_range(-18.0, 18.0))
+					spawn_enemy("void_mite", u.position + offset, 1.0, 1.0)
+			"dread_knight":
+				u.action_timer = 3.2
+				sim_bridge.set_enemy_ai_state(sim_id, u.ai_type, u.get_effective_speed() * 1.65)
+			_:
+				u.action_timer = 3.0
+
+	for sim_id in to_kill:
+		_kill_enemy(sim_id)
+
+
+func spawn_enemy_projectile(pos: Vector2, vel: Vector2, dmg: float) -> void:
+	for p in _enemy_projs:
+		if not bool(p["active"]):
+			p["active"] = true
+			p["pos"] = pos
+			p["vel"] = vel
+			p["damage"] = dmg
+			p["life"] = 3.2
+			var sp: Sprite2D = p["sprite"]
+			sp.position = pos
+			sp.visible = true
+			return
+
+
+func _step_enemy_projectiles(delta: float) -> void:
+	var ppos := player.global_position
+	for p in _enemy_projs:
+		if not bool(p["active"]):
+			continue
+		p["life"] = float(p["life"]) - delta
+		var pos: Vector2 = p["pos"] + (p["vel"] as Vector2) * delta
+		p["pos"] = pos
+		var sp: Sprite2D = p["sprite"]
+		sp.position = pos
+
+		if float(p["life"]) <= 0.0 or pos.x < 0.0 or pos.x > ARENA_SIZE or pos.y < 0.0 or pos.y > ARENA_SIZE:
+			p["active"] = false
+			sp.visible = false
+			continue
+
+		if pos.distance_to(ppos) <= 9.0:
+			p["active"] = false
+			sp.visible = false
+			player.take_damage(float(p["damage"]))
+
+
+func has_enemy(sim_id: int) -> bool:
+	return _active_by_id.has(sim_id) or _bosses_by_id.has(sim_id)
+
+
+func get_enemy_pos(sim_id: int) -> Vector2:
+	if _active_by_id.has(sim_id):
+		return (_active_by_id[sim_id] as EnemyUnit).position
+	if _bosses_by_id.has(sim_id):
+		return (_bosses_by_id[sim_id] as BossController).position
+	return Vector2.ZERO
+
+
+func damage_enemy(sim_id: int, base_damage: float, crit_chance: float, source_pos: Vector2, knockback: float = 0.0, status: Dictionary = {}) -> Dictionary:
+	if _bosses_by_id.has(sim_id):
+		var boss: BossController = _bosses_by_id[sim_id]
+		var res := sim_bridge.compute_damage(base_damage, crit_chance, 1.75, boss.armor, false, false)
+		var dmg := float(res.get("damage", base_damage))
+		var is_crit := bool(res.get("is_crit", false))
+		GameState.run_damage_dealt += dmg
+		boss.take_damage(dmg)
+		enemy_damaged.emit(boss.position, dmg, is_crit)
+		return {"damage": dmg, "is_crit": is_crit, "killed": boss.is_dead}
+
+	if not _active_by_id.has(sim_id):
+		return {"damage": 0.0, "is_crit": false, "killed": false}
+
+	var u: EnemyUnit = _active_by_id[sim_id]
+	var hit_dir := (u.position - source_pos)
+	var hit_from_front := false
+	if u.is_shielded and hit_dir.length_squared() > 0.01:
+		# Enemy faces toward player (facing_x); hit from front if source is in front of enemy
+		hit_from_front = ((source_pos.x - u.position.x) * u.facing_x) > 0.0
+
+	var res := sim_bridge.compute_damage(base_damage, crit_chance, 1.75, u.get_effective_armor(), u.is_shielded, hit_from_front)
+	var dmg := float(res.get("damage", base_damage))
+	var is_crit := bool(res.get("is_crit", false))
+
+	u.hp -= dmg
+	u.trigger_hit_flash()
+	GameState.run_damage_dealt += dmg
+	enemy_damaged.emit(u.position, dmg, is_crit)
+
+	if not status.is_empty():
+		u.apply_status(str(status.get("type", "")), float(status.get("duration", 1.5)), float(status.get("potency", 0.0)))
+		if str(status.get("type", "")) in ["slow", "stun"]:
+			sim_bridge.set_enemy_ai_state(sim_id, u.ai_type, u.get_effective_speed())
+
+	if knockback > 0.0 and hit_dir.length_squared() > 0.01:
+		var pushed := u.position + hit_dir.normalized() * minf(knockback * 0.15, 16.0)
+		pushed.x = clampf(pushed.x, 16.0, ARENA_SIZE - 16.0)
+		pushed.y = clampf(pushed.y, 16.0, ARENA_SIZE - 16.0)
+		u.position = pushed
+		sim_bridge.spawn_enemy(sim_id, pushed.x, pushed.y, u.get_effective_speed(), u.radius, u.hp, u.armor, u.ai_type)
+
+	if u.hp <= 0.0:
+		_kill_enemy(sim_id)
+		return {"damage": dmg, "is_crit": is_crit, "killed": true}
+
+	return {"damage": dmg, "is_crit": is_crit, "killed": false}
+
+
+func damage_enemies_in_radius(center: Vector2, radius: float, base_damage: float, crit_chance: float, knockback: float = 0.0, stun_dur: float = 0.0) -> void:
+	var ids := sim_bridge.query_enemies_in_radius(center.x, center.y, radius)
+	var status := {"type": "stun", "duration": stun_dur, "potency": 1.0} if stun_dur > 0.0 else {}
+	for id in ids:
+		damage_enemy(int(id), base_damage, crit_chance, center, knockback, status)
+
+
+func _kill_enemy(sim_id: int) -> void:
+	if not _active_by_id.has(sim_id):
+		return
+	var u: EnemyUnit = _active_by_id[sim_id]
+	var pos := u.position
+	var xp := u.xp_value
+	var arch_id := u.archetype_id
+	var exp_dmg := u.damage
+
+	_active_by_id.erase(sim_id)
+	sim_bridge.remove_enemy(sim_id)
+	u.deactivate()
+
+	GameState.run_kills += 1
+	player.on_enemy_killed()
+	enemy_killed.emit(pos, xp)
+
+	if arch_id == "volatile_husk":
+		AudioManager.play_sfx("explosion")
+		if player.global_position.distance_to(pos) <= 32.0:
+			player.take_damage(exp_dmg)
+		var nearby := sim_bridge.query_enemies_in_radius(pos.x, pos.y, 36.0)
+		for nid in nearby:
+			if int(nid) != sim_id:
+				damage_enemy(int(nid), 24.0, 0.0, pos)
+
+	if pickup_manager:
+		pickup_manager.spawn_xp(pos, xp)
+		var drop_roll := randf()
+		if drop_roll < 0.035:
+			pickup_manager.spawn_pickup("health_orb", pos + Vector2(6, 0), 15)
+		elif drop_roll < 0.09:
+			pickup_manager.spawn_pickup("void_shard", pos - Vector2(6, 0), randi_range(1, 3))

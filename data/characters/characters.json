@@ -1,0 +1,82 @@
+{
+  "characters": [
+    {
+      "id": "vael",
+      "name": "Vael, the Voidblade",
+      "title": "Rift Assassin",
+      "description": "Swift void-touched duelist who carves through swarms with crescent blades.",
+      "starting_weapon": "void_cleave",
+      "active_ability": {
+        "id": "phase_dash",
+        "name": "Phase Dash",
+        "cooldown": 3.5,
+        "description": "Dash invulnerably through enemies, leaving a damaging void wake."
+      },
+      "stats": {
+        "max_hp": 100.0,
+        "move_speed": 98.0,
+        "armor": 1.0,
+        "might": 1.05,
+        "area": 1.0,
+        "cooldown_mult": 0.95,
+        "pickup_radius": 38.0,
+        "crit_chance": 0.10
+      },
+      "unlocked_by_default": true,
+      "unlock_cost": 0,
+      "sprite_base": "res://assets/svg/characters/vael"
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra, the Starweaver",
+      "title": "Astral Arcanist",
+      "description": "Channels homing starlight bolts and unleashes shockwaves of cosmic force.",
+      "starting_weapon": "astral_bolt",
+      "active_ability": {
+        "id": "nova_pulse",
+        "name": "Nova Pulse",
+        "cooldown": 5.0,
+        "description": "Emit a radial astral pulse that knocks back and shocks nearby foes."
+      },
+      "stats": {
+        "max_hp": 85.0,
+        "move_speed": 92.0,
+        "armor": 0.0,
+        "might": 1.10,
+        "area": 1.15,
+        "cooldown_mult": 0.90,
+        "pickup_radius": 44.0,
+        "crit_chance": 0.08
+      },
+      "unlocked_by_default": true,
+      "unlock_cost": 0,
+      "sprite_base": "res://assets/svg/characters/lyra"
+    },
+    {
+      "id": "kael",
+      "name": "Kael, the Ironclad",
+      "title": "Bastion Warden",
+      "description": "Heavily armored vanguard surrounded by orbiting runic sigils.",
+      "starting_weapon": "orbiting_sigils",
+      "active_ability": {
+        "id": "aegis_slam",
+        "name": "Aegis Slam",
+        "cooldown": 6.0,
+        "description": "Smash the ground to stun enemies and gain a brief ward."
+      },
+      "stats": {
+        "max_hp": 140.0,
+        "move_speed": 82.0,
+        "armor": 3.0,
+        "might": 1.0,
+        "area": 1.10,
+        "cooldown_mult": 1.0,
+        "pickup_radius": 34.0,
+        "crit_chance": 0.05
+      },
+      "unlocked_by_default": false,
+      "unlock_cost": 150,
+      "sprite_base": "res://assets/svg/characters/kael"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "passives": [
+    {
+      "id": "swift_boots",
+      "name": "Swift Boots",
+      "description": "+10% Move Speed per level.",
+      "max_level": 5,
+      "rarity": "common",
+      "stat": "move_speed_mult",
+      "per_level": 0.10,
+      "icon": "res://assets/svg/icons/passive_swift_boots.svg"
+    },
+    {
+      "id": "arcane_lens",
+      "name": "Arcane Lens",
+      "description": "+12% Weapon Area and Projectile Speed per level.",
+      "max_level": 5,
+      "rarity": "uncommon",
+      "stat": "area",
+      "per_level": 0.12,
+      "icon": "res://assets/svg/icons/passive_arcane_lens.svg"
+    },
+    {
+      "id": "iron_core",
+      "name": "Iron Core",
+      "description": "+1.5 Armor and +12 Max HP per level.",
+      "max_level": 5,
+      "rarity": "common",
+      "stat": "armor",
+      "per_level": 1.5,
+      "icon": "res://assets/svg/icons/passive_iron_core.svg"
+    },
+    {
+      "id": "storm_coil",
+      "name": "Storm Coil",
+      "description": "-8% Weapon Cooldown per level.",
+      "max_level": 5,
+      "rarity": "rare",
+      "stat": "cooldown_mult",
+      "per_level": -0.08,
+      "icon": "res://assets/svg/icons/passive_storm_coil.svg"
+    },
+    {
+      "id": "alchemist_vial",
+      "name": "Alchemist Vial",
+      "description": "+15% Status Duration and Area per level.",
+      "max_level": 5,
+      "rarity": "uncommon",
+      "stat": "duration_mult",
+      "per_level": 0.15,
+      "icon": "res://assets/svg/icons/passive_alchemist_vial.svg"
+    },
+    {
+      "id": "might_tome",
+      "name": "Might Tome",
+      "description": "+12% All Damage per level.",
+      "max_level": 5,
+      "rarity": "uncommon",
+      "stat": "might",
+      "per_level": 0.12,
+      "icon": "res://assets/svg/icons/passive_might_tome.svg"
+    },
+    {
+      "id": "vampiric_fang",
+      "name": "Vampiric Fang",
+      "description": "+3% Crit Chance and 1 HP heal every 15 kills.",
+      "max_level": 5,
+      "rarity": "rare",
+      "stat": "crit_chance",
+      "per_level": 0.03,
+      "icon": "res://assets/svg/icons/passive_vampiric_fang.svg"
+    },
+    {
+      "id": "magnet_core",
+      "name": "Magnet Core",
+      "description": "+25% XP Pickup Radius per level.",
+      "max_level": 5,
+      "rarity": "common",
+      "stat": "pickup_radius_mult",
+      "per_level": 0.25,
+      "icon": "res://assets/svg/icons/passive_magnet_core.svg"
+    }
+  ]
+}

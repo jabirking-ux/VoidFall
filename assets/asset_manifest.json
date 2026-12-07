@@ -1,0 +1,1350 @@
+{
+  "version": "1.0.0",
+  "total_assets": 90,
+  "categories": [
+    "bosses",
+    "characters",
+    "effects",
+    "enemies",
+    "environment",
+    "icons",
+    "projectiles",
+    "ui",
+    "weapons"
+  ],
+  "assets": [
+    {
+      "id": "archon_of_ashes_attack_0",
+      "path": "assets/svg/bosses/archon_of_ashes_attack_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "archon_of_ashes_idle_0",
+      "path": "assets/svg/bosses/archon_of_ashes_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "archon_of_ashes_walk_0",
+      "path": "assets/svg/bosses/archon_of_ashes_walk_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "void_harbinger_attack_0",
+      "path": "assets/svg/bosses/void_harbinger_attack_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "void_harbinger_idle_0",
+      "path": "assets/svg/bosses/void_harbinger_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "void_harbinger_walk_0",
+      "path": "assets/svg/bosses/void_harbinger_walk_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "kael_idle_0",
+      "path": "assets/svg/characters/kael_idle_0.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "kael_idle_1",
+      "path": "assets/svg/characters/kael_idle_1.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "kael_walk_0",
+      "path": "assets/svg/characters/kael_walk_0.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "kael_walk_1",
+      "path": "assets/svg/characters/kael_walk_1.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "lyra_idle_0",
+      "path": "assets/svg/characters/lyra_idle_0.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "lyra_idle_1",
+      "path": "assets/svg/characters/lyra_idle_1.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "lyra_walk_0",
+      "path": "assets/svg/characters/lyra_walk_0.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "lyra_walk_1",
+      "path": "assets/svg/characters/lyra_walk_1.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "vael_idle_0",
+      "path": "assets/svg/characters/vael_idle_0.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "vael_idle_1",
+      "path": "assets/svg/characters/vael_idle_1.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "vael_walk_0",
+      "path": "assets/svg/characters/vael_walk_0.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "vael_walk_1",
+      "path": "assets/svg/characters/vael_walk_1.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "frost_ring",
+      "path": "assets/svg/effects/frost_ring.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "armor",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "health_orb",
+      "path": "assets/svg/effects/health_orb.svg",
+      "category": "effects",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "toxic_pool",
+      "path": "assets/svg/effects/toxic_pool.svg",
+      "category": "effects",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "void_shard",
+      "path": "assets/svg/effects/void_shard.svg",
+      "category": "effects",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "void_slash",
+      "path": "assets/svg/effects/void_slash.svg",
+      "category": "effects",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "xp_gem_blue",
+      "path": "assets/svg/effects/xp_gem_blue.svg",
+      "category": "effects",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "xp_gem_green",
+      "path": "assets/svg/effects/xp_gem_green.svg",
+      "category": "effects",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "xp_gem_purple",
+      "path": "assets/svg/effects/xp_gem_purple.svg",
+      "category": "effects",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "aegis_construct_idle_0",
+      "path": "assets/svg/enemies/aegis_construct_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "aegis_construct_walk_0",
+      "path": "assets/svg/enemies/aegis_construct_walk_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "aegis_construct_walk_1",
+      "path": "assets/svg/enemies/aegis_construct_walk_1.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "cult_acolyte_idle_0",
+      "path": "assets/svg/enemies/cult_acolyte_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "cult_acolyte_walk_0",
+      "path": "assets/svg/enemies/cult_acolyte_walk_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "cult_acolyte_walk_1",
+      "path": "assets/svg/enemies/cult_acolyte_walk_1.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "dread_knight_idle_0",
+      "path": "assets/svg/enemies/dread_knight_idle_0.svg",
+      "category": "enemies",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "dread_knight_walk_0",
+      "path": "assets/svg/enemies/dread_knight_walk_0.svg",
+      "category": "enemies",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "dread_knight_walk_1",
+      "path": "assets/svg/enemies/dread_knight_walk_1.svg",
+      "category": "enemies",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "obsidian_golem_idle_0",
+      "path": "assets/svg/enemies/obsidian_golem_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "obsidian_golem_walk_0",
+      "path": "assets/svg/enemies/obsidian_golem_walk_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "obsidian_golem_walk_1",
+      "path": "assets/svg/enemies/obsidian_golem_walk_1.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "rift_spitter_idle_0",
+      "path": "assets/svg/enemies/rift_spitter_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "rift_spitter_walk_0",
+      "path": "assets/svg/enemies/rift_spitter_walk_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "rift_spitter_walk_1",
+      "path": "assets/svg/enemies/rift_spitter_walk_1.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "shadow_stalker_idle_0",
+      "path": "assets/svg/enemies/shadow_stalker_idle_0.svg",
+      "category": "enemies",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "shadow_stalker_walk_0",
+      "path": "assets/svg/enemies/shadow_stalker_walk_0.svg",
+      "category": "enemies",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "shadow_stalker_walk_1",
+      "path": "assets/svg/enemies/shadow_stalker_walk_1.svg",
+      "category": "enemies",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "void_mite_idle_0",
+      "path": "assets/svg/enemies/void_mite_idle_0.svg",
+      "category": "enemies",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "void_mite_walk_0",
+      "path": "assets/svg/enemies/void_mite_walk_0.svg",
+      "category": "enemies",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "void_mite_walk_1",
+      "path": "assets/svg/enemies/void_mite_walk_1.svg",
+      "category": "enemies",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "volatile_husk_idle_0",
+      "path": "assets/svg/enemies/volatile_husk_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "volatile_husk_walk_0",
+      "path": "assets/svg/enemies/volatile_husk_walk_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "volatile_husk_walk_1",
+      "path": "assets/svg/enemies/volatile_husk_walk_1.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "forest_ground",
+      "path": "assets/svg/environment/forest_ground.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights"
+      ]
+    },
+    {
+      "id": "forest_tree",
+      "path": "assets/svg/environment/forest_tree.svg",
+      "category": "environment",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "magma_vent",
+      "path": "assets/svg/environment/magma_vent.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "ruins_ground",
+      "path": "assets/svg/environment/ruins_ground.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "highlights"
+      ]
+    },
+    {
+      "id": "ruins_pillar",
+      "path": "assets/svg/environment/ruins_pillar.svg",
+      "category": "environment",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "void_bramble",
+      "path": "assets/svg/environment/void_bramble.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "void_rift_hazard",
+      "path": "assets/svg/environment/void_rift_hazard.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "volcanic_crag",
+      "path": "assets/svg/environment/volcanic_crag.svg",
+      "category": "environment",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "armor",
+        "body",
+        "highlights"
+      ]
+    },
+    {
+      "id": "volcanic_ground",
+      "path": "assets/svg/environment/volcanic_ground.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_alchemist_vial",
+      "path": "assets/svg/icons/passive_alchemist_vial.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_arcane_lens",
+      "path": "assets/svg/icons/passive_arcane_lens.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_iron_core",
+      "path": "assets/svg/icons/passive_iron_core.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_magnet_core",
+      "path": "assets/svg/icons/passive_magnet_core.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_might_tome",
+      "path": "assets/svg/icons/passive_might_tome.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_storm_coil",
+      "path": "assets/svg/icons/passive_storm_coil.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_swift_boots",
+      "path": "assets/svg/icons/passive_swift_boots.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_vampiric_fang",
+      "path": "assets/svg/icons/passive_vampiric_fang.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "astral_bolt_proj",
+      "path": "assets/svg/projectiles/astral_bolt_proj.svg",
+      "category": "projectiles",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "boss_ember_proj",
+      "path": "assets/svg/projectiles/boss_ember_proj.svg",
+      "category": "projectiles",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "crimson_lance_proj",
+      "path": "assets/svg/projectiles/crimson_lance_proj.svg",
+      "category": "projectiles",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "enemy_rift_proj",
+      "path": "assets/svg/projectiles/enemy_rift_proj.svg",
+      "category": "projectiles",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "plague_flask_proj",
+      "path": "assets/svg/projectiles/plague_flask_proj.svg",
+      "category": "projectiles",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "void_turret_proj",
+      "path": "assets/svg/projectiles/void_turret_proj.svg",
+      "category": "projectiles",
+      "width": 12,
+      "height": 12,
+      "view_box": "0 0 12 12",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "hud_heart",
+      "path": "assets/svg/ui/hud_heart.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "hud_shard",
+      "path": "assets/svg/ui/hud_shard.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "hud_shield",
+      "path": "assets/svg/ui/hud_shield.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "title_emblem",
+      "path": "assets/svg/ui/title_emblem.svg",
+      "category": "ui",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "abyssal_halo",
+      "path": "assets/svg/weapons/abyssal_halo.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "astral_bolt",
+      "path": "assets/svg/weapons/astral_bolt.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "blight_cataclysm",
+      "path": "assets/svg/weapons/blight_cataclysm.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "chain_arc",
+      "path": "assets/svg/weapons/chain_arc.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "crimson_lance",
+      "path": "assets/svg/weapons/crimson_lance.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "eclipse_rend",
+      "path": "assets/svg/weapons/eclipse_rend.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "frost_nova",
+      "path": "assets/svg/weapons/frost_nova.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "orbiting_sigils",
+      "path": "assets/svg/weapons/orbiting_sigils.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "plague_flask",
+      "path": "assets/svg/weapons/plague_flask.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "starfall_barrage",
+      "path": "assets/svg/weapons/starfall_barrage.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "tempest_conduit",
+      "path": "assets/svg/weapons/tempest_conduit.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "void_cleave",
+      "path": "assets/svg/weapons/void_cleave.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "effects",
+        "highlights"
+      ]
+    },
+    {
+      "id": "void_turret",
+      "path": "assets/svg/weapons/void_turret.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "armor",
+        "body",
+        "effects",
+        "highlights"
+      ]
+    }
+  ]
+}

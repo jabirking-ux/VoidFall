@@ -1,0 +1,156 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/character_select.gd" id="1_char_select"]
+
+[node name="CharacterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_char_select")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0470588, 0.101961, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopBar" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="Button" parent="Margin/RootVBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 18)
+layout_mode = 2
+text = "Back"
+
+[node name="HeaderLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "PREPARE FOR THE RIFT"
+
+[node name="ShardsLabel" type="Label" parent="Margin/RootVBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0 SHARDS"
+horizontal_alignment = 2
+
+[node name="BodyHBox" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="LeftCol" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+theme_override_constants/separation = 6
+
+[node name="CharacterCardsBox" type="HBoxContainer" parent="Margin/RootVBox/BodyHBox/LeftCol"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CharDetailPanel" type="PanelContainer" parent="Margin/RootVBox/BodyHBox/LeftCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/LeftCol/CharDetailPanel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="HeaderRow" type="HBoxContainer" parent="Margin/RootVBox/BodyHBox/LeftCol/CharDetailPanel/VBox"]
+layout_mode = 2
+
+[node name="CharNameLabel" type="Label" parent="Margin/RootVBox/BodyHBox/LeftCol/CharDetailPanel/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vael, the Voidblade"
+
+[node name="CharTitleLabel" type="Label" parent="Margin/RootVBox/BodyHBox/LeftCol/CharDetailPanel/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rift Assassin"
+
+[node name="CharDescLabel" type="Label" parent="Margin/RootVBox/BodyHBox/LeftCol/CharDetailPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Description"
+autowrap_mode = 3
+
+[node name="AbilityLabel" type="Label" parent="Margin/RootVBox/BodyHBox/LeftCol/CharDetailPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ability"
+autowrap_mode = 3
+
+[node name="StatsLabel" type="Label" parent="Margin/RootVBox/BodyHBox/LeftCol/CharDetailPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 10
+text = "Stats"
+
+[node name="UnlockButton" type="Button" parent="Margin/RootVBox/BodyHBox/LeftCol/CharDetailPanel/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+text = "Unlock (150 Shards)"
+
+[node name="RightCol" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="StagePanel" type="PanelContainer" parent="Margin/RootVBox/BodyHBox/RightCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/RightCol/StagePanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StageHeader" type="Label" parent="Margin/RootVBox/BodyHBox/RightCol/StagePanel/VBox"]
+layout_mode = 2
+text = "SELECT STAGE"
+
+[node name="StageListBox" type="VBoxContainer" parent="Margin/RootVBox/BodyHBox/RightCol/StagePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StageDescLabel" type="Label" parent="Margin/RootVBox/BodyHBox/RightCol/StagePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Stage description"
+autowrap_mode = 3
+
+[node name="StartRunButton" type="Button" parent="Margin/RootVBox/BodyHBox/RightCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+text = "Start Run"
