@@ -1,67 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges">
   <g id="shadow">
-    <rect x="6" y="21" width="11" height="2" fill="#120e1f"/>
-    <rect x="7" y="20" width="9" height="1" fill="#120e1f"/>
+    <rect x="6" y="21" width="12" height="2" fill="#120e1f" />
+    <rect x="5" y="21" width="1" height="1" fill="#120e1f" />
+    <rect x="18" y="21" width="1" height="1" fill="#120e1f" />
   </g>
   <g id="body">
-    <!-- Leaning slightly forward, left leg forward, right leg back -->
-    <rect x="11" y="2" width="4" height="1" fill="#0b0914"/>
-    <rect x="10" y="3" width="6" height="1" fill="#0b0914"/>
-    <rect x="9" y="4" width="8" height="4" fill="#0b0914"/>
-    <rect x="8" y="8" width="9" height="2" fill="#0b0914"/>
-    <rect x="3" y="9" width="14" height="2" fill="#0b0914"/>
-    <rect x="4" y="11" width="15" height="6" fill="#0b0914"/>
-    <rect x="7" y="17" width="10" height="2" fill="#0b0914"/>
-    <rect x="7" y="19" width="3" height="3" fill="#0b0914"/>
-    <rect x="14" y="18" width="3" height="3" fill="#0b0914"/>
-    <!-- Inner face shadow & striding legs -->
-    <rect x="11" y="5" width="4" height="3" fill="#120e1f"/>
-    <rect x="8" y="18" width="2" height="3" fill="#1c162e"/>
-    <rect x="14" y="18" width="2" height="2" fill="#1c162e"/>
-    <rect x="8" y="20" width="2" height="1" fill="#2b2d3c"/>
-    <rect x="14" y="19" width="2" height="1" fill="#2b2d3c"/>
+    <!-- Hood & Head Outline (1px up bob) -->
+    <rect x="9" y="1" width="6" height="1" fill="#0b0914" />
+    <rect x="8" y="2" width="1" height="1" fill="#0b0914" />
+    <rect x="15" y="2" width="1" height="1" fill="#0b0914" />
+    <rect x="7" y="3" width="1" height="5" fill="#0b0914" />
+    <rect x="16" y="3" width="1" height="5" fill="#0b0914" />
+    <!-- Hood Fill -->
+    <rect x="9" y="2" width="6" height="2" fill="#5c2799" />
+    <rect x="8" y="3" width="1" height="4" fill="#2c164d" />
+    <rect x="15" y="3" width="1" height="4" fill="#2c164d" />
+    <rect x="9" y="4" width="6" height="4" fill="#120e1f" />
+    <!-- Torso -->
+    <rect x="8" y="9" width="8" height="6" fill="#2c164d" />
+    <rect x="7" y="10" width="1" height="5" fill="#0b0914" />
+    <rect x="16" y="10" width="1" height="5" fill="#0b0914" />
+    <rect x="9" y="10" width="6" height="4" fill="#5c2799" />
+    <!-- Alternating Legs: Left forward, Right back -->
+    <rect x="6" y="15" width="3" height="5" fill="#120e1f" />
+    <rect x="5" y="15" width="1" height="5" fill="#0b0914" />
+    <rect x="9" y="15" width="1" height="5" fill="#0b0914" />
+    <rect x="6" y="20" width="3" height="1" fill="#0b0914" />
+    <rect x="7" y="16" width="1" height="3" fill="#2c164d" />
+
+    <rect x="14" y="15" width="3" height="6" fill="#120e1f" />
+    <rect x="13" y="15" width="1" height="6" fill="#0b0914" />
+    <rect x="17" y="15" width="1" height="6" fill="#0b0914" />
+    <rect x="14" y="21" width="3" height="1" fill="#0b0914" />
+    <rect x="15" y="16" width="1" height="4" fill="#2c164d" />
   </g>
   <g id="armor">
-    <!-- Hood -->
-    <rect x="11" y="3" width="4" height="1" fill="#2c164d"/>
-    <rect x="10" y="4" width="6" height="1" fill="#2c164d"/>
-    <rect x="10" y="5" width="1" height="3" fill="#2c164d"/>
-    <rect x="15" y="5" width="1" height="3" fill="#1c162e"/>
-    <!-- Cloak & Tunic -->
-    <rect x="8" y="10" width="8" height="7" fill="#2c164d"/>
-    <rect x="13" y="10" width="3" height="7" fill="#1c162e"/>
-    <rect x="6" y="12" width="2" height="4" fill="#2c164d"/>
-    <rect x="16" y="12" width="1" height="4" fill="#1c162e"/>
+    <!-- Trailing Billowing Scarf -->
+    <rect x="7" y="8" width="10" height="2" fill="#9d4edd" />
+    <rect x="6" y="8" width="1" height="2" fill="#0b0914" />
+    <rect x="17" y="8" width="1" height="2" fill="#0b0914" />
+    <rect x="2" y="9" width="5" height="2" fill="#5c2799" />
+    <rect x="1" y="9" width="1" height="2" fill="#0b0914" />
+    <rect x="2" y="8" width="4" height="1" fill="#0b0914" />
+    <rect x="2" y="11" width="5" height="1" fill="#0b0914" />
+    <rect x="3" y="9" width="3" height="1" fill="#9d4edd" />
     <!-- Belt -->
-    <rect x="9" y="14" width="6" height="1" fill="#2b2d3c"/>
-    <rect x="11" y="14" width="2" height="1" fill="#9aa3b8"/>
+    <rect x="8" y="13" width="8" height="1" fill="#1c162e" />
+    <rect x="11" y="13" width="2" height="1" fill="#9aa3b8" />
   </g>
   <g id="details">
-    <!-- Trailing Scarf -->
-    <rect x="9" y="8" width="7" height="1" fill="#9d4edd"/>
-    <rect x="8" y="9" width="8" height="1" fill="#9d4edd"/>
-    <rect x="4" y="9" width="4" height="1" fill="#9d4edd"/>
-    <rect x="3" y="10" width="4" height="1" fill="#5c2799"/>
-    <!-- Twin Steel Daggers (swinging with stride) -->
-    <rect x="5" y="13" width="2" height="1" fill="#555b70"/>
-    <rect x="4" y="13" width="1" height="1" fill="#9aa3b8"/>
-    <rect x="2" y="14" width="3" height="1" fill="#9aa3b8"/>
-    <rect x="1" y="14" width="1" height="1" fill="#e2e8f0"/>
-    <rect x="17" y="12" width="2" height="1" fill="#555b70"/>
-    <rect x="18" y="13" width="2" height="1" fill="#9aa3b8"/>
-    <rect x="19" y="14" width="2" height="1" fill="#9aa3b8"/>
-    <rect x="20" y="14" width="1" height="1" fill="#e2e8f0"/>
-    <!-- Eyes -->
-    <rect x="12" y="6" width="1" height="1" fill="#e0aaff"/>
-    <rect x="14" y="6" width="1" height="1" fill="#e0aaff"/>
+    <!-- Left Dagger swinging forward/up -->
+    <rect x="5" y="11" width="2" height="2" fill="#555b70" />
+    <rect x="3" y="10" width="2" height="1" fill="#9aa3b8" />
+    <rect x="2" y="9" width="2" height="1" fill="#e2e8f0" />
+    <rect x="1" y="9" width="1" height="1" fill="#0b0914" />
+    <rect x="2" y="8" width="2" height="1" fill="#0b0914" />
+    <!-- Right Dagger swinging back/down -->
+    <rect x="17" y="13" width="2" height="2" fill="#555b70" />
+    <rect x="19" y="15" width="1" height="2" fill="#9aa3b8" />
+    <rect x="20" y="17" width="1" height="2" fill="#e2e8f0" />
+    <rect x="20" y="15" width="1" height="2" fill="#0b0914" />
+    <rect x="21" y="17" width="1" height="2" fill="#0b0914" />
   </g>
   <g id="highlights">
-    <rect x="11" y="3" width="2" height="1" fill="#5c2799"/>
-    <rect x="10" y="4" width="2" height="1" fill="#5c2799"/>
-    <rect x="9" y="8" width="4" height="1" fill="#e0aaff"/>
-    <rect x="5" y="9" width="3" height="1" fill="#e0aaff"/>
-    <rect x="9" y="11" width="1" height="3" fill="#5c2799"/>
-    <rect x="3" y="14" width="1" height="1" fill="#e2e8f0"/>
-    <rect x="19" y="13" width="1" height="1" fill="#e2e8f0"/>
+    <rect x="10" y="5" width="1" height="1" fill="#e0aaff" />
+    <rect x="13" y="5" width="1" height="1" fill="#e0aaff" />
+    <rect x="10" y="2" width="4" height="1" fill="#9d4edd" />
+    <rect x="9" y="8" width="6" height="1" fill="#e0aaff" />
   </g>
 </svg>

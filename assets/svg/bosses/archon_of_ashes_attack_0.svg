@@ -1,111 +1,87 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges">
   <g id="shadow">
-    <rect x="9" y="44" width="29" height="1" fill="#120e1f"/>
-    <rect x="7" y="45" width="33" height="1" fill="#120e1f"/>
-    <rect x="12" y="45" width="23" height="1" fill="#261d3d"/>
+    <rect x="8" y="44" width="32" height="2" fill="#120e1f"/>
+    <rect x="11" y="43" width="26" height="1" fill="#261d3d"/>
+    <rect x="10" y="46" width="28" height="1" fill="#120e1f"/>
+  </g>
+  <g id="halo">
+    <!-- Blazing Halo (shifted forward) -->
+    <rect x="14" y="3" width="16" height="2" fill="#ff7b00"/>
+    <rect x="11" y="5" width="3" height="3" fill="#ff7b00"/>
+    <rect x="30" y="5" width="3" height="3" fill="#ff7b00"/>
+    <rect x="10" y="8" width="2" height="6" fill="#c24914"/>
+    <rect x="32" y="8" width="2" height="6" fill="#c24914"/>
+    <rect x="16" y="4" width="12" height="1" fill="#ffd166"/>
   </g>
   <g id="body">
-    <!-- Flaring Blazing Halo -->
-    <rect x="17" y="1" width="13" height="2" fill="#ffd166"/>
-    <rect x="13" y="3" width="4" height="2" fill="#ff7b00"/>
-    <rect x="30" y="3" width="4" height="2" fill="#ff7b00"/>
-    <rect x="10" y="5" width="3" height="6" fill="#ff7b00"/>
-    <rect x="34" y="5" width="3" height="6" fill="#ff7b00"/>
-    <rect x="9" y="11" width="2" height="5" fill="#c24914"/>
-    <rect x="36" y="11" width="2" height="5" fill="#c24914"/>
-
-    <!-- Ashen Crimson Cape (flared) -->
-    <rect x="11" y="22" width="5" height="18" fill="#0b0914"/>
-    <rect x="32" y="22" width="5" height="18" fill="#0b0914"/>
-    <rect x="12" y="23" width="3" height="15" fill="#540b18"/>
-    <rect x="33" y="23" width="3" height="15" fill="#540b18"/>
-
+    <!-- Lunging Torso -->
+    <rect x="12" y="17" width="19" height="12" fill="#0b0914"/>
+    <rect x="13" y="18" width="17" height="10" fill="#1f1215"/>
+    <rect x="15" y="19" width="13" height="8" fill="#382126"/>
+    <!-- Waist & Tassets -->
+    <rect x="11" y="28" width="20" height="5" fill="#0b0914"/>
+    <rect x="12" y="29" width="18" height="3" fill="#382126"/>
+    <rect x="17" y="29" width="9" height="3" fill="#c48b1c"/>
+    <rect x="20" y="29" width="3" height="3" fill="#ff7b00"/>
     <!-- Wide Stance Legs -->
-    <rect x="14" y="32" width="7" height="12" fill="#0b0914"/>
-    <rect x="26" y="32" width="7" height="12" fill="#0b0914"/>
-    <rect x="15" y="33" width="5" height="10" fill="#382126"/>
-    <rect x="27" y="33" width="5" height="10" fill="#382126"/>
-    <rect x="18" y="33" width="2" height="10" fill="#1f1215"/>
-    <rect x="30" y="33" width="2" height="10" fill="#1f1215"/>
+    <rect x="10" y="33" width="8" height="10" fill="#0b0914"/>
+    <rect x="11" y="33" width="6" height="9" fill="#1f1215"/>
+    <rect x="12" y="34" width="4" height="6" fill="#382126"/>
+    <rect x="23" y="33" width="8" height="10" fill="#0b0914"/>
+    <rect x="24" y="33" width="6" height="9" fill="#1f1215"/>
+    <rect x="25" y="34" width="4" height="6" fill="#382126"/>
   </g>
   <g id="armor">
+    <!-- Massive Obsidian Pauldrons -->
+    <rect x="7" y="15" width="8" height="7" fill="#0b0914"/>
+    <rect x="8" y="16" width="6" height="5" fill="#382126"/>
+    <rect x="9" y="16" width="4" height="2" fill="#57353c"/>
+    <rect x="8" y="15" width="2" height="1" fill="#f4c430"/>
+    <rect x="29" y="15" width="8" height="7" fill="#0b0914"/>
+    <rect x="30" y="16" width="6" height="5" fill="#382126"/>
+    <rect x="31" y="16" width="4" height="2" fill="#57353c"/>
+    <rect x="34" y="15" width="2" height="1" fill="#f4c430"/>
+    <!-- Chest Ember Core -->
+    <rect x="18" y="20" width="8" height="6" fill="#0b0914"/>
+    <rect x="19" y="21" width="6" height="4" fill="#c24914"/>
+    <rect x="20" y="22" width="4" height="2" fill="#ff7b00"/>
+    <rect x="21" y="22" width="2" height="2" fill="#ffd166"/>
+    <!-- Helmet & Gold Crown -->
+    <rect x="17" y="9" width="10" height="8" fill="#0b0914"/>
+    <rect x="18" y="10" width="8" height="6" fill="#1f1215"/>
+    <rect x="19" y="11" width="6" height="4" fill="#382126"/>
     <!-- Crown -->
-    <rect x="18" y="5" width="2" height="4" fill="#0b0914"/>
-    <rect x="22" y="4" width="3" height="5" fill="#0b0914"/>
-    <rect x="27" y="5" width="2" height="4" fill="#0b0914"/>
-    <rect x="18" y="8" width="11" height="3" fill="#0b0914"/>
-
-    <rect x="19" y="6" width="1" height="3" fill="#f4c430"/>
-    <rect x="23" y="5" width="1" height="4" fill="#f4c430"/>
-    <rect x="27" y="6" width="1" height="3" fill="#f4c430"/>
-    <rect x="19" y="8" width="9" height="2" fill="#c48b1c"/>
-    <rect x="20" y="8" width="6" height="1" fill="#f4c430"/>
-
-    <!-- Obsidian Helm -->
-    <rect x="19" y="10" width="9" height="7" fill="#0b0914"/>
-    <rect x="20" y="11" width="7" height="5" fill="#382126"/>
-    <rect x="25" y="11" width="2" height="5" fill="#1f1215"/>
-
-    <!-- Pauldrons & Torso -->
-    <rect x="9" y="15" width="9" height="8" fill="#0b0914"/>
-    <rect x="8" y="14" width="3" height="3" fill="#0b0914"/>
-    <rect x="29" y="15" width="9" height="8" fill="#0b0914"/>
-    <rect x="36" y="14" width="3" height="3" fill="#0b0914"/>
-    <rect x="15" y="16" width="17" height="17" fill="#0b0914"/>
-
-    <rect x="10" y="16" width="7" height="6" fill="#382126"/>
-    <rect x="9" y="15" width="1" height="2" fill="#57353c"/>
-    <rect x="30" y="16" width="7" height="6" fill="#382126"/>
-    <rect x="33" y="16" width="4" height="6" fill="#1f1215"/>
-    <rect x="37" y="15" width="1" height="2" fill="#57353c"/>
-
-    <rect x="16" y="17" width="15" height="14" fill="#382126"/>
-    <rect x="26" y="17" width="5" height="14" fill="#1f1215"/>
-    <rect x="16" y="29" width="15" height="3" fill="#1f1215"/>
-
-    <!-- Gauntlets (raised/lunging forward) -->
-    <rect x="11" y="22" width="6" height="6" fill="#0b0914"/>
-    <rect x="12" y="23" width="4" height="4" fill="#382126"/>
-    <rect x="29" y="22" width="6" height="6" fill="#0b0914"/>
-    <rect x="30" y="23" width="4" height="4" fill="#382126"/>
+    <rect x="16" y="6" width="12" height="4" fill="#0b0914"/>
+    <rect x="17" y="7" width="2" height="2" fill="#f4c430"/>
+    <rect x="21" y="6" width="2" height="3" fill="#f4c430"/>
+    <rect x="25" y="7" width="2" height="2" fill="#f4c430"/>
+    <rect x="17" y="9" width="10" height="1" fill="#c48b1c"/>
   </g>
   <g id="details">
-    <rect x="21" y="13" width="2" height="1" fill="#ffd166"/>
-    <rect x="24" y="13" width="2" height="1" fill="#ffd166"/>
-
-    <rect x="22" y="19" width="3" height="5" fill="#ff7b00"/>
-    <rect x="23" y="20" width="1" height="3" fill="#ffd166"/>
-    <rect x="20" y="21" width="7" height="1" fill="#ff7b00"/>
-
-    <!-- Horizontal Cleaving Blazing Greatsword + Ember Shockwave -->
-    <rect x="3" y="25" width="32" height="5" fill="#0b0914"/>
-    <rect x="1" y="26" width="4" height="3" fill="#0b0914"/>
-    <rect x="27" y="23" width="3" height="9" fill="#0b0914"/>
-    <rect x="35" y="26" width="5" height="3" fill="#0b0914"/>
-
-    <!-- Flame Blade -->
-    <rect x="4" y="26" width="23" height="3" fill="#c24914"/>
-    <rect x="2" y="27" width="25" height="1" fill="#ff7b00"/>
-    <rect x="6" y="27" width="19" height="1" fill="#ffd166"/>
-    <!-- Gold Crossguard & Hilt -->
-    <rect x="28" y="24" width="1" height="7" fill="#f4c430"/>
-    <rect x="35" y="27" width="4" height="1" fill="#6b470c"/>
-
-    <!-- Blazing Slash Shockwave Arc -->
-    <rect x="2" y="22" width="16" height="2" fill="#ff7b00"/>
-    <rect x="1" y="24" width="2" height="8" fill="#ffd166"/>
-    <rect x="3" y="31" width="15" height="2" fill="#ff7b00"/>
-    <rect x="5" y="33" width="10" height="1" fill="#c24914"/>
+    <!-- Glowing Ember Eyes -->
+    <rect x="19" y="12" width="2" height="1" fill="#ffd166"/>
+    <rect x="23" y="12" width="2" height="1" fill="#ffd166"/>
+    <!-- Greatsword slamming down in front -->
+    <rect x="33" y="19" width="5" height="6" fill="#0b0914"/>
+    <rect x="34" y="20" width="3" height="4" fill="#1f1215"/>
+    <rect x="32" y="23" width="8" height="3" fill="#0b0914"/>
+    <rect x="33" y="24" width="6" height="1" fill="#f4c430"/>
+    <rect x="35" y="26" width="5" height="16" fill="#0b0914"/>
+    <rect x="36" y="27" width="3" height="14" fill="#ff7b00"/>
+    <rect x="37" y="28" width="1" height="12" fill="#ffd166"/>
+    <!-- Ember Impact Burst -->
+    <rect x="30" y="40" width="16" height="4" fill="#ff7b00"/>
+    <rect x="32" y="38" width="12" height="5" fill="#ffd166"/>
+    <rect x="28" y="42" width="4" height="2" fill="#c24914"/>
+    <rect x="44" y="42" width="3" height="2" fill="#c24914"/>
+    <rect x="31" y="35" width="2" height="3" fill="#ffd166"/>
+    <rect x="42" y="35" width="2" height="3" fill="#ffd166"/>
+    <rect x="27" y="37" width="2" height="2" fill="#ff7b00"/>
+    <rect x="45" y="37" width="2" height="2" fill="#ff7b00"/>
   </g>
   <g id="highlights">
-    <rect x="23" y="5" width="1" height="1" fill="#fff3b0"/>
-    <rect x="19" y="6" width="1" height="1" fill="#fff3b0"/>
-    <rect x="27" y="6" width="1" height="1" fill="#fff3b0"/>
-    <rect x="10" y="16" width="5" height="1" fill="#57353c"/>
-    <rect x="16" y="17" width="6" height="1" fill="#57353c"/>
-    <rect x="15" y="33" width="2" height="8" fill="#57353c"/>
-    <rect x="27" y="33" width="2" height="8" fill="#57353c"/>
-    <rect x="21" y="1" width="5" height="1" fill="#fff3b0"/>
-    <rect x="4" y="22" width="8" height="1" fill="#ffd166"/>
+    <rect x="21" y="6" width="2" height="1" fill="#fff3b0"/>
+    <rect x="35" y="39" width="6" height="2" fill="#fff3b0"/>
+    <rect x="37" y="29" width="1" height="6" fill="#fff3b0"/>
   </g>
 </svg>

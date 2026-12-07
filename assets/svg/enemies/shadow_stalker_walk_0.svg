@@ -1,44 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
   <g id="shadow">
-    <rect x="3" y="13" width="10" height="2" fill="#120e1f"/>
-    <rect x="2" y="14" width="1" height="1" fill="#261d3d"/>
-    <rect x="13" y="14" width="1" height="1" fill="#261d3d"/>
+    <rect x="1" y="13" width="13" height="2" fill="#120e1f"/>
   </g>
   <g id="body">
-    <!-- Lunge pose: body 1px lower/forward -->
-    <rect x="5" y="3" width="2" height="2" fill="#0b0914"/>
-    <rect x="9" y="3" width="2" height="2" fill="#0b0914"/>
-    <rect x="4" y="5" width="8" height="2" fill="#0b0914"/>
-    <rect x="2" y="7" width="12" height="4" fill="#0b0914"/>
-    <rect x="1" y="8" width="2" height="2" fill="#0b0914"/>
-    <rect x="13" y="7" width="2" height="2" fill="#0b0914"/>
-    <!-- Striding legs: hind back, fore forward -->
-    <rect x="3" y="11" width="3" height="2" fill="#0b0914"/>
-    <rect x="10" y="10" width="3" height="3" fill="#0b0914"/>
-    <!-- Fur fill -->
-    <rect x="5" y="4" width="1" height="2" fill="#261d3d"/>
-    <rect x="9" y="4" width="1" height="2" fill="#261d3d"/>
-    <rect x="5" y="6" width="6" height="2" fill="#261d3d"/>
-    <rect x="3" y="8" width="9" height="2" fill="#120e1f"/>
-    <rect x="11" y="7" width="3" height="2" fill="#261d3d"/>
-    <rect x="1" y="8" width="2" height="1" fill="#120e1f"/>
-    <rect x="4" y="11" width="1" height="1" fill="#120e1f"/>
-    <rect x="11" y="10" width="1" height="2" fill="#120e1f"/>
+    <!-- Lunging forward-low pose -->
+    <rect x="2" y="5" width="10" height="5" fill="#0b0914"/>
+    <rect x="1" y="6" width="12" height="3" fill="#0b0914"/>
+    <!-- Ears swept back -->
+    <rect x="3" y="3" width="2" height="2" fill="#0b0914"/>
+    <rect x="6" y="3" width="2" height="2" fill="#0b0914"/>
+    <!-- Whipping tail -->
+    <rect x="12" y="4" width="3" height="2" fill="#0b0914"/>
+    <!-- Lunging front leg forward, back leg extended -->
+    <rect x="1" y="9" width="2" height="3" fill="#0b0914"/>
+    <rect x="0" y="11" width="2" height="2" fill="#0b0914"/>
+    <rect x="11" y="9" width="3" height="3" fill="#0b0914"/>
+    <rect x="13" y="11" width="2" height="2" fill="#0b0914"/>
+    <!-- Inner fur -->
+    <rect x="3" y="6" width="8" height="3" fill="#1c162e"/>
+    <rect x="2" y="7" width="10" height="2" fill="#261d3d"/>
+    <rect x="12" y="5" width="2" height="1" fill="#2c164d"/>
+    <rect x="1" y="10" width="1" height="2" fill="#261d3d"/>
+    <rect x="12" y="10" width="2" height="2" fill="#261d3d"/>
+  </g>
+  <g id="armor">
+    <rect x="4" y="5" width="6" height="2" fill="#2c164d"/>
+    <rect x="5" y="6" width="5" height="1" fill="#5c2799"/>
   </g>
   <g id="details">
-    <rect x="9" y="7" width="1" height="1" fill="#f7254e"/>
-    <rect x="12" y="7" width="2" height="1" fill="#f7254e"/>
-    <rect x="12" y="7" width="1" height="1" fill="#ff8fa3"/>
-    <!-- Claws -->
-    <rect x="3" y="12" width="1" height="1" fill="#9aa3b8"/>
-    <rect x="5" y="12" width="1" height="1" fill="#9aa3b8"/>
-    <rect x="11" y="12" width="1" height="1" fill="#9aa3b8"/>
-    <rect x="13" y="12" width="1" height="1" fill="#9aa3b8"/>
+    <rect x="2" y="7" width="2" height="1" fill="#f7254e"/>
+    <rect x="5" y="7" width="1" height="1" fill="#f7254e"/>
+    <rect x="2" y="7" width="1" height="1" fill="#ff8fa3"/>
+    <!-- Extended claws -->
+    <rect x="0" y="12" width="2" height="1" fill="#9aa3b8"/>
+    <rect x="13" y="12" width="2" height="1" fill="#9aa3b8"/>
   </g>
   <g id="highlights">
-    <rect x="5" y="4" width="1" height="1" fill="#5c2799"/>
-    <rect x="9" y="4" width="1" height="1" fill="#5c2799"/>
-    <rect x="5" y="6" width="3" height="1" fill="#2c164d"/>
-    <rect x="4" y="7" width="2" height="1" fill="#2c164d"/>
+    <rect x="4" y="4" width="1" height="1" fill="#5c2799"/>
+    <rect x="7" y="4" width="1" height="1" fill="#5c2799"/>
   </g>
 </svg>
