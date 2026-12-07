@@ -1,57 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
   <g id="body">
-    <rect x="6" y="1" width="4" height="1" fill="#0b0914"/>
-    <rect x="5" y="2" width="1" height="1" fill="#0b0914"/>
-    <rect x="10" y="2" width="1" height="1" fill="#0b0914"/>
-    <rect x="4" y="3" width="1" height="1" fill="#0b0914"/>
-    <rect x="11" y="3" width="1" height="1" fill="#0b0914"/>
-    <rect x="5" y="4" width="1" height="1" fill="#0b0914"/>
-    <rect x="10" y="4" width="1" height="1" fill="#0b0914"/>
-    <rect x="6" y="5" width="1" height="1" fill="#0b0914"/>
-    <rect x="9" y="5" width="1" height="1" fill="#0b0914"/>
-    <rect x="5" y="6" width="1" height="1" fill="#0b0914"/>
-    <rect x="10" y="6" width="1" height="1" fill="#0b0914"/>
-    <rect x="4" y="7" width="1" height="1" fill="#0b0914"/>
-    <rect x="11" y="7" width="1" height="1" fill="#0b0914"/>
-    <rect x="5" y="8" width="1" height="1" fill="#0b0914"/>
-    <rect x="10" y="8" width="1" height="1" fill="#0b0914"/>
-    <rect x="4" y="9" width="1" height="1" fill="#0b0914"/>
-    <rect x="11" y="9" width="1" height="1" fill="#0b0914"/>
-    <rect x="5" y="10" width="1" height="1" fill="#0b0914"/>
-    <rect x="10" y="10" width="1" height="1" fill="#0b0914"/>
-    <rect x="4" y="11" width="1" height="1" fill="#0b0914"/>
-    <rect x="11" y="11" width="1" height="1" fill="#0b0914"/>
-    <rect x="3" y="12" width="1" height="1" fill="#0b0914"/>
-    <rect x="12" y="12" width="1" height="1" fill="#0b0914"/>
-    <rect x="3" y="13" width="10" height="1" fill="#0b0914"/>
-  </g>
-  <g id="armor">
-    <rect x="7" y="3" width="2" height="1" fill="#1f6fb2"/>
-    <rect x="5" y="11" width="1" height="1" fill="#555b70"/>
-    <rect x="6" y="11" width="4" height="1" fill="#2b2d3c"/>
-    <rect x="10" y="11" width="1" height="1" fill="#555b70"/>
-    <rect x="4" y="12" width="1" height="1" fill="#555b70"/>
-    <rect x="5" y="12" width="6" height="1" fill="#2b2d3c"/>
-    <rect x="11" y="12" width="1" height="1" fill="#555b70"/>
-  </g>
-  <g id="details">
-    <rect x="6" y="6" width="1" height="1" fill="#6b470c"/>
-    <rect x="9" y="6" width="1" height="1" fill="#6b470c"/>
-    <rect x="6" y="8" width="4" height="1" fill="#6b470c"/>
-    <rect x="6" y="10" width="4" height="1" fill="#6b470c"/>
+    <rect x="5" y="2" width="6" height="12" fill="#0b0914"/>
+    <rect x="4" y="4" width="8" height="8" fill="#0b0914"/>
+    <rect x="6" y="3" width="4" height="10" fill="#2b2d3c"/>
+    <rect x="5" y="5" width="6" height="2" fill="#4cc9f0"/>
+    <rect x="5" y="8" width="6" height="2" fill="#4cc9f0"/>
   </g>
   <g id="highlights">
-    <rect x="6" y="3" width="1" height="1" fill="#4cc9f0"/>
-    <rect x="9" y="3" width="1" height="1" fill="#4cc9f0"/>
-    <rect x="7" y="5" width="2" height="1" fill="#f4c430"/>
-    <rect x="7" y="6" width="2" height="1" fill="#f4c430"/>
-    <rect x="5" y="7" width="6" height="1" fill="#f4c430"/>
-    <rect x="5" y="9" width="6" height="1" fill="#f4c430"/>
-  </g>
-  <g id="effects">
-    <rect x="6" y="2" width="4" height="1" fill="#caf0f8"/>
-    <rect x="5" y="3" width="1" height="1" fill="#caf0f8"/>
-    <rect x="10" y="3" width="1" height="1" fill="#caf0f8"/>
-    <rect x="6" y="4" width="4" height="1" fill="#caf0f8"/>
+    <rect x="6" y="5" width="2" height="1" fill="#caf0f8"/>
+    <rect x="6" y="8" width="2" height="1" fill="#caf0f8"/>
+    <rect x="7" y="2" width="2" height="2" fill="#f4c430"/>
   </g>
 </svg>
