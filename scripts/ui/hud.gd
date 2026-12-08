@@ -74,6 +74,10 @@ func _on_hp_changed(current: float, max_hp: float) -> void:
 	_hp_bar.max_value = maxf(1.0, max_hp)
 	_hp_bar.value = clampf(current, 0.0, max_hp)
 	_hp_label.text = "%d / %d" % [ceili(maxf(0.0, current)), ceili(max_hp)]
+	if max_hp > 0.0 and (current / max_hp) < 0.30 and current > 0.0:
+		_hp_bar.modulate = Color(1.0, 0.35, 0.35, 1.0)
+	else:
+		_hp_bar.modulate = Color.WHITE
 
 
 func _on_xp_changed(xp: int, next_threshold: int, level: int) -> void:
