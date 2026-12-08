@@ -35,6 +35,7 @@ func _ready() -> void:
 
 	_wire_systems()
 	_build_arena()
+	_setup_atmosphere()
 	_setup_ui()
 
 	player.global_position = Vector2(ARENA_WIDTH * 0.5, ARENA_HEIGHT * 0.5)
@@ -95,8 +96,25 @@ func _build_arena() -> void:
 	ground.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	ground.region_enabled = true
 	ground.region_rect = Rect2(0.0, 0.0, ARENA_WIDTH, ARENA_HEIGHT)
-	ground.z_index = -10
+	ground.z_index = -11
 	environment_layer.add_child(ground)
+
+	# Subtle ground tile variation (random 90-deg rotation & flip) to break up grid repetition
+	var tile_rng := RandomNumberGenerator.new()
+	tile_rng.seed = seed_val ^ 0x5F3759DF
+	for _i in range(480):
+		var tx := tile_rng.randi_range(0, TILES_X - 1) * TILE_SIZE + TILE_SIZE * 0.5
+		var ty := tile_rng.randi_range(0, TILES_Y - 1) * TILE_SIZE + TILE_SIZE * 0.5
+		var tile_sp := Sprite2D.new()
+		tile_sp.texture = ground_tex
+		tile_sp.position = Vector2(tx, ty)
+		tile_sp.rotation = float(tile_rng.randi() % 4) * (PI * 0.5)
+		tile_sp.flip_h = tile_rng.randi() % 2 == 0
+		tile_sp.flip_v = tile_rng.randi() % 2 == 0
+		var shade := tile_rng.randf_range(0.88, 1.12)
+		tile_sp.modulate = Color(shade, shade, shade, tile_rng.randf_range(0.45, 0.75))
+		tile_sp.z_index = -10
+		environment_layer.add_child(tile_sp)
 
 	# Decorations
 	for dec in arena_data.get("decorations", []):
@@ -143,6 +161,77 @@ func _build_arena() -> void:
 		environment_layer.add_child(body)
 
 	_build_boundary_walls()
+
+
+func _setup_atmosphere() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+
+	# 1. Subtle radial vignette (CanvasLayer + ColorRect with radial gradient shader)
+	var vig_layer := CanvasLayer.new()
+	vig_layer.name = "VignetteLayer"
+	vig_layer.layer = maxi(0, ui_layer.layer - 1)
+	add_child(vig_layer)
+
+	var vig_rect := ColorRect.new()
+	vig_rect.name = "VignetteRect"
+	vig_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vig_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var shader := Shader.new()
+	shader.code = """shader_type canvas_item;
+uniform float intensity : hint_range(0.0, 1.0) = 0.42;
+uniform float softness : hint_range(0.05, 1.0) = 0.55;
+
+void fragment() {
+	vec2 uv = UV - vec2(0.5);
+	float dist = length(uv) * 1.41421356;
+	float vig = smoothstep(0.45, 0.45 + softness, dist);
+	COLOR = vec4(0.02, 0.01, 0.04, vig * intensity);
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	vig_rect.material = mat
+	vig_layer.add_child(vig_rect)
+
+	# 2. Ambient drifting particles attached to the player/camera
+	var particles := CPUParticles2D.new()
+	particles.name = "AmbientParticles"
+	particles.amount = 28
+	particles.lifetime = 3.5
+	particles.preprocess = 2.0
+	particles.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	particles.emission_rect_extents = Vector2(260.0, 160.0)
+	particles.scale_amount_min = 1.0
+	particles.scale_amount_max = 2.2
+	particles.z_index = 5
+
+	var stage_id := GameState.selected_stage_id
+	if stage_id == "ancient_ruins":
+		particles.color = Color(0.55, 0.72, 1.0, 0.5)
+		particles.gravity = Vector2(0.0, -4.0)
+		particles.direction = Vector2(0.0, -1.0)
+		particles.spread = 180.0
+		particles.initial_velocity_min = 3.0
+		particles.initial_velocity_max = 10.0
+	elif stage_id == "volcanic_wasteland":
+		particles.color = Color(1.0, 0.45, 0.12, 0.7)
+		particles.gravity = Vector2(6.0, -28.0)
+		particles.direction = Vector2(0.15, -1.0)
+		particles.spread = 35.0
+		particles.initial_velocity_min = 10.0
+		particles.initial_velocity_max = 24.0
+	else:
+		# Forgotten Forest: glowing emerald/violet spores
+		particles.color = Color(0.35, 0.95, 0.55, 0.55)
+		particles.gravity = Vector2(4.0, -8.0)
+		particles.direction = Vector2(0.0, -1.0)
+		particles.spread = 180.0
+		particles.initial_velocity_min = 4.0
+		particles.initial_velocity_max = 12.0
+
+	player.add_child(particles)
 
 
 func _build_boundary_walls() -> void:

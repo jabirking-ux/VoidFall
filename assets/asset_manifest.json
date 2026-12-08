@@ -770,9 +770,10 @@
       "view_box": "0 0 16 16",
       "groups": [
         "base",
-        "details",
+        "cracks_and_pebbles",
         "highlights",
-        "midtone"
+        "moss_clusters",
+        "soil_patches"
       ]
     },
     {
@@ -817,8 +818,9 @@
       "groups": [
         "base",
         "bevel",
-        "details",
-        "tiles"
+        "cracks_and_moss",
+        "mortar",
+        "slabs"
       ]
     },
     {
@@ -892,6 +894,7 @@
       "view_box": "0 0 16 16",
       "groups": [
         "base",
+        "crevices_and_ash",
         "ember_cracks",
         "rock_light",
         "rock_mid"

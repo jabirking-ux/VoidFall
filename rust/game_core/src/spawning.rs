@@ -20,16 +20,16 @@ pub fn evaluate_wave(
     let t = elapsed_sec.max(0.0);
     let minutes = t / 60.0;
 
-    let hp_mult = 1.0 + minutes * 0.25 + minutes * minutes * 0.03;
+    let hp_mult = 1.0 + minutes * 0.14 + minutes * minutes * 0.021;
     let speed_mult = (1.0 + minutes * 0.05).min(1.65);
 
     let elite_chance = if t < 60.0 {
         0.0
     } else {
-        (0.04 + (minutes - 1.0) * 0.035).clamp(0.0, 0.35)
+        (0.04 + (minutes - 1.0) * 0.04).clamp(0.0, 0.35)
     };
 
-    let desired_batch = (2.0 + minutes * 1.5).round() as i32;
+    let desired_batch = (3.0 + minutes * 4.2 + minutes * minutes * 0.1).round() as i32;
     let available_slots = (max_enemies - active_enemies).max(0);
     let spawn_count = desired_batch.min(available_slots);
 
@@ -98,5 +98,29 @@ mod tests {
         assert!(late.hp_mult > early.hp_mult);
         assert!(late.speed_mult > early.speed_mult);
         assert!(late.elite_chance > early.elite_chance);
+    }
+
+    #[test]
+    fn wave_pacing_milestones() {
+        let mut bosses = [false; 3];
+
+        let t0 = evaluate_wave(0.0, 0, 100, &mut bosses);
+        assert_eq!(t0.spawn_count, 3);
+        assert!((t0.hp_mult - 1.0).abs() < 1e-4);
+        assert!((t0.speed_mult - 1.0).abs() < 1e-4);
+
+        let t90 = evaluate_wave(90.0, 0, 100, &mut bosses);
+        assert!((8..=10).contains(&t90.spawn_count));
+        assert!(t90.elite_chance > 0.05);
+
+        let t180 = evaluate_wave(180.0, 0, 100, &mut bosses);
+        assert!((15..=18).contains(&t180.spawn_count));
+        assert!((t180.hp_mult - 1.6).abs() < 0.05);
+        assert!((t180.speed_mult - 1.15).abs() < 0.02);
+
+        let t360 = evaluate_wave(360.0, 0, 100, &mut bosses);
+        assert!((25..=35).contains(&t360.spawn_count));
+        assert!((t360.hp_mult - 2.6).abs() < 0.05);
+        assert!((t360.speed_mult - 1.30).abs() < 0.02);
     }
 }

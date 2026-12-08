@@ -2,30 +2,52 @@
   <g id="base">
     <rect x="0" y="0" width="16" height="16" fill="#15241b"/>
   </g>
-  <g id="midtone">
-    <rect x="1" y="1" width="5" height="3" fill="#1f3827"/>
-    <rect x="8" y="2" width="6" height="4" fill="#1f3827"/>
-    <rect x="2" y="6" width="7" height="4" fill="#1f3827"/>
-    <rect x="11" y="8" width="4" height="5" fill="#1f3827"/>
-    <rect x="1" y="11" width="6" height="4" fill="#1f3827"/>
-    <rect x="8" y="12" width="5" height="3" fill="#1f3827"/>
+  <g id="soil_patches">
+    <rect x="0" y="1" width="4" height="2" fill="#1f3827"/>
+    <rect x="1" y="0" width="2" height="4" fill="#1f3827"/>
+    <rect x="7" y="1" width="5" height="3" fill="#1f3827"/>
+    <rect x="8" y="0" width="3" height="1" fill="#1f3827"/>
+    <rect x="13" y="3" width="3" height="4" fill="#1f3827"/>
+    <rect x="2" y="6" width="5" height="3" fill="#1f3827"/>
+    <rect x="3" y="5" width="3" height="5" fill="#1f3827"/>
+    <rect x="9" y="7" width="4" height="3" fill="#1f3827"/>
+    <rect x="10" y="6" width="2" height="5" fill="#1f3827"/>
+    <rect x="0" y="11" width="5" height="4" fill="#1f3827"/>
+    <rect x="1" y="10" width="2" height="1" fill="#1f3827"/>
+    <rect x="7" y="12" width="6" height="3" fill="#1f3827"/>
+    <rect x="8" y="11" width="4" height="5" fill="#1f3827"/>
+    <rect x="14" y="10" width="2" height="4" fill="#1f3827"/>
   </g>
-  <g id="details">
-    <rect x="2" y="2" width="2" height="1" fill="#2d5235"/>
-    <rect x="10" y="3" width="2" height="1" fill="#2d5235"/>
-    <rect x="4" y="7" width="3" height="1" fill="#2d5235"/>
-    <rect x="12" y="10" width="2" height="1" fill="#2d5235"/>
-    <rect x="3" y="13" width="2" height="1" fill="#2d5235"/>
-    <rect x="9" y="13" width="2" height="1" fill="#2d5235"/>
-    <rect x="7" y="4" width="1" height="1" fill="#120e1f"/>
-    <rect x="14" y="6" width="1" height="1" fill="#120e1f"/>
+  <g id="moss_clusters">
+    <rect x="1" y="2" width="2" height="1" fill="#1b3b2b"/>
+    <rect x="9" y="2" width="2" height="1" fill="#2d5235"/>
+    <rect x="10" y="1" width="1" height="1" fill="#2d5235"/>
+    <rect x="3" y="7" width="3" height="1" fill="#2d5235"/>
+    <rect x="4" y="6" width="1" height="1" fill="#2d5235"/>
+    <rect x="14" y="5" width="2" height="1" fill="#1b3b2b"/>
+    <rect x="10" y="8" width="2" height="1" fill="#2d5235"/>
+    <rect x="2" y="12" width="2" height="2" fill="#1b3b2b"/>
+    <rect x="9" y="13" width="3" height="1" fill="#2d5235"/>
+    <rect x="10" y="12" width="1" height="1" fill="#2d5235"/>
+  </g>
+  <g id="cracks_and_pebbles">
+    <rect x="6" y="4" width="1" height="1" fill="#120e1f"/>
+    <rect x="7" y="5" width="1" height="1" fill="#120e1f"/>
+    <rect x="12" y="0" width="1" height="1" fill="#120e1f"/>
     <rect x="1" y="9" width="1" height="1" fill="#120e1f"/>
-    <rect x="7" y="14" width="1" height="1" fill="#120e1f"/>
+    <rect x="0" y="8" width="1" height="1" fill="#261d3d"/>
+    <rect x="6" y="14" width="1" height="1" fill="#120e1f"/>
+    <rect x="13" y="12" width="1" height="1" fill="#120e1f"/>
+    <rect x="5" y="2" width="1" height="1" fill="#2b2d3c"/>
+    <rect x="14" y="8" width="1" height="1" fill="#2b2d3c"/>
+    <rect x="5" y="11" width="1" height="1" fill="#2b2d3c"/>
   </g>
   <g id="highlights">
-    <rect x="3" y="1" width="1" height="1" fill="#2f6b47"/>
-    <rect x="11" y="2" width="1" height="1" fill="#2f6b47"/>
-    <rect x="5" y="6" width="1" height="1" fill="#2f6b47"/>
-    <rect x="13" y="9" width="1" height="1" fill="#2f6b47"/>
+    <rect x="2" y="1" width="1" height="1" fill="#2f6b47"/>
+    <rect x="9" y="2" width="1" height="1" fill="#2f6b47"/>
+    <rect x="4" y="7" width="1" height="1" fill="#4ca165"/>
+    <rect x="11" y="8" width="1" height="1" fill="#2f6b47"/>
+    <rect x="2" y="13" width="1" height="1" fill="#2f6b47"/>
+    <rect x="10" y="13" width="1" height="1" fill="#4ca165"/>
   </g>
 </svg>
