@@ -101,34 +101,34 @@
       "icon": "res://assets/svg/icons/passive_executioner_edge.svg"
     },
     {
-      "id": "void_pact",
-      "name": "Void Pact",
-      "description": "One-time: +25% All Damage.",
+      "id": "blood_tax",
+      "name": "Blood Tax",
+      "description": "One-time: +30% All Damage, high-risk pact.",
       "max_level": 1,
       "rarity": "epic",
       "stat": "might",
-      "per_level": 0.25,
-      "icon": "res://assets/svg/icons/passive_blood_chalice.svg"
+      "per_level": 0.30,
+      "icon": "res://assets/svg/icons/passive_blood_tax.svg"
     },
     {
-      "id": "phase_reflex",
-      "name": "Phase Reflex",
-      "description": "One-time: +15% Crit Chance.",
+      "id": "glass_cannon",
+      "name": "Glass Cannon",
+      "description": "One-time: +40% All Damage, fragile frame.",
       "max_level": 1,
-      "rarity": "rare",
-      "stat": "crit_chance",
-      "per_level": 0.15,
-      "icon": "res://assets/svg/icons/passive_astral_wings.svg"
+      "rarity": "epic",
+      "stat": "might",
+      "per_level": 0.40,
+      "icon": "res://assets/svg/icons/passive_glass_cannon.svg"
     },
     {
-      "id": "titan_shell",
-      "name": "Titan Shell",
-      "description": "One-time: +5 Armor.",
+      "id": "juggernaut_oath",
+      "name": "Juggernaut's Oath",
+      "description": "One-time: +60 Max HP & heavy plating.",
       "max_level": 1,
       "rarity": "rare",
-      "stat": "armor",
-      "per_level": 5.0,
-      "icon": "res://assets/svg/icons/passive_void_mirror.svg"
+      "stat": "max_hp",
+      "per_level": 60.0,
+      "icon": "res://assets/svg/icons/passive_juggernaut_oath.svg"
     }
   ]
 }

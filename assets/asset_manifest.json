@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 108,
+  "total_assets": 111,
   "categories": [
     "bosses",
     "characters",
@@ -1043,6 +1043,19 @@
       ]
     },
     {
+      "id": "passive_blood_tax",
+      "path": "assets/svg/icons/passive_blood_tax.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
       "id": "passive_chrono_shard",
       "path": "assets/svg/icons/passive_chrono_shard.svg",
       "category": "icons",
@@ -1073,6 +1086,19 @@
       ]
     },
     {
+      "id": "passive_glass_cannon",
+      "path": "assets/svg/icons/passive_glass_cannon.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
       "id": "passive_iron_core",
       "path": "assets/svg/icons/passive_iron_core.svg",
       "category": "icons",
@@ -1084,6 +1110,19 @@
         "core",
         "highlights",
         "outline"
+      ]
+    },
+    {
+      "id": "passive_juggernaut_oath",
+      "path": "assets/svg/icons/passive_juggernaut_oath.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
       ]
     },
     {
