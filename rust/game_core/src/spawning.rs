@@ -20,16 +20,16 @@ pub fn evaluate_wave(
     let t = elapsed_sec.max(0.0);
     let minutes = t / 60.0;
 
-    let hp_mult = 1.0 + minutes * 0.14 + minutes * minutes * 0.021;
-    let speed_mult = (1.0 + minutes * 0.05).min(1.65);
+    let hp_mult = 1.0 + minutes * 0.10 + minutes * minutes * 0.015;
+    let speed_mult = (1.0 + minutes * 0.035).min(1.45);
 
     let elite_chance = if t < 60.0 {
         0.0
     } else {
-        (0.04 + (minutes - 1.0) * 0.04).clamp(0.0, 0.35)
+        (0.03 + (minutes - 1.0) * 0.025).clamp(0.0, 0.25)
     };
 
-    let desired_batch = (3.0 + minutes * 4.2 + minutes * minutes * 0.1).round() as i32;
+    let desired_batch = (2.0 + minutes * 3.0 + minutes * minutes * 0.12).round() as i32;
     let available_slots = (max_enemies - active_enemies).max(0);
     let spawn_count = desired_batch.min(available_slots);
 
