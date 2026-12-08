@@ -57,7 +57,7 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 	var sprite_base := str(cfg.get("sprite", "res://assets/svg/bosses/void_harbinger"))
 	var fallback_col := Color(0.616, 0.306, 0.867) if boss_id == "void_harbinger" else Color(0.969, 0.145, 0.306)
 	_textures.clear()
-	for suffix in ["_idle_0.svg", "_walk_0.svg", "_attack_0.svg"]:
+	for suffix in ["_idle_0.svg", "_walk_0.svg", "_walk_1.svg", "_walk_2.svg", "_walk_3.svg", "_walk_4.svg", "_walk_5.svg", "_walk_6.svg", "_attack_0.svg"]:
 		var path: String = sprite_base + str(suffix)
 		if ResourceLoader.exists(path):
 			_textures.append(SimBridge.load_texture_or_fallback(path, Vector2i(48, 48), fallback_col))

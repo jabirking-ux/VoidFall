@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges">
+  <g id="shadow">
+    <rect x="4" y="21" width="16" height="2" fill="#120e1f"/>
+  </g>
+  <g id="body">
+    <!-- Opposite stomp: right leg high, left leg planted -->
+    <rect x="6" y="2" width="12" height="12" fill="#0b0914"/>
+    <rect x="3" y="4" width="18" height="8" fill="#0b0914"/>
+    <!-- Left arm back/down, right arm forward/up -->
+    <rect x="2" y="8" width="4" height="9" fill="#0b0914"/>
+    <rect x="18" y="5" width="4" height="8" fill="#0b0914"/>
+    <!-- Left leg planted, right leg stomping high -->
+    <rect x="6" y="14" width="5" height="8" fill="#0b0914"/>
+    <rect x="13" y="14" width="5" height="5" fill="#0b0914"/>
+  </g>
+  <g id="armor">
+    <rect x="7" y="3" width="10" height="10" fill="#1e1b29"/>
+    <rect x="4" y="5" width="16" height="6" fill="#353147"/>
+    <rect x="8" y="4" width="8" height="7" fill="#353147"/>
+    <rect x="4" y="4" width="4" height="4" fill="#555070"/>
+    <rect x="16" y="4" width="4" height="4" fill="#555070"/>
+    <rect x="3" y="9" width="2" height="7" fill="#353147"/>
+    <rect x="19" y="6" width="2" height="6" fill="#353147"/>
+    <rect x="7" y="14" width="3" height="7" fill="#1e1b29"/>
+    <rect x="7" y="15" width="2" height="5" fill="#353147"/>
+    <rect x="14" y="14" width="3" height="4" fill="#353147"/>
+  </g>
+  <g id="details">
+    <rect x="10" y="7" width="4" height="4" fill="#5c2799"/>
+    <rect x="11" y="8" width="2" height="2" fill="#9d4edd"/>
+    <rect x="11" y="8" width="1" height="1" fill="#e0aaff"/>
+    <rect x="9" y="4" width="2" height="1" fill="#9d4edd"/>
+    <rect x="13" y="4" width="2" height="1" fill="#9d4edd"/>
+  </g>
+  <g id="highlights">
+    <rect x="5" y="4" width="2" height="1" fill="#9aa3b8"/>
+    <rect x="17" y="4" width="2" height="1" fill="#9aa3b8"/>
+    <rect x="9" y="3" width="6" height="1" fill="#555070"/>
+  </g>
+</svg>

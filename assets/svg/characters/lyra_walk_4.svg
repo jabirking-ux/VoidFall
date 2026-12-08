@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges">
+  <g id="shadow">
+    <rect x="6" y="21" width="11" height="2" fill="#120e1f" />
+    <rect x="5" y="21" width="1" height="1" fill="#120e1f" />
+    <rect x="17" y="21" width="1" height="1" fill="#120e1f" />
+  </g>
+  <g id="body">
+    <!-- Pointed Wizard Hat (neutral passing height) -->
+    <rect x="11" y="1" width="2" height="1" fill="#0b0914" />
+    <rect x="10" y="2" width="1" height="1" fill="#0b0914" />
+    <rect x="13" y="2" width="1" height="1" fill="#0b0914" />
+    <rect x="9" y="3" width="1" height="2" fill="#0b0914" />
+    <rect x="14" y="3" width="1" height="2" fill="#0b0914" />
+    <rect x="8" y="5" width="1" height="1" fill="#0b0914" />
+    <rect x="15" y="5" width="1" height="1" fill="#0b0914" />
+    <rect x="11" y="2" width="2" height="1" fill="#1f6fb2" />
+    <rect x="10" y="3" width="4" height="2" fill="#1f6fb2" />
+    <rect x="9" y="5" width="6" height="1" fill="#103259" />
+    <!-- Hat Brim -->
+    <rect x="6" y="6" width="12" height="1" fill="#103259" />
+    <rect x="5" y="6" width="1" height="1" fill="#0b0914" />
+    <rect x="18" y="6" width="1" height="1" fill="#0b0914" />
+    <rect x="6" y="7" width="12" height="1" fill="#0b0914" />
+    <!-- Face in Shadow -->
+    <rect x="9" y="7" width="6" height="3" fill="#120e1f" />
+    <rect x="8" y="7" width="1" height="3" fill="#0b0914" />
+    <rect x="15" y="7" width="1" height="3" fill="#0b0914" />
+    <!-- Flowing Robes (passing) -->
+    <rect x="8" y="10" width="8" height="9" fill="#1f6fb2" />
+    <rect x="7" y="10" width="1" height="9" fill="#0b0914" />
+    <rect x="16" y="10" width="1" height="9" fill="#0b0914" />
+    <rect x="6" y="16" width="1" height="3" fill="#0b0914" />
+    <rect x="17" y="16" width="1" height="3" fill="#0b0914" />
+    <rect x="7" y="16" width="1" height="3" fill="#103259" />
+    <rect x="16" y="16" width="1" height="3" fill="#103259" />
+    <rect x="7" y="20" width="10" height="1" fill="#0b0914" />
+    <!-- Passing Feet -->
+    <rect x="8" y="21" width="3" height="1" fill="#120e1f" />
+    <rect x="7" y="21" width="1" height="1" fill="#0b0914" />
+    <rect x="11" y="21" width="1" height="1" fill="#0b0914" />
+    <rect x="13" y="20" width="3" height="1" fill="#120e1f" />
+    <rect x="12" y="20" width="1" height="1" fill="#0b0914" />
+    <rect x="16" y="20" width="1" height="1" fill="#0b0914" />
+  </g>
+  <g id="armor">
+    <rect x="9" y="5" width="6" height="1" fill="#4cc9f0" />
+    <rect x="11" y="4" width="2" height="2" fill="#f4c430" />
+    <rect x="11" y="10" width="2" height="9" fill="#4cc9f0" />
+    <rect x="8" y="13" width="8" height="1" fill="#f4c430" />
+    <rect x="7" y="19" width="10" height="1" fill="#4cc9f0" />
+  </g>
+  <g id="details">
+    <!-- Staff upright -->
+    <rect x="19" y="6" width="1" height="15" fill="#6b470c" />
+    <rect x="18" y="6" width="1" height="15" fill="#0b0914" />
+    <rect x="20" y="6" width="1" height="15" fill="#0b0914" />
+    <rect x="19" y="21" width="1" height="1" fill="#0b0914" />
+    <!-- Staff Orb -->
+    <rect x="18" y="3" width="3" height="3" fill="#4cc9f0" />
+    <rect x="17" y="3" width="1" height="3" fill="#0b0914" />
+    <rect x="21" y="3" width="1" height="3" fill="#0b0914" />
+    <rect x="18" y="2" width="3" height="1" fill="#0b0914" />
+  </g>
+  <g id="highlights">
+    <rect x="10" y="8" width="1" height="1" fill="#caf0f8" />
+    <rect x="13" y="8" width="1" height="1" fill="#caf0f8" />
+    <rect x="19" y="4" width="1" height="1" fill="#caf0f8" />
+    <rect x="18" y="3" width="1" height="1" fill="#caf0f8" />
+    <rect x="11" y="4" width="1" height="1" fill="#fff3b0" />
+  </g>
+</svg>
