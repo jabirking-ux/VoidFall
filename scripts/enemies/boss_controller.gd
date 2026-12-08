@@ -78,6 +78,19 @@ func _physics_process(delta: float) -> void:
 
 	_update_visuals(delta)
 
+	if phase == 2:
+		_troop_timer -= delta
+		if _troop_timer <= 0.0:
+			_troop_timer = 20.0
+			_summon_boss_troops(1)
+			if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+				var lead_pos := player.global_position + player.velocity * 0.35
+				var aim := (lead_pos - position).normalized()
+				var proj_svg := _get_boss_proj_svg()
+				for offset_deg in [-14.0, 0.0, 14.0]:
+					var dir := aim.rotated(deg_to_rad(offset_deg))
+					enemy_manager.spawn_enemy_projectile(position, dir * 165.0, damage * 0.85, proj_svg)
+
 	if _dash_timer > 0.0:
 		_dash_timer = maxf(0.0, _dash_timer - delta)
 		position += _dash_vel * delta
