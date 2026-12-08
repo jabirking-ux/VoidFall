@@ -33,6 +33,7 @@ var _hit_flash_timer: float = 0.0
 var _textures: Array[Texture2D] = []
 var _anim_timer: float = 0.0
 var _anim_frame: int = 0
+var _troop_timer: float = 20.0
 
 
 func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerController, p_enemy_mgr: Node, hp_mult: float = 1.0) -> void:
@@ -275,7 +276,7 @@ func _trigger_phase_2_evolution() -> void:
 		for i in range(count):
 			var ang := (TAU / float(count)) * float(i)
 			enemy_manager.spawn_enemy_projectile(position, Vector2.from_angle(ang) * 145.0, damage * 0.9, proj_svg)
-	_summon_boss_troops(4)
+	_summon_boss_troops(6)
 
 
 func _summon_boss_troops(count: int) -> void:
