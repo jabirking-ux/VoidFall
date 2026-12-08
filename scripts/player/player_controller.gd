@@ -20,6 +20,7 @@ var character_cfg: Dictionary = {}
 var ability_id: String = "phase_dash"
 var ability_cd_total: float = 3.5
 var ability_cd_remaining: float = 0.0
+var _regen_timer: float = 0.0
 
 # Aggregated effective stats
 var max_hp: float = 100.0
