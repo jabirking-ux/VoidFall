@@ -137,7 +137,11 @@ static func make_panel_style(
 	sb.border_color = border
 	sb.border_width_left = border_w
 	sb.border_width_top = border_w
-	sb.border_width_right = border_w
+	sb.border_width_right = border_w + 1
+	sb.border_width_bottom = border_w + 1
+	sb.shadow_color = Color(0.02, 0.01, 0.05, 0.78)
+	sb.shadow_size = 2
+	sb.shadow_offset = Vector2(1, 1)
 	sb.border_width_bottom = border_w
 	sb.content_margin_left = pad_h
 	sb.content_margin_right = pad_h
