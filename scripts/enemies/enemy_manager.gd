@@ -289,7 +289,6 @@ func _step_enemy_behaviors(delta: float) -> void:
 				var dist := u.position.distance_to(ppos)
 				if dist <= 185.0 and dist > 16.0:
 					var dir := (ppos - u.position).normalized()
-					var dir := (player.global_position - u.position).normalized()
 					if randf() < 0.10:
 						var miss_sign := 1.0 if randf() < 0.5 else -1.0
 						dir = dir.rotated(deg_to_rad(randf_range(22.0, 42.0) * miss_sign))
