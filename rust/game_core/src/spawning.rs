@@ -29,7 +29,7 @@ pub fn evaluate_wave(
         (0.03 + (minutes - 1.0) * 0.025).clamp(0.0, 0.25)
     };
 
-    let desired_batch = (2.0 + minutes * 3.0 + minutes * minutes * 0.12).round() as i32;
+    let desired_batch = ((2.0 + minutes * 3.0 + minutes * minutes * 0.12) * 0.75).round() as i32;
     let available_slots = (max_enemies - active_enemies).max(0);
     let spawn_count = desired_batch.min(available_slots);
 

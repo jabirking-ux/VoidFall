@@ -224,6 +224,11 @@ func take_damage(amount: float) -> void:
 		if boss_id == "void_harbinger":
 			SaveManager.unlock_achievement("harbinger_down")
 		boss_killed.emit(boss_id, position, xp_value)
+		_active_telegraph.clear()
+		queue_redraw()
+		var tw := create_tween()
+		tw.tween_property(self, "modulate:a", 0.0, 0.35)
+		tw.tween_callback(queue_free)
 
 
 func _update_visuals(delta: float) -> void:
