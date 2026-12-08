@@ -59,13 +59,6 @@ func initialize_starting_weapon(char_id: String) -> void:
 	var cfg: Dictionary = DataRegistry.characters.get(char_id, {})
 	var start_w := str(cfg.get("starting_weapon", "void_cleave"))
 	add_or_level_weapon(start_w)
-	match char_id:
-		"vael":
-			add_or_level_weapon("crimson_lance")
-		"lyra":
-			add_or_level_weapon("frost_nova")
-		"kael":
-			add_or_level_weapon("void_cleave")
 
 
 func add_or_level_weapon(weapon_id: String) -> void:
