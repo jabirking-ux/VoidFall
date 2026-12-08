@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 90,
+  "total_assets": 96,
   "categories": [
     "bosses",
     "characters",
@@ -930,6 +930,55 @@
       ]
     },
     {
+      "id": "passive_astral_wings",
+      "path": "assets/svg/icons/passive_astral_wings.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_blood_chalice",
+      "path": "assets/svg/icons/passive_blood_chalice.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_chrono_shard",
+      "path": "assets/svg/icons/passive_chrono_shard.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_executioner_edge",
+      "path": "assets/svg/icons/passive_executioner_edge.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights"
+      ]
+    },
+    {
       "id": "passive_iron_core",
       "path": "assets/svg/icons/passive_iron_core.svg",
       "category": "icons",
@@ -1011,6 +1060,31 @@
         "body",
         "highlights",
         "outline"
+      ]
+    },
+    {
+      "id": "passive_vitality_heart",
+      "path": "assets/svg/icons/passive_vitality_heart.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights"
+      ]
+    },
+    {
+      "id": "passive_void_mirror",
+      "path": "assets/svg/icons/passive_void_mirror.svg",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
       ]
     },
     {

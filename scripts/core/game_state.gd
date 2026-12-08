@@ -51,7 +51,8 @@ func xp_for_level(lvl: int) -> int:
 func add_xp(amount: int) -> void:
 	if not is_run_active:
 		return
-	player_xp += amount
+	var boosted := maxi(1, ceili(float(amount) * 1.05))
+	player_xp += boosted
 	while player_xp >= next_xp_threshold:
 		player_xp -= next_xp_threshold
 		player_level += 1
