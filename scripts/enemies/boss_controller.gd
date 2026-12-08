@@ -215,8 +215,7 @@ func take_damage(amount: float) -> void:
 	GameState.boss_hp_changed.emit(hp, max_hp)
 
 	if phase == 1 and hp > 0.0 and hp <= max_hp * 0.5:
-		phase = 2
-		AudioManager.play_sfx("boss_spawn")
+		_trigger_phase_2_evolution()
 
 	if hp <= 0.0:
 		is_dead = true
@@ -229,6 +228,51 @@ func take_damage(amount: float) -> void:
 		var tw := create_tween()
 		tw.tween_property(self, "modulate:a", 0.0, 0.35)
 		tw.tween_callback(queue_free)
+
+
+func _trigger_phase_2_evolution() -> void:
+	phase = 2
+	hp = maxf(hp, max_hp * 0.60)
+	GameState.boss_hp_changed.emit(hp, max_hp)
+	AudioManager.play_sfx("boss_spawn")
+	if player and player.has_method("trigger_screen_shake"):
+		player.trigger_screen_shake(3.2, 0.25)
+
+	if sprite:
+		var tw := create_tween()
+		tw.tween_property(sprite, "scale", Vector2(1.38, 1.38), 0.18)
+		tw.tween_property(sprite, "scale", Vector2(1.18, 1.18), 0.22)
+
+	var ring_col := Color(0.969, 0.145, 0.306, 0.95)
+	match boss_id:
+		"thorn_warden":
+			ring_col = Color(0.392, 0.875, 0.420, 0.95)
+		"rune_sovereign":
+			ring_col = Color(0.616, 0.306, 0.867, 0.95)
+		"glacial_monarch":
+			ring_col = Color(0.298, 0.788, 0.941, 0.95)
+		"crimson_seraph":
+			ring_col = Color(0.969, 0.145, 0.306, 0.95)
+
+	if DisplayServer.get_name() != "headless":
+		var sp := Sprite2D.new()
+		sp.texture = SimBridge.load_texture_or_fallback("res://assets/svg/effects/frost_ring.svg", Vector2i(32, 32), ring_col)
+		sp.position = position
+		sp.modulate = ring_col
+		sp.scale = Vector2(0.6, 0.6)
+		sp.z_index = 6
+		get_parent().add_child(sp)
+		var rtw := create_tween()
+		rtw.tween_property(sp, "scale", Vector2(3.6, 3.6), 0.35)
+		rtw.parallel().tween_property(sp, "modulate:a", 0.0, 0.38)
+		rtw.tween_callback(sp.queue_free)
+
+	# Unique evolved ability burst
+	if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+		var count := 12 if boss_id in ["rune_sovereign", "crimson_seraph"] else 10
+		for i in range(count):
+			var ang := (TAU / float(count)) * float(i)
+			enemy_manager.spawn_enemy_projectile(position, Vector2.from_angle(ang) * 145.0, damage * 0.9)
 
 
 func _update_visuals(delta: float) -> void:
