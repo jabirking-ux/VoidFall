@@ -56,6 +56,13 @@ func spawn_pickup(pickup_type: String, pos: Vector2, value: int = 1) -> void:
 			return
 
 
+func magnetize_all() -> void:
+	for item in _pool:
+		if bool(item["active"]):
+			item["magnetized"] = true
+			item["speed"] = maxf(float(item["speed"]), 220.0)
+
+
 func spawn_xp(pos: Vector2, xp_amount: int) -> void:
 	var ptype := "xp_blue"
 	if xp_amount >= 25:
