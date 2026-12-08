@@ -16,6 +16,7 @@ var selected_character_id: String = "vael"
 var selected_stage_id: String = "forgotten_forest"
 
 var is_run_active: bool = false
+var simulation_no_autospawn: bool = false
 var run_elapsed: float = 0.0
 var run_kills: int = 0
 var run_shards_earned: int = 0

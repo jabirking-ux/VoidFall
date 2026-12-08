@@ -111,8 +111,12 @@ func _build_ui() -> void:
 	w_row.add_child(_world_select)
 	var launch_btn := Button.new()
 	launch_btn.text = "Start World"
-	launch_btn.pressed.connect(_on_start_world)
+	launch_btn.pressed.connect(func() -> void: _on_start_world(false))
 	w_row.add_child(launch_btn)
+	var sim_btn := Button.new()
+	sim_btn.text = "Sim (No Spawn)"
+	sim_btn.pressed.connect(func() -> void: _on_start_world(true))
+	w_row.add_child(sim_btn)
 
 	# Time skip
 	var t_row := HBoxContainer.new()
@@ -173,10 +177,11 @@ func _on_password_submitted(txt: String) -> void:
 		_pass_err.text = "Invalid password."
 
 
-func _on_start_world() -> void:
+func _on_start_world(no_autospawn: bool = false) -> void:
 	var sid := _world_select.get_item_text(_world_select.selected)
 	visible = false
 	get_tree().paused = false
+	GameState.simulation_no_autospawn = no_autospawn
 	GameState.start_new_run(GameState.selected_character_id, sid)
 	SceneRouter.go_to("res://scenes/main/arena_run.tscn")
 

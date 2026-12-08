@@ -98,6 +98,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _step_wave_director(delta: float) -> void:
+	if GameState.simulation_no_autospawn:
+		return
 	_wave_timer -= delta
 	if _wave_timer > 0.0:
 		return
