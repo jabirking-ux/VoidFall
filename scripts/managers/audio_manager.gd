@@ -189,14 +189,19 @@ func _synth_ambient_loop() -> AudioStreamWAV:
 	var count := int(SAMPLE_RATE * duration)
 	var bytes := PackedByteArray()
 	bytes.resize(count * 2)
-	var notes := [110.0, 130.81, 146.83, 130.81]
+	var bass_notes := [110.0, 110.0, 87.31, 98.0]
+	var arp_notes := [220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 220.0, 196.0]
 	for i in range(count):
 		var t := float(i) / float(SAMPLE_RATE)
-		var bar := int(t) % notes.size()
-		var root := float(notes[bar])
-		var pad := sin(TAU * root * t) * 0.35 + sin(TAU * (root * 1.5) * t) * 0.20 + sin(TAU * 55.0 * t) * 0.25
-		var pulse := 0.65 + 0.35 * sin(TAU * 0.5 * t)
-		var s16 := int(clampf(pad * pulse * 0.35, -1.0, 1.0) * 32767.0)
+		var bar := int(t) % bass_notes.size()
+		var step := int(t * 4.0) % arp_notes.size()
+		var step_t := fmod(t * 4.0, 1.0)
+		var bass := sin(TAU * float(bass_notes[bar]) * 0.5 * t) * 0.38
+		var arp_env := exp(-step_t * 4.5)
+		var arp := sin(TAU * float(arp_notes[step]) * t) * 0.22 * arp_env
+		var pad := sin(TAU * float(bass_notes[bar]) * t) * 0.16 + sin(TAU * float(bass_notes[bar]) * 1.5 * t) * 0.10
+		var mix := (bass + arp + pad) * 0.42
+		var s16 := int(clampf(mix, -1.0, 1.0) * 32767.0)
 		bytes.encode_s16(i * 2, s16)
 	return _make_wav(bytes, true)
 

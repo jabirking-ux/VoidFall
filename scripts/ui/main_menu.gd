@@ -16,6 +16,7 @@ func _ready() -> void:
 	theme = UITheme.get_theme()
 	UITheme.animate_corner_reveal(self)
 	AudioManager.start_ambient_music()
+	AudioManager.start_ambient_music()
 
 	_title_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_TITLE)
 	_title_label.add_theme_color_override("font_color", UITheme.color("ui_text_primary", Color("#f1ecf8")))

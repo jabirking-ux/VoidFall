@@ -236,7 +236,10 @@ func _on_enemy_damaged(pos: Vector2, amount: float, is_crit: bool) -> void:
 func _on_level_up(_new_level: int) -> void:
 	AudioManager.play_sfx("level_up")
 	var choices := weapon_manager.get_upgrade_choices(3)
-	if _upgrade_modal and _upgrade_modal.has_method("show_choices"):
+	if _upgrade_modal and _upgrade_modal.has_method("show_options"):
+		get_tree().paused = true
+		_upgrade_modal.show_options(choices)
+	elif _upgrade_modal and _upgrade_modal.has_method("show_choices"):
 		get_tree().paused = true
 		_upgrade_modal.show_choices(choices)
 	elif not choices.is_empty():
