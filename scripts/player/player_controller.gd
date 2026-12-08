@@ -89,7 +89,7 @@ func _load_character_sprites(sprite_base: String) -> void:
 	elif character_id == "kael":
 		fallback_col = Color(0.957, 0.769, 0.188)
 
-	for state_name in ["idle_0", "idle_1", "walk_0", "walk_1"]:
+	for state_name in ["idle_0", "idle_1", "walk_0", "walk_1", "walk_2", "walk_3"]:
 		var path := "%s_%s.svg" % [sprite_base, state_name]
 		_textures[state_name] = SimBridge.load_texture_or_fallback(path, Vector2i(24, 24), fallback_col)
 

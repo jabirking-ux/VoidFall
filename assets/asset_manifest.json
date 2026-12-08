@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 120,
+  "total_assets": 126,
   "categories": [
     "bosses",
     "characters",
@@ -170,6 +170,36 @@
       ]
     },
     {
+      "id": "kael_walk_2",
+      "path": "assets/svg/characters/kael_walk_2.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "kael_walk_3",
+      "path": "assets/svg/characters/kael_walk_3.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
       "id": "lyra_idle_0",
       "path": "assets/svg/characters/lyra_idle_0.svg",
       "category": "characters",
@@ -230,6 +260,36 @@
       ]
     },
     {
+      "id": "lyra_walk_2",
+      "path": "assets/svg/characters/lyra_walk_2.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "lyra_walk_3",
+      "path": "assets/svg/characters/lyra_walk_3.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
       "id": "vael_idle_0",
       "path": "assets/svg/characters/vael_idle_0.svg",
       "category": "characters",
@@ -277,6 +337,36 @@
     {
       "id": "vael_walk_1",
       "path": "assets/svg/characters/vael_walk_1.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "vael_walk_2",
+      "path": "assets/svg/characters/vael_walk_2.svg",
+      "category": "characters",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "vael_walk_3",
+      "path": "assets/svg/characters/vael_walk_3.svg",
       "category": "characters",
       "width": 24,
       "height": 24,

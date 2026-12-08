@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges">
+  <g id="shadow">
+    <rect x="5" y="21" width="13" height="2" fill="#120e1f" />
+    <rect x="4" y="21" width="1" height="1" fill="#120e1f" />
+    <rect x="18" y="21" width="1" height="1" fill="#120e1f" />
+  </g>
+  <g id="body">
+    <!-- Pointed Wizard Hat (1px up bob) -->
+    <rect x="11" y="0" width="2" height="1" fill="#0b0914" />
+    <rect x="10" y="1" width="1" height="1" fill="#0b0914" />
+    <rect x="13" y="1" width="1" height="1" fill="#0b0914" />
+    <rect x="9" y="2" width="1" height="2" fill="#0b0914" />
+    <rect x="14" y="2" width="1" height="2" fill="#0b0914" />
+    <rect x="8" y="4" width="1" height="1" fill="#0b0914" />
+    <rect x="15" y="4" width="1" height="1" fill="#0b0914" />
+    <rect x="11" y="1" width="2" height="1" fill="#1f6fb2" />
+    <rect x="10" y="2" width="4" height="2" fill="#1f6fb2" />
+    <rect x="9" y="4" width="6" height="1" fill="#103259" />
+    <!-- Hat Brim -->
+    <rect x="6" y="5" width="12" height="1" fill="#103259" />
+    <rect x="5" y="5" width="1" height="1" fill="#0b0914" />
+    <rect x="18" y="5" width="1" height="1" fill="#0b0914" />
+    <rect x="6" y="6" width="12" height="1" fill="#0b0914" />
+    <!-- Face in Shadow -->
+    <rect x="9" y="6" width="6" height="3" fill="#120e1f" />
+    <rect x="8" y="6" width="1" height="3" fill="#0b0914" />
+    <rect x="15" y="6" width="1" height="3" fill="#0b0914" />
+    <!-- Flowing Robes (swaying right) -->
+    <rect x="8" y="9" width="8" height="9" fill="#1f6fb2" />
+    <rect x="7" y="9" width="1" height="9" fill="#0b0914" />
+    <rect x="16" y="9" width="1" height="9" fill="#0b0914" />
+    <rect x="6" y="15" width="1" height="3" fill="#0b0914" />
+    <rect x="18" y="15" width="1" height="4" fill="#0b0914" />
+    <rect x="7" y="15" width="1" height="3" fill="#103259" />
+    <rect x="16" y="15" width="2" height="4" fill="#103259" />
+    <rect x="7" y="19" width="11" height="1" fill="#0b0914" />
+    <!-- Opposite Stride Feet: Left back, Right forward -->
+    <rect x="7" y="19" width="3" height="1" fill="#120e1f" />
+    <rect x="6" y="19" width="1" height="1" fill="#0b0914" />
+    <rect x="10" y="19" width="1" height="1" fill="#0b0914" />
+    <rect x="7" y="20" width="3" height="1" fill="#0b0914" />
+
+    <rect x="14" y="20" width="3" height="1" fill="#120e1f" />
+    <rect x="13" y="20" width="1" height="1" fill="#0b0914" />
+    <rect x="17" y="20" width="1" height="1" fill="#0b0914" />
+    <rect x="14" y="21" width="3" height="1" fill="#0b0914" />
+  </g>
+  <g id="armor">
+    <rect x="9" y="4" width="6" height="1" fill="#4cc9f0" />
+    <rect x="11" y="3" width="2" height="2" fill="#f4c430" />
+    <rect x="11" y="9" width="2" height="9" fill="#4cc9f0" />
+    <rect x="8" y="12" width="8" height="1" fill="#f4c430" />
+    <rect x="7" y="18" width="11" height="1" fill="#4cc9f0" />
+  </g>
+  <g id="details">
+    <!-- Staff tilting back -->
+    <rect x="18" y="5" width="1" height="6" fill="#6b470c" />
+    <rect x="19" y="11" width="1" height="9" fill="#6b470c" />
+    <rect x="17" y="5" width="1" height="6" fill="#0b0914" />
+    <rect x="19" y="5" width="1" height="6" fill="#0b0914" />
+    <rect x="18" y="11" width="1" height="9" fill="#0b0914" />
+    <rect x="20" y="11" width="1" height="9" fill="#0b0914" />
+    <rect x="19" y="20" width="1" height="1" fill="#0b0914" />
+    <!-- Staff Orb -->
+    <rect x="17" y="2" width="3" height="3" fill="#4cc9f0" />
+    <rect x="16" y="2" width="1" height="3" fill="#0b0914" />
+    <rect x="20" y="2" width="1" height="3" fill="#0b0914" />
+    <rect x="17" y="1" width="3" height="1" fill="#0b0914" />
+  </g>
+  <g id="highlights">
+    <rect x="10" y="7" width="1" height="1" fill="#caf0f8" />
+    <rect x="13" y="7" width="1" height="1" fill="#caf0f8" />
+    <rect x="18" y="3" width="1" height="1" fill="#caf0f8" />
+    <rect x="17" y="2" width="1" height="1" fill="#caf0f8" />
+    <rect x="11" y="3" width="1" height="1" fill="#fff3b0" />
+  </g>
+</svg>
