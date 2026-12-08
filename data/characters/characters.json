@@ -14,7 +14,7 @@
       },
       "stats": {
         "max_hp": 100.0,
-        "move_speed": 98.0,
+        "move_speed": 108.0,
         "armor": 1.0,
         "might": 1.05,
         "area": 1.0,
@@ -40,7 +40,7 @@
       },
       "stats": {
         "max_hp": 85.0,
-        "move_speed": 92.0,
+        "move_speed": 102.0,
         "armor": 0.0,
         "might": 1.10,
         "area": 1.15,
@@ -66,7 +66,7 @@
       },
       "stats": {
         "max_hp": 140.0,
-        "move_speed": 82.0,
+        "move_speed": 91.0,
         "armor": 3.0,
         "might": 1.0,
         "area": 1.10,
