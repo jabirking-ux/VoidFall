@@ -74,6 +74,10 @@ func _build_sfx_bank() -> void:
 	_sfx_streams["boss_spawn"] = _synth_arpeggio([110.0, 103.8, 98.0, 73.4], 0.18, 0.38)
 
 
+func _soft_clip(x: float) -> float:
+	return tanh(x)
+
+
 func _synth_chime(freq_start: float, freq_end: float, duration: float, gain: float) -> AudioStreamWAV:
 	var count := int(SAMPLE_RATE * duration)
 	var bytes := PackedByteArray()
@@ -83,10 +87,11 @@ func _synth_chime(freq_start: float, freq_end: float, duration: float, gain: flo
 		var t := float(i) / float(count)
 		var freq := lerpf(freq_start, freq_end, 1.0 - pow(1.0 - t, 2.0))
 		phase += TAU * freq / float(SAMPLE_RATE)
-		var sample := sin(phase) * 0.75 + sin(phase * 2.0) * 0.25
-		var attack := minf(1.0, t * 25.0)
-		var env := attack * exp(-t * 5.5) * gain
-		var s16 := int(clampf(sample * env, -1.0, 1.0) * 32767.0)
+		var sample := sin(phase) * 0.72 + sin(phase * 2.0) * 0.20 + sin(phase * 3.0) * 0.08 * exp(-t * 8.0)
+		var attack := minf(1.0, t / 0.06)
+		var tail := minf(1.0, (1.0 - t) / 0.08)
+		var env := attack * tail * exp(-t * 5.0) * gain
+		var s16 := int(clampf(_soft_clip(sample * env), -1.0, 1.0) * 32767.0)
 		bytes.encode_s16(i * 2, s16)
 	return _make_wav(bytes, false)
 
@@ -96,14 +101,18 @@ func _synth_punch(freq_start: float, freq_end: float, duration: float, gain: flo
 	var bytes := PackedByteArray()
 	bytes.resize(count * 2)
 	var phase := 0.0
+	var lp_noise := 0.0
 	for i in range(count):
 		var t := float(i) / float(count)
-		var freq := lerpf(freq_start, freq_end, pow(t, 0.45))
+		var freq := lerpf(freq_start, freq_end, pow(t, 0.42))
 		phase += TAU * freq / float(SAMPLE_RATE)
-		var body := sin(phase) * 0.8 + sin(phase * 0.5) * 0.2
-		var transient := randf_range(-0.35, 0.35) * exp(-t * 28.0)
-		var env := exp(-t * 6.0) * gain
-		var s16 := int(clampf((body + transient) * env, -1.0, 1.0) * 32767.0)
+		var body := sin(phase) * 0.78 + sin(phase * 0.5) * 0.22
+		lp_noise = lerpf(lp_noise, randf_range(-1.0, 1.0), 0.35)
+		var transient := lp_noise * exp(-t * 24.0) * 0.35
+		var attack := minf(1.0, t / 0.03)
+		var tail := minf(1.0, (1.0 - t) / 0.08)
+		var env := attack * tail * exp(-t * 5.5) * gain
+		var s16 := int(clampf(_soft_clip((body + transient) * env), -1.0, 1.0) * 32767.0)
 		bytes.encode_s16(i * 2, s16)
 	return _make_wav(bytes, false)
 
@@ -112,16 +121,19 @@ func _synth_whoosh(duration: float, gain: float) -> AudioStreamWAV:
 	var count := int(SAMPLE_RATE * duration)
 	var bytes := PackedByteArray()
 	bytes.resize(count * 2)
-	var lp := 0.0
+	var lp1 := 0.0
+	var lp2 := 0.0
 	var phase := 0.0
 	for i in range(count):
 		var t := float(i) / float(count)
 		var white := randf_range(-1.0, 1.0)
-		lp = lerpf(lp, white, lerpf(0.32, 0.06, t))
-		phase += TAU * lerpf(420.0, 160.0, t) / float(SAMPLE_RATE)
-		var sample := lp * 0.7 + sin(phase) * 0.3
-		var env := sin(t * PI) * exp(-t * 2.2) * gain
-		var s16 := int(clampf(sample * env, -1.0, 1.0) * 32767.0)
+		var cutoff := lerpf(0.28, 0.05, t)
+		lp1 = lerpf(lp1, white, cutoff)
+		lp2 = lerpf(lp2, lp1, cutoff)
+		phase += TAU * lerpf(400.0, 150.0, t) / float(SAMPLE_RATE)
+		var sample := lp2 * 0.75 + sin(phase) * 0.25
+		var env := sin(t * PI) * exp(-t * 1.8) * gain
+		var s16 := int(clampf(_soft_clip(sample * env), -1.0, 1.0) * 32767.0)
 		bytes.encode_s16(i * 2, s16)
 	return _make_wav(bytes, false)
 
@@ -177,31 +189,62 @@ func _synth_arpeggio(freqs: Array, step_dur: float, gain: float) -> AudioStreamW
 		for i in range(step_samples):
 			var t := float(i) / float(step_samples)
 			phase += TAU * f / float(SAMPLE_RATE)
-			var sample := (sin(phase) * 0.7 + (1.0 if sin(phase * 2.0) > 0.0 else -1.0) * 0.2)
-			var env := (1.0 - t * 0.65) * gain
-			var s16 := int(clampf(sample * env, -1.0, 1.0) * 32767.0)
+			var tri := asin(sin(phase * 2.0)) * (2.0 / PI)
+			var sample := sin(phase) * 0.72 + tri * 0.22
+			var attack := minf(1.0, t / 0.08)
+			var release := minf(1.0, (1.0 - t) / 0.12)
+			var env := attack * release * exp(-t * 2.2) * gain
+			var s16 := int(clampf(_soft_clip(sample * env), -1.0, 1.0) * 32767.0)
 			bytes.encode_s16((idx * step_samples + i) * 2, s16)
 	return _make_wav(bytes, false)
 
 
 func _synth_ambient_loop() -> AudioStreamWAV:
-	var duration := 4.0
+	var duration := 8.0
 	var count := int(SAMPLE_RATE * duration)
 	var bytes := PackedByteArray()
 	bytes.resize(count * 2)
-	var bass_notes := [110.0, 110.0, 87.31, 98.0]
-	var arp_notes := [220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 220.0, 196.0]
+	# 4-bar dark-arcane progression in A minor (Am - F - G - Em), 2.0s per bar.
+	var bass_roots := [110.0, 87.31, 98.0, 82.41]
+	var arp_patterns := [
+		[220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 220.0, 196.0],
+		[174.61, 220.0, 261.63, 349.23, 261.63, 220.0, 174.61, 164.81],
+		[196.0, 246.94, 293.66, 392.0, 293.66, 246.94, 196.0, 174.61],
+		[164.81, 196.0, 246.94, 329.63, 246.94, 196.0, 164.81, 146.83],
+	]
+	var arp_phase := 0.0
+	var lp_pulse := 0.0
 	for i in range(count):
 		var t := float(i) / float(SAMPLE_RATE)
-		var bar := int(t) % bass_notes.size()
-		var step := int(t * 4.0) % arp_notes.size()
+		var bar := int(t / 2.0) % bass_roots.size()
+		var bar_t := fmod(t, 2.0) / 2.0
+		var root := float(bass_roots[bar])
+
+		# Detuned warm sub-bass with 8th-note synthwave pulse.
+		var bass_pulse := 0.55 + 0.45 * exp(-fmod(t * 4.0, 1.0) * 3.5)
+		var bass_f := root * 0.5
+		var bass_a := sin(TAU * (bass_f - 0.35) * t)
+		var bass_b := sin(TAU * (bass_f + 0.35) * t)
+		var bass := (bass_a + bass_b) * 0.5 * 0.36 * bass_pulse
+
+		# Soft filtered pulse pad (root + fifth + minor third) with slow LFO sweep.
+		var lfo := 0.5 + 0.5 * sin(TAU * t * 0.25)
+		var raw_pulse := sin(TAU * root * t) * 0.55 + sin(TAU * root * 1.5 * t) * 0.30 + sin(TAU * root * 1.189 * t) * 0.15
+		lp_pulse = lerpf(lp_pulse, raw_pulse, lerpf(0.08, 0.24, lfo))
+		var bar_env := minf(1.0, bar_t / 0.06) * minf(1.0, (1.0 - bar_t) / 0.06)
+		var pad := lp_pulse * 0.26 * (0.65 + 0.35 * bar_env)
+
+		# Melodic minor-key arpeggio (4 steps per second = 8 steps per 2s bar).
+		var step := int(t * 4.0) % 8
 		var step_t := fmod(t * 4.0, 1.0)
-		var bass := sin(TAU * float(bass_notes[bar]) * 0.5 * t) * 0.38
-		var arp_env := exp(-step_t * 4.5)
-		var arp := sin(TAU * float(arp_notes[step]) * t) * 0.22 * arp_env
-		var pad := sin(TAU * float(bass_notes[bar]) * t) * 0.16 + sin(TAU * float(bass_notes[bar]) * 1.5 * t) * 0.10
-		var mix := (bass + arp + pad) * 0.42
-		var s16 := int(clampf(mix, -1.0, 1.0) * 32767.0)
+		var arp_freq := float(arp_patterns[bar][step])
+		arp_phase += TAU * arp_freq / float(SAMPLE_RATE)
+		var arp_attack := minf(1.0, step_t / 0.06)
+		var arp_env := arp_attack * exp(-step_t * 4.2)
+		var arp := (sin(arp_phase) * 0.78 + sin(arp_phase * 2.0) * 0.16) * 0.20 * arp_env
+
+		var mix := (bass + pad + arp) * 0.78
+		var s16 := int(clampf(_soft_clip(mix), -1.0, 1.0) * 32767.0)
 		bytes.encode_s16(i * 2, s16)
 	return _make_wav(bytes, true)
 

@@ -163,6 +163,8 @@ func spawn_enemy(enemy_id: String, pos: Vector2, hp_mult: float = 1.0, speed_mul
 	_next_sim_id += 1
 	var texs: Array[Texture2D] = _textures_cache.get(enemy_id, [])
 	unit.activate(sim_id, pos, cfg, hp_mult, speed_mult, texs)
+	var dmg_mult := 0.80 * (1.0 + 0.05 * floorf(GameState.run_elapsed / 60.0))
+	unit.damage *= dmg_mult
 	_active_by_id[sim_id] = unit
 
 	sim_bridge.spawn_enemy(
