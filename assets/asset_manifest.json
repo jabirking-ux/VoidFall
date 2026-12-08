@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 96,
+  "total_assets": 102,
   "categories": [
     "bosses",
     "characters",
@@ -938,7 +938,10 @@
       "view_box": "0 0 16 16",
       "groups": [
         "body",
-        "highlights"
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
       ]
     },
     {
@@ -951,7 +954,9 @@
       "groups": [
         "body",
         "details",
-        "highlights"
+        "highlights",
+        "outline",
+        "shadow"
       ]
     },
     {
@@ -963,7 +968,10 @@
       "view_box": "0 0 16 16",
       "groups": [
         "body",
-        "highlights"
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
       ]
     },
     {
@@ -975,7 +983,10 @@
       "view_box": "0 0 16 16",
       "groups": [
         "body",
-        "highlights"
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
       ]
     },
     {
@@ -1071,7 +1082,10 @@
       "view_box": "0 0 16 16",
       "groups": [
         "body",
-        "highlights"
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
       ]
     },
     {
@@ -1084,7 +1098,9 @@
       "groups": [
         "body",
         "details",
-        "highlights"
+        "highlights",
+        "outline",
+        "shadow"
       ]
     },
     {
@@ -1172,6 +1188,21 @@
       ]
     },
     {
+      "id": "hud_ability",
+      "path": "assets/svg/ui/hud_ability.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
+      ]
+    },
+    {
       "id": "hud_heart",
       "path": "assets/svg/ui/hud_heart.svg",
       "category": "ui",
@@ -1183,6 +1214,36 @@
         "highlights",
         "midtone",
         "outline"
+      ]
+    },
+    {
+      "id": "hud_kills",
+      "path": "assets/svg/ui/hud_kills.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
+      ]
+    },
+    {
+      "id": "hud_level",
+      "path": "assets/svg/ui/hud_level.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
       ]
     },
     {
@@ -1213,6 +1274,21 @@
       ]
     },
     {
+      "id": "hud_timer",
+      "path": "assets/svg/ui/hud_timer.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
+      ]
+    },
+    {
       "id": "title_emblem",
       "path": "assets/svg/ui/title_emblem.svg",
       "category": "ui",
@@ -1226,6 +1302,36 @@
         "outline",
         "shadow",
         "wings"
+      ]
+    },
+    {
+      "id": "ui_settings",
+      "path": "assets/svg/ui/ui_settings.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
+      ]
+    },
+    {
+      "id": "ui_trophy",
+      "path": "assets/svg/ui/ui_trophy.svg",
+      "category": "ui",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "outline",
+        "shadow"
       ]
     },
     {
