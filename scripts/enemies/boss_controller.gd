@@ -126,9 +126,21 @@ func _clamp_pos() -> void:
 
 
 func _start_next_telegraph() -> void:
-	var patterns := ["dash_slam", "radial_volley"]
-	if boss_id == "archon_of_ashes" or phase == 2:
-		patterns.append("void_pillars")
+	var patterns: Array[String] = ["dash_slam", "radial_volley"]
+	match boss_id:
+		"thorn_warden":
+			patterns = ["void_pillars", "radial_volley"]
+		"rune_sovereign":
+			patterns = ["radial_volley", "void_pillars"]
+		"archon_of_ashes":
+			patterns = ["dash_slam", "void_pillars", "radial_volley"]
+		"glacial_monarch":
+			patterns = ["radial_volley", "dash_slam"]
+		"crimson_seraph":
+			patterns = ["dash_slam", "radial_volley"]
+		_:
+			if phase == 2:
+				patterns.append("void_pillars")
 
 	var pattern: String = patterns[_attack_pattern_idx % patterns.size()]
 	_attack_pattern_idx += 1
