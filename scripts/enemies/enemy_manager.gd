@@ -112,7 +112,9 @@ func _step_wave_director(delta: float) -> void:
 
 	if boss_trigger != "" and not _spawned_bosses.has(boss_trigger):
 		_spawned_bosses[boss_trigger] = true
-		var boss_id := "archon_of_ashes" if boss_trigger == "archon_of_ashes" else "void_harbinger"
+		var stage_cfg: Dictionary = DataRegistry.stages.get(GameState.selected_stage_id, {})
+		var major_boss_id := str(stage_cfg.get("boss_id", "archon_of_ashes"))
+		var boss_id := major_boss_id if boss_trigger == "archon_of_ashes" else "void_harbinger"
 		spawn_boss(boss_id, hp_mult)
 
 	for _i in range(spawn_count):

@@ -129,6 +129,58 @@
       "radius": 22.0,
       "xp_value": 200,
       "sprite": "res://assets/svg/bosses/archon_of_ashes"
+    },
+    {
+      "id": "thorn_warden",
+      "name": "Thorn Warden",
+      "archetype": "major_boss",
+      "ai_type": 7,
+      "hp": 4000.0,
+      "speed": 54.0,
+      "damage": 42.0,
+      "armor": 7.0,
+      "radius": 22.0,
+      "xp_value": 200,
+      "sprite": "res://assets/svg/bosses/void_harbinger"
+    },
+    {
+      "id": "rune_sovereign",
+      "name": "Rune Sovereign",
+      "archetype": "major_boss",
+      "ai_type": 7,
+      "hp": 4200.0,
+      "speed": 62.0,
+      "damage": 45.0,
+      "armor": 6.0,
+      "radius": 22.0,
+      "xp_value": 200,
+      "sprite": "res://assets/svg/bosses/void_harbinger"
+    },
+    {
+      "id": "glacial_monarch",
+      "name": "Glacial Monarch",
+      "archetype": "major_boss",
+      "ai_type": 7,
+      "hp": 5000.0,
+      "speed": 52.0,
+      "damage": 50.0,
+      "armor": 10.0,
+      "radius": 22.0,
+      "xp_value": 220,
+      "sprite": "res://assets/svg/bosses/archon_of_ashes"
+    },
+    {
+      "id": "crimson_seraph",
+      "name": "Crimson Seraph",
+      "archetype": "major_boss",
+      "ai_type": 7,
+      "hp": 5400.0,
+      "speed": 64.0,
+      "damage": 55.0,
+      "armor": 8.0,
+      "radius": 22.0,
+      "xp_value": 250,
+      "sprite": "res://assets/svg/bosses/archon_of_ashes"
     }
   ]
 }
