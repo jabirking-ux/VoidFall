@@ -220,3 +220,17 @@ void fragment() {
 		if is_instance_valid(control):
 			control.material = null
 	)
+
+
+static func animate_pop_in(control: Control, delay: float = 0.0, duration: float = 0.18) -> void:
+	if control == null or DisplayServer.get_name() == "headless":
+		return
+	control.pivot_offset = control.size * 0.5
+	control.scale = Vector2(0.85, 0.85)
+	control.modulate.a = 0.0
+	var tw := control.create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	if delay > 0.0:
+		tw.tween_interval(delay)
+	tw.tween_property(control, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(control, "modulate:a", 1.0, duration * 0.8)
