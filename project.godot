@@ -23,6 +23,7 @@ SaveManager="*res://scripts/managers/save_manager.gd"
 AudioManager="*res://scripts/managers/audio_manager.gd"
 GameState="*res://scripts/core/game_state.gd"
 SceneRouter="*res://scripts/core/scene_router.gd"
+DevConsole="*res://scripts/systems/dev_console.gd"
 
 [display]
 
