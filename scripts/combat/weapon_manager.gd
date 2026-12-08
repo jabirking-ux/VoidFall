@@ -279,7 +279,14 @@ func _fire_melee(w: WeaponInstance) -> void:
 	var dmg := w.get_damage(player.might)
 	var rad := w.get_range(player.area)
 	var is_360 := (w.id == "eclipse_rend")
-	var base_angle := player.facing_dir.angle()
+	var aim_dir := player.facing_dir.normalized()
+	if not is_360:
+		var nearest_id := sim_bridge.query_nearest_enemy(player.global_position.x, player.global_position.y, rad * 1.35)
+		if nearest_id != -1 and enemy_manager.has_enemy(nearest_id):
+			var to_enemy := enemy_manager.get_enemy_pos(nearest_id) - player.global_position
+			if to_enemy.length_squared() > 0.001:
+				aim_dir = to_enemy.normalized()
+	var base_angle := aim_dir.angle()
 	var count := 2 if is_360 else 1
 
 	AudioManager.play_sfx("slash")
@@ -301,7 +308,7 @@ func _fire_melee(w: WeaponInstance) -> void:
 		var epos := enemy_manager.get_enemy_pos(int(eid))
 		if not is_360:
 			var dir := (epos - player.global_position).normalized()
-			if dir.dot(player.facing_dir.normalized()) < cos(deg_to_rad(75.0)):
+			if dir.dot(aim_dir) < cos(deg_to_rad(75.0)):
 				continue
 		enemy_manager.damage_enemy(int(eid), dmg, player.crit_chance, player.global_position, 45.0, status)
 

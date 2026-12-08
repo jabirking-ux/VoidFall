@@ -78,7 +78,7 @@ func _preload_enemy_textures() -> void:
 		var sz := Vector2i(16, 16) if rad <= 7 else (Vector2i(24, 24) if rad <= 10 else Vector2i(32, 32))
 		var col: Color = fallback_colors.get(eid, Color(0.616, 0.306, 0.867))
 		var arr: Array[Texture2D] = []
-		for suffix in ["_0.svg", "_1.svg", ".svg"]:
+		for suffix in ["_idle_0.svg", "_walk_0.svg", "_walk_1.svg"]:
 			var path: String = sprite_base + str(suffix)
 			if ResourceLoader.exists(path):
 				arr.append(SimBridge.load_texture_or_fallback(path, sz, col))
