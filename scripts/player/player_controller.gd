@@ -222,9 +222,20 @@ func _activate_ability() -> void:
 			AudioManager.play_sfx("dash")
 			ability_triggered.emit("phase_dash", global_position, 24.0 * area, 18.0 * might)
 		"nova_pulse":
-			var rad := 85.0 * area
-			var dmg := 34.0 * might
+			var rad := 115.0 * area
+			var dmg := 44.0 * might
 			_spawn_ring(global_position, rad, Color(0.298, 0.788, 0.941, 0.85), 0.35)
+			var pulse_sp := Sprite2D.new()
+			pulse_sp.texture = SimBridge.load_texture_or_fallback("res://assets/svg/effects/frost_ring.svg", Vector2i(32, 32), Color(0.298, 0.788, 0.941))
+			pulse_sp.position = global_position
+			pulse_sp.scale = Vector2(0.5, 0.5)
+			pulse_sp.z_index = 6
+			get_parent().add_child(pulse_sp)
+			var ptw := create_tween()
+			var target_sc := maxf(1.5, rad / 16.0)
+			ptw.tween_property(pulse_sp, "scale", Vector2(target_sc, target_sc), 0.28)
+			ptw.parallel().tween_property(pulse_sp, "modulate:a", 0.0, 0.30)
+			ptw.tween_callback(pulse_sp.queue_free)
 			AudioManager.play_sfx("explosion")
 			trigger_screen_shake(2.5)
 			if enemy_manager and enemy_manager.has_method("damage_enemies_in_radius"):

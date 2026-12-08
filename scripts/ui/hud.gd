@@ -155,7 +155,8 @@ func _populate_slots(container: HBoxContainer, items: Array, is_weapon: bool) ->
 
 		var slot := PanelContainer.new()
 		slot.custom_minimum_size = Vector2(16, 16)
-		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		slot.mouse_filter = Control.MOUSE_FILTER_PASS
+		slot.tooltip_text = "%s (LV %d)\n%s" % [str(cfg.get("name", item_id)), level, str(cfg.get("description", ""))]
 		var border_col := UITheme.color("gold_bright", Color("#f4c430")) if evolved else UITheme.color("ui_border", Color("#4a3b75"))
 		slot.add_theme_stylebox_override("panel", UITheme.make_panel_style(UITheme.color("ui_bg_dark", Color("#0f0c1a")), border_col, 1, 1, 1))
 

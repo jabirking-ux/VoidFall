@@ -35,16 +35,16 @@
       "active_ability": {
         "id": "nova_pulse",
         "name": "Nova Pulse",
-        "cooldown": 5.0,
+        "cooldown": 3.5,
         "description": "Emit a radial astral pulse that knocks back and shocks nearby foes."
       },
       "stats": {
-        "max_hp": 102.0,
-        "move_speed": 102.0,
-        "armor": 0.0,
-        "might": 1.25,
-        "area": 1.15,
-        "cooldown_mult": 0.90,
+        "max_hp": 120.0,
+        "move_speed": 108.0,
+        "armor": 1.0,
+        "might": 1.35,
+        "area": 1.25,
+        "cooldown_mult": 0.85,
         "pickup_radius": 44.0,
         "crit_chance": 0.08
       },
