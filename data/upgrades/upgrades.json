@@ -81,16 +81,6 @@
       "icon": "res://assets/svg/icons/passive_magnet_core.svg"
     },
     {
-      "id": "chrono_shard",
-      "name": "Chrono Shard",
-      "description": "-10% Weapon & Ability Cooldown per level.",
-      "max_level": 5,
-      "rarity": "rare",
-      "stat": "cooldown_mult",
-      "per_level": -0.10,
-      "icon": "res://assets/svg/icons/passive_chrono_shard.svg"
-    },
-    {
       "id": "vitality_heart",
       "name": "Vitality Heart",
       "description": "+25 Max HP per level.",
@@ -111,34 +101,34 @@
       "icon": "res://assets/svg/icons/passive_executioner_edge.svg"
     },
     {
-      "id": "void_mirror",
-      "name": "Void Mirror",
-      "description": "+15% Weapon Area per level.",
-      "max_level": 5,
-      "rarity": "rare",
-      "stat": "area",
-      "per_level": 0.15,
-      "icon": "res://assets/svg/icons/passive_void_mirror.svg"
+      "id": "void_pact",
+      "name": "Void Pact",
+      "description": "One-time: +25% All Damage.",
+      "max_level": 1,
+      "rarity": "epic",
+      "stat": "might",
+      "per_level": 0.25,
+      "icon": "res://assets/svg/icons/passive_blood_chalice.svg"
     },
     {
-      "id": "astral_wings",
-      "name": "Astral Wings",
-      "description": "+12% Move Speed per level.",
-      "max_level": 5,
+      "id": "phase_reflex",
+      "name": "Phase Reflex",
+      "description": "One-time: +15% Crit Chance.",
+      "max_level": 1,
       "rarity": "rare",
-      "stat": "move_speed_mult",
-      "per_level": 0.12,
+      "stat": "crit_chance",
+      "per_level": 0.15,
       "icon": "res://assets/svg/icons/passive_astral_wings.svg"
     },
     {
-      "id": "blood_chalice",
-      "name": "Blood Chalice",
-      "description": "+15% All Damage per level.",
-      "max_level": 5,
-      "rarity": "epic",
-      "stat": "might",
-      "per_level": 0.15,
-      "icon": "res://assets/svg/icons/passive_blood_chalice.svg"
+      "id": "titan_shell",
+      "name": "Titan Shell",
+      "description": "One-time: +5 Armor.",
+      "max_level": 1,
+      "rarity": "rare",
+      "stat": "armor",
+      "per_level": 5.0,
+      "icon": "res://assets/svg/icons/passive_void_mirror.svg"
     }
   ]
 }
