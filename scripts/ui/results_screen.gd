@@ -21,6 +21,8 @@ func _ready() -> void:
 	_menu_btn.pressed.connect(_on_menu_pressed)
 	_retry_btn.focus_neighbor_right = _retry_btn.get_path_to(_menu_btn)
 	_menu_btn.focus_neighbor_left = _menu_btn.get_path_to(_retry_btn)
+	for btn in [_retry_btn, _menu_btn]:
+		_bind_button_feedback(btn)
 	_retry_btn.grab_focus()
 
 
@@ -46,26 +48,32 @@ func _populate_summary() -> void:
 
 	var rows := [
 		["Time Survived", UITheme.format_time(float(summary.get("elapsed", 0.0)))],
-		["Enemies Slain", str(int(summary.get("kills", 0)))],
+		["Enemies Slain", _format_int(int(summary.get("kills", 0)))],
 		["Level Reached", str(int(summary.get("level", 1)))],
-		["Damage Dealt", str(int(round(float(summary.get("damage_dealt", 0.0)))))],
-		["Void Shards Earned", "+%d" % int(summary.get("shards_earned", 0))]
+		["Damage Dealt", _format_int(int(round(float(summary.get("damage_dealt", 0.0)))))],
+		["Void Shards Earned", "+%s" % _format_int(int(summary.get("shards_earned", 0)))]
 	]
+
+	UITheme.animate_pop_in(_banner_label, 0.04, 0.22)
 
 	for i in range(rows.size()):
 		var hbox := HBoxContainer.new()
+		hbox.add_theme_constant_override("separation", 8)
 		var k_lbl := Label.new()
 		k_lbl.text = rows[i][0]
 		k_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		k_lbl.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
 		k_lbl.add_theme_color_override("font_color", UITheme.color("ui_text_muted", Color("#a398bf")))
 		var v_lbl := Label.new()
 		v_lbl.text = rows[i][1]
 		v_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		v_lbl.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
 		if i == rows.size() - 1:
 			v_lbl.add_theme_color_override("font_color", UITheme.color("gold_bright", Color("#f4c430")))
 		hbox.add_child(k_lbl)
 		hbox.add_child(v_lbl)
 		_stats_grid.add_child(hbox)
+		UITheme.animate_pop_in(hbox, 0.06 + i * 0.04, 0.16)
 
 
 func _on_retry_pressed() -> void:
@@ -77,3 +85,32 @@ func _on_retry_pressed() -> void:
 func _on_menu_pressed() -> void:
 	UITheme.play_click()
 	SceneRouter.go_to("res://scenes/main/main_menu.tscn")
+
+
+func _format_int(value: int) -> String:
+	var s := str(abs(value))
+	var out := ""
+	var count := 0
+	for i in range(s.length() - 1, -1, -1):
+		if count > 0 and count % 3 == 0:
+			out = "," + out
+		out = s[i] + out
+		count += 1
+	return ("-" + out) if value < 0 else out
+
+
+func _bind_button_feedback(btn: Button) -> void:
+	btn.focus_entered.connect(func() -> void:
+		if DisplayServer.get_name() == "headless":
+			return
+		btn.pivot_offset = btn.size * 0.5
+		var tw := btn.create_tween()
+		tw.tween_property(btn, "scale", Vector2(1.04, 1.04), 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	)
+	btn.focus_exited.connect(func() -> void:
+		if DisplayServer.get_name() == "headless":
+			return
+		btn.pivot_offset = btn.size * 0.5
+		var tw := btn.create_tween()
+		tw.tween_property(btn, "scale", Vector2.ONE, 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	)

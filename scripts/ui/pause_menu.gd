@@ -25,6 +25,9 @@ func _ready() -> void:
 	_resume_btn.focus_neighbor_top = _resume_btn.get_path_to(_abandon_btn)
 	_abandon_btn.focus_neighbor_bottom = _abandon_btn.get_path_to(_resume_btn)
 
+	for btn in [_resume_btn, _settings_btn, _abandon_btn]:
+		_bind_button_feedback(btn)
+
 	visible = false
 
 
@@ -45,6 +48,7 @@ func open_pause() -> void:
 	visible = true
 	get_tree().paused = true
 	UITheme.play_click()
+	UITheme.animate_pop_in(_root)
 	_resume_btn.grab_focus()
 
 
@@ -74,5 +78,25 @@ func _on_settings_closed() -> void:
 func _on_abandon_pressed() -> void:
 	UITheme.play_click()
 	visible = false
+	get_tree().paused = false
 	GameState.finish_run(false)
 	SceneRouter.go_to("res://scenes/ui/results_screen.tscn")
+
+
+func _bind_button_feedback(btn: Button) -> void:
+	btn.focus_entered.connect(func() -> void:
+		if DisplayServer.get_name() == "headless":
+			return
+		btn.pivot_offset = btn.size * 0.5
+		var tw := btn.create_tween()
+		tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tw.tween_property(btn, "scale", Vector2(1.04, 1.04), 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	)
+	btn.focus_exited.connect(func() -> void:
+		if DisplayServer.get_name() == "headless":
+			return
+		btn.pivot_offset = btn.size * 0.5
+		var tw := btn.create_tween()
+		tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tw.tween_property(btn, "scale", Vector2.ONE, 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	)
