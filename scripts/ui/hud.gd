@@ -17,6 +17,10 @@ extends CanvasLayer
 @onready var _boss_name_label: Label = %BossNameLabel
 @onready var _boss_hp_bar: ProgressBar = %BossHPBar
 
+var _hp_tween: Tween = null
+var _xp_tween: Tween = null
+var _boss_hp_tween: Tween = null
+
 
 func _ready() -> void:
 	_root.theme = UITheme.get_theme()
@@ -70,9 +74,18 @@ func _setup_bar_styles() -> void:
 	_boss_hp_bar.add_theme_stylebox_override("fill", UITheme.make_panel_style(UITheme.color("crimson_mid", Color("#a41623")), border, 0, 0, 0))
 
 
+func _tween_bar(bar: ProgressBar, target: float, duration: float, prev_tween: Tween) -> Tween:
+	if prev_tween != null and prev_tween.is_valid():
+		prev_tween.kill()
+	var tw := create_tween()
+	tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(bar, "value", target, duration)
+	return tw
+
+
 func _on_hp_changed(current: float, max_hp: float) -> void:
 	_hp_bar.max_value = maxf(1.0, max_hp)
-	_hp_bar.value = clampf(current, 0.0, max_hp)
+	_hp_tween = _tween_bar(_hp_bar, clampf(current, 0.0, max_hp), 0.12, _hp_tween)
 	_hp_label.text = "%d / %d" % [ceili(maxf(0.0, current)), ceili(max_hp)]
 	if max_hp > 0.0 and (current / max_hp) < 0.30 and current > 0.0:
 		_hp_bar.modulate = Color(1.0, 0.35, 0.35, 1.0)
@@ -82,12 +95,15 @@ func _on_hp_changed(current: float, max_hp: float) -> void:
 
 func _on_xp_changed(xp: int, next_threshold: int, level: int) -> void:
 	_xp_bar.max_value = maxf(1.0, float(next_threshold))
-	_xp_bar.value = clampf(float(xp), 0.0, float(next_threshold))
+	_xp_tween = _tween_bar(_xp_bar, clampf(float(xp), 0.0, float(next_threshold)), 0.15, _xp_tween)
 	_level_label.text = "LV %d" % level
 
 
 func _on_level_up(new_level: int) -> void:
 	_level_label.text = "LV %d" % new_level
+	_level_label.modulate = UITheme.color("gold_bright", Color("#f4c430"))
+	var tw := create_tween()
+	tw.tween_property(_level_label, "modulate", Color.WHITE, 0.4)
 
 
 func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
@@ -99,7 +115,7 @@ func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
 
 func _on_boss_hp_changed(current: float, max_hp: float) -> void:
 	_boss_hp_bar.max_value = maxf(1.0, max_hp)
-	_boss_hp_bar.value = clampf(current, 0.0, max_hp)
+	_boss_hp_tween = _tween_bar(_boss_hp_bar, clampf(current, 0.0, max_hp), 0.12, _boss_hp_tween)
 
 
 func _on_boss_defeated(_boss_name: String) -> void:
