@@ -147,6 +147,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_timers(delta: float) -> void:
+	_regen_timer += delta
+	if _regen_timer >= 5.0:
+		_regen_timer -= 5.0
+		if current_hp > 0.0 and current_hp < max_hp:
+			heal(0.5)
 	if _invuln_timer > 0.0:
 		_invuln_timer = maxf(0.0, _invuln_timer - delta)
 	if _ward_timer > 0.0:
