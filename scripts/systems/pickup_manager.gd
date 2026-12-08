@@ -28,11 +28,11 @@ func _ready() -> void:
 
 func _load_textures() -> void:
 	var defs := {
-		"xp_blue": ["res://assets/svg/pickups/xp_gem_blue.svg", Color(0.298, 0.788, 0.941)],
-		"xp_green": ["res://assets/svg/pickups/xp_gem_green.svg", Color(0.392, 0.875, 0.420)],
-		"xp_purple": ["res://assets/svg/pickups/xp_gem_purple.svg", Color(0.616, 0.306, 0.867)],
-		"health_orb": ["res://assets/svg/pickups/health_orb.svg", Color(0.969, 0.145, 0.306)],
-		"void_shard": ["res://assets/svg/pickups/void_shard.svg", Color(0.957, 0.769, 0.188)]
+		"xp_blue": ["res://assets/svg/effects/xp_gem_blue.svg", Color(0.298, 0.788, 0.941)],
+		"xp_green": ["res://assets/svg/effects/xp_gem_green.svg", Color(0.392, 0.875, 0.420)],
+		"xp_purple": ["res://assets/svg/effects/xp_gem_purple.svg", Color(0.616, 0.306, 0.867)],
+		"health_orb": ["res://assets/svg/effects/health_orb.svg", Color(0.969, 0.145, 0.306)],
+		"void_shard": ["res://assets/svg/effects/void_shard.svg", Color(0.957, 0.769, 0.188)]
 	}
 	for k in defs.keys():
 		var path: String = defs[k][0]

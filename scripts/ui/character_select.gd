@@ -25,6 +25,7 @@ var _stage_buttons: Dictionary = {}
 
 func _ready() -> void:
 	theme = UITheme.get_theme()
+	UITheme.animate_corner_reveal(self)
 	_selected_char_id = GameState.selected_character_id
 	if not SaveManager.is_character_unlocked(_selected_char_id):
 		_selected_char_id = "vael"

@@ -11,6 +11,7 @@ extends Control
 
 func _ready() -> void:
 	theme = UITheme.get_theme()
+	UITheme.animate_corner_reveal(self)
 	_shards_label.add_theme_color_override("font_color", UITheme.color("gold_bright", Color("#f4c430")))
 	_back_btn.pressed.connect(_on_back_pressed)
 	SaveManager.save_updated.connect(_refresh_all)

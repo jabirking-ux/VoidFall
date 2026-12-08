@@ -14,6 +14,7 @@ extends Control
 
 func _ready() -> void:
 	theme = UITheme.get_theme()
+	UITheme.animate_corner_reveal(self)
 	AudioManager.start_ambient_music()
 
 	_title_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_TITLE)

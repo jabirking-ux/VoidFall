@@ -62,16 +62,68 @@ func stop_music() -> void:
 
 
 func _build_sfx_bank() -> void:
-	_sfx_streams["ui_click"] = _synth_tone(660.0, 440.0, 0.06, "square", 0.25)
-	_sfx_streams["slash"] = _synth_noise_sweep(0.11, 900.0, 220.0, 0.35)
-	_sfx_streams["bolt"] = _synth_tone(880.0, 320.0, 0.09, "triangle", 0.28)
-	_sfx_streams["hit"] = _synth_tone(210.0, 95.0, 0.07, "saw", 0.25)
-	_sfx_streams["player_hurt"] = _synth_tone(150.0, 60.0, 0.18, "saw", 0.45)
-	_sfx_streams["xp_pickup"] = _synth_tone(740.0, 1180.0, 0.07, "sine", 0.22)
-	_sfx_streams["level_up"] = _synth_arpeggio([440.0, 554.37, 659.25, 880.0], 0.08, 0.35)
-	_sfx_streams["dash"] = _synth_noise_sweep(0.14, 1400.0, 400.0, 0.30)
-	_sfx_streams["explosion"] = _synth_noise_sweep(0.28, 280.0, 45.0, 0.50)
-	_sfx_streams["boss_spawn"] = _synth_arpeggio([110.0, 103.8, 98.0, 73.4], 0.18, 0.48)
+	_sfx_streams["ui_click"] = _synth_chime(980.0, 1320.0, 0.045, 0.18)
+	_sfx_streams["slash"] = _synth_whoosh(0.11, 0.28)
+	_sfx_streams["bolt"] = _synth_chime(720.0, 340.0, 0.08, 0.20)
+	_sfx_streams["hit"] = _synth_punch(170.0, 58.0, 0.065, 0.24)
+	_sfx_streams["player_hurt"] = _synth_punch(130.0, 42.0, 0.18, 0.38)
+	_sfx_streams["xp_pickup"] = _synth_chime(880.0, 1480.0, 0.06, 0.16)
+	_sfx_streams["level_up"] = _synth_arpeggio([440.0, 554.37, 659.25, 880.0], 0.075, 0.28)
+	_sfx_streams["dash"] = _synth_whoosh(0.13, 0.24)
+	_sfx_streams["explosion"] = _synth_punch(110.0, 32.0, 0.26, 0.42)
+	_sfx_streams["boss_spawn"] = _synth_arpeggio([110.0, 103.8, 98.0, 73.4], 0.18, 0.38)
+
+
+func _synth_chime(freq_start: float, freq_end: float, duration: float, gain: float) -> AudioStreamWAV:
+	var count := int(SAMPLE_RATE * duration)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var phase := 0.0
+	for i in range(count):
+		var t := float(i) / float(count)
+		var freq := lerpf(freq_start, freq_end, 1.0 - pow(1.0 - t, 2.0))
+		phase += TAU * freq / float(SAMPLE_RATE)
+		var sample := sin(phase) * 0.75 + sin(phase * 2.0) * 0.25
+		var attack := minf(1.0, t * 25.0)
+		var env := attack * exp(-t * 5.5) * gain
+		var s16 := int(clampf(sample * env, -1.0, 1.0) * 32767.0)
+		bytes.encode_s16(i * 2, s16)
+	return _make_wav(bytes, false)
+
+
+func _synth_punch(freq_start: float, freq_end: float, duration: float, gain: float) -> AudioStreamWAV:
+	var count := int(SAMPLE_RATE * duration)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var phase := 0.0
+	for i in range(count):
+		var t := float(i) / float(count)
+		var freq := lerpf(freq_start, freq_end, pow(t, 0.45))
+		phase += TAU * freq / float(SAMPLE_RATE)
+		var body := sin(phase) * 0.8 + sin(phase * 0.5) * 0.2
+		var transient := randf_range(-0.35, 0.35) * exp(-t * 28.0)
+		var env := exp(-t * 6.0) * gain
+		var s16 := int(clampf((body + transient) * env, -1.0, 1.0) * 32767.0)
+		bytes.encode_s16(i * 2, s16)
+	return _make_wav(bytes, false)
+
+
+func _synth_whoosh(duration: float, gain: float) -> AudioStreamWAV:
+	var count := int(SAMPLE_RATE * duration)
+	var bytes := PackedByteArray()
+	bytes.resize(count * 2)
+	var lp := 0.0
+	var phase := 0.0
+	for i in range(count):
+		var t := float(i) / float(count)
+		var white := randf_range(-1.0, 1.0)
+		lp = lerpf(lp, white, lerpf(0.32, 0.06, t))
+		phase += TAU * lerpf(420.0, 160.0, t) / float(SAMPLE_RATE)
+		var sample := lp * 0.7 + sin(phase) * 0.3
+		var env := sin(t * PI) * exp(-t * 2.2) * gain
+		var s16 := int(clampf(sample * env, -1.0, 1.0) * 32767.0)
+		bytes.encode_s16(i * 2, s16)
+	return _make_wav(bytes, false)
 
 
 func _synth_tone(freq_start: float, freq_end: float, duration: float, wave: String, gain: float) -> AudioStreamWAV:

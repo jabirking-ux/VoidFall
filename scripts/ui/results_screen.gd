@@ -10,6 +10,7 @@ extends Control
 
 func _ready() -> void:
 	theme = UITheme.get_theme()
+	UITheme.animate_corner_reveal(self)
 	_banner_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_TITLE)
 	_context_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
 	_context_label.add_theme_color_override("font_color", UITheme.color("ui_text_muted", Color("#a398bf")))

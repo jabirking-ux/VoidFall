@@ -180,3 +180,39 @@ static func play_click() -> void:
 	var loop := Engine.get_main_loop()
 	if loop is SceneTree and loop.root.has_node("AudioManager"):
 		loop.root.get_node("AudioManager").play_sfx("ui_click")
+
+
+static func animate_corner_reveal(control: Control, duration: float = 0.26) -> void:
+	if control == null or DisplayServer.get_name() == "headless":
+		return
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+uniform float progress : hint_range(0.0, 1.0) = 0.0;
+uniform vec2 grid_size = vec2(96.0, 54.0);
+void fragment() {
+	vec2 cell = floor(UV * grid_size) / grid_size;
+	float diag = (cell.x + cell.y) * 0.5;
+	float hash = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453) * 0.08;
+	float threshold = diag + hash;
+	if (threshold > progress * 1.12) {
+		discard;
+	}
+	vec4 col = texture(TEXTURE, UV) * COLOR;
+	if (threshold > progress * 1.12 - 0.045 && progress < 0.99) {
+		col.rgb = mix(col.rgb, vec3(0.616, 0.306, 0.867), 0.55);
+	}
+	COLOR = col;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	mat.set_shader_parameter("progress", 0.0)
+	control.material = mat
+	var tw := control.create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_method(func(v: float) -> void: mat.set_shader_parameter("progress", v), 0.0, 1.0, duration)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(control):
+			control.material = null
+	)
