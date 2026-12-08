@@ -232,6 +232,7 @@ func take_damage(amount: float) -> void:
 
 func _trigger_phase_2_evolution() -> void:
 	phase = 2
+	speed *= 1.15
 	hp = maxf(hp, max_hp * 0.60)
 	GameState.boss_hp_changed.emit(hp, max_hp)
 	AudioManager.play_sfx("boss_spawn")
