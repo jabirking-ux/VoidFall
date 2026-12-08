@@ -105,7 +105,7 @@
       "name": "Blood Tax",
       "description": "One-time: +30% All Damage, high-risk pact.",
       "max_level": 1,
-      "rarity": "epic",
+      "rarity": "rare",
       "stat": "might",
       "per_level": 0.30,
       "icon": "res://assets/svg/icons/passive_blood_tax.svg"
