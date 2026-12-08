@@ -320,6 +320,7 @@ func heal(amount: float) -> void:
 
 
 func on_enemy_killed() -> void:
+	heal(0.5)
 	if vampiric_level <= 0:
 		return
 	_kill_heal_counter += 1
