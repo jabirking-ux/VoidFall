@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 112,
+  "total_assets": 116,
   "categories": [
     "bosses",
     "characters",
@@ -1252,6 +1252,18 @@
       ]
     },
     {
+      "id": "boss_blood_scythe",
+      "path": "assets/svg/projectiles/boss_blood_scythe.svg",
+      "category": "projectiles",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights"
+      ]
+    },
+    {
       "id": "boss_ember_proj",
       "path": "assets/svg/projectiles/boss_ember_proj.svg",
       "category": "projectiles",
@@ -1263,6 +1275,43 @@
         "highlights",
         "outline",
         "shadow"
+      ]
+    },
+    {
+      "id": "boss_ice_lance",
+      "path": "assets/svg/projectiles/boss_ice_lance.svg",
+      "category": "projectiles",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights"
+      ]
+    },
+    {
+      "id": "boss_rune_orb",
+      "path": "assets/svg/projectiles/boss_rune_orb.svg",
+      "category": "projectiles",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
+      "id": "boss_thorn_spear",
+      "path": "assets/svg/projectiles/boss_thorn_spear.svg",
+      "category": "projectiles",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights"
       ]
     },
     {

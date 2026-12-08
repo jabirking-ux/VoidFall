@@ -270,9 +270,24 @@ func _trigger_phase_2_evolution() -> void:
 	# Unique evolved ability burst
 	if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
 		var count := 12 if boss_id in ["rune_sovereign", "crimson_seraph"] else 10
+		var proj_svg := _get_boss_proj_svg()
 		for i in range(count):
 			var ang := (TAU / float(count)) * float(i)
-			enemy_manager.spawn_enemy_projectile(position, Vector2.from_angle(ang) * 145.0, damage * 0.9)
+			enemy_manager.spawn_enemy_projectile(position, Vector2.from_angle(ang) * 145.0, damage * 0.9, proj_svg)
+
+
+func _get_boss_proj_svg() -> String:
+	match boss_id:
+		"thorn_warden":
+			return "res://assets/svg/projectiles/boss_thorn_spear.svg"
+		"rune_sovereign":
+			return "res://assets/svg/projectiles/boss_rune_orb.svg"
+		"glacial_monarch":
+			return "res://assets/svg/projectiles/boss_ice_lance.svg"
+		"crimson_seraph":
+			return "res://assets/svg/projectiles/boss_blood_scythe.svg"
+		_:
+			return "res://assets/svg/projectiles/boss_ember_proj.svg"
 
 
 func _update_visuals(delta: float) -> void:

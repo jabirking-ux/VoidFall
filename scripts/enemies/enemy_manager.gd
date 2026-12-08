@@ -302,7 +302,7 @@ func _step_enemy_behaviors(delta: float) -> void:
 		_kill_enemy(sim_id)
 
 
-func spawn_enemy_projectile(pos: Vector2, vel: Vector2, dmg: float) -> void:
+func spawn_enemy_projectile(pos: Vector2, vel: Vector2, dmg: float, tex_path: String = "") -> void:
 	for p in _enemy_projs:
 		if not bool(p["active"]):
 			p["active"] = true
@@ -311,6 +311,11 @@ func spawn_enemy_projectile(pos: Vector2, vel: Vector2, dmg: float) -> void:
 			p["damage"] = dmg
 			p["life"] = 3.2
 			var sp: Sprite2D = p["sprite"]
+			if tex_path != "":
+				sp.texture = SimBridge.load_texture_or_fallback(tex_path, Vector2i(16, 16), Color(0.969, 0.145, 0.306))
+			else:
+				sp.texture = _enemy_proj_tex
+			sp.rotation = vel.angle()
 			sp.position = pos
 			sp.visible = true
 			return
