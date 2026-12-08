@@ -20,8 +20,8 @@ pub fn evaluate_wave(
     let t = elapsed_sec.max(0.0);
     let minutes = t / 60.0;
 
-    let hp_mult = 1.0 + minutes * 0.10 + minutes * minutes * 0.015;
-    let speed_mult = (1.0 + minutes * 0.035).min(1.45);
+    let hp_mult = 1.0 + minutes * 0.16 + minutes * minutes * 0.025;
+    let speed_mult = (1.0 + minutes * 0.05).min(1.60);
 
     let elite_chance = if t < 60.0 {
         0.0
