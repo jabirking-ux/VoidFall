@@ -256,7 +256,7 @@ func _trigger_phase_2_evolution() -> void:
 
 	if DisplayServer.get_name() != "headless":
 		var sp := Sprite2D.new()
-		sp.texture = SimBridge.load_texture_or_fallback("res://assets/svg/effects/frost_ring.svg", Vector2i(32, 32), ring_col)
+		sp.texture = SimBridge.load_texture_or_fallback("res://assets/svg/effects/boss_roar.svg", Vector2i(32, 32), ring_col)
 		sp.position = position
 		sp.modulate = ring_col
 		sp.scale = Vector2(0.6, 0.6)

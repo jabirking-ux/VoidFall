@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 111,
+  "total_assets": 112,
   "categories": [
     "bosses",
     "characters",
@@ -290,6 +290,19 @@
       ]
     },
     {
+      "id": "boss_roar",
+      "path": "assets/svg/effects/boss_roar.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
       "id": "frost_ring",
       "path": "assets/svg/effects/frost_ring.svg",
       "category": "effects",
@@ -299,8 +312,7 @@
       "groups": [
         "body",
         "details",
-        "highlights",
-        "outline"
+        "highlights"
       ]
     },
     {
