@@ -1,15 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
-  <g id="body">
-    <rect x="3" y="3" width="4" height="9" fill="#0b0914"/>
-    <rect x="9" y="3" width="4" height="9" fill="#0b0914"/>
+  <g id="outline">
+    <rect x="3" y="2" width="4" height="10" fill="#0b0914"/>
+    <rect x="9" y="2" width="4" height="10" fill="#0b0914"/>
     <rect x="4" y="10" width="8" height="4" fill="#0b0914"/>
-    <rect x="4" y="6" width="2" height="5" fill="#a41623"/>
-    <rect x="10" y="6" width="2" height="5" fill="#1f6fb2"/>
+  </g>
+  <g id="magnet_body">
+    <rect x="4" y="6" width="2" height="6" fill="#a41623"/>
+    <rect x="10" y="6" width="2" height="6" fill="#1f6fb2"/>
     <rect x="5" y="11" width="6" height="2" fill="#555b70"/>
   </g>
+  <g id="tips">
+    <rect x="4" y="3" width="2" height="3" fill="#9aa3b8"/>
+    <rect x="10" y="3" width="2" height="3" fill="#9aa3b8"/>
+    <rect x="4" y="3" width="1" height="2" fill="#e2e8f0"/>
+    <rect x="10" y="3" width="1" height="2" fill="#e2e8f0"/>
+  </g>
   <g id="highlights">
-    <rect x="4" y="4" width="2" height="2" fill="#e2e8f0"/>
-    <rect x="10" y="4" width="2" height="2" fill="#e2e8f0"/>
-    <rect x="7" y="3" width="2" height="2" fill="#4cc9f0"/>
+    <rect x="4" y="7" width="1" height="3" fill="#f7254e"/>
+    <rect x="10" y="7" width="1" height="3" fill="#4cc9f0"/>
   </g>
 </svg>

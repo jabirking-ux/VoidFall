@@ -1,34 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges">
-  <g id="shadow">
-    <rect x="4" y="16" width="16" height="3" fill="#120e1f"/>
+  <g id="outline">
+    <path d="M7 5h10v1h3v2h2v8h-2v2h-3v1H7v-1H4v-2H2V8h2V6h3V5z" fill="#0b0914"/>
   </g>
   <g id="body">
-    <!-- Toxic Puddle Outline -->
-    <rect x="5" y="6" width="14" height="11" fill="#0b0914"/>
-    <rect x="3" y="8" width="18" height="8" fill="#0b0914"/>
-    <rect x="2" y="10" width="20" height="4" fill="#0b0914"/>
-    <!-- Dark Outer Pool -->
-    <rect x="6" y="7" width="12" height="9" fill="#14361e"/>
-    <rect x="4" y="9" width="16" height="6" fill="#14361e"/>
-    <rect x="3" y="11" width="18" height="2" fill="#14361e"/>
+    <rect x="7" y="6" width="10" height="12" fill="#14361e"/>
+    <rect x="4" y="7" width="16" height="10" fill="#14361e"/>
+    <rect x="3" y="9" width="18" height="6" fill="#14361e"/>
+    <rect x="5" y="8" width="14" height="8" fill="#2d7a3c"/>
+    <rect x="7" y="9" width="10" height="6" fill="#2d7a3c"/>
   </g>
   <g id="details">
-    <!-- Mid & Bright Toxic Zones -->
-    <rect x="6" y="8" width="11" height="7" fill="#2d7a3c"/>
-    <rect x="5" y="10" width="14" height="4" fill="#2d7a3c"/>
-    <rect x="8" y="9" width="7" height="4" fill="#64df6b"/>
+    <rect x="6" y="10" width="4" height="3" fill="#64df6b"/>
     <rect x="13" y="12" width="4" height="2" fill="#64df6b"/>
-    <rect x="6" y="12" width="3" height="2" fill="#64df6b"/>
+    <rect x="11" y="8" width="3" height="2" fill="#64df6b"/>
   </g>
   <g id="highlights">
-    <!-- Bubbles -->
-    <rect x="9" y="10" width="2" height="2" fill="#b7f79c"/>
+    <rect x="7" y="10" width="2" height="1" fill="#b7f79c"/>
     <rect x="14" y="12" width="2" height="1" fill="#b7f79c"/>
-    <rect x="7" y="13" width="1" height="1" fill="#b7f79c"/>
-  </g>
-  <g id="effects">
-    <rect x="10" y="5" width="1" height="1" fill="#64df6b"/>
-    <rect x="15" y="7" width="1" height="1" fill="#b7f79c"/>
-    <rect x="4" y="7" width="1" height="1" fill="#64df6b"/>
+    <rect x="12" y="8" width="1" height="1" fill="#b7f79c"/>
+    <rect x="9" y="15" width="1" height="1" fill="#64df6b"/>
   </g>
 </svg>

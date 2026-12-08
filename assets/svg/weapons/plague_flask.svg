@@ -1,39 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
   <g id="shadow">
-    <rect x="4" y="13" width="8" height="2" fill="#120e1f"/>
+    <rect x="4" y="14" width="8" height="1" fill="#120e1f"/>
+  </g>
+  <g id="outline">
+    <path d="M6 1h4v2H9v2h2v1h2v2h1v5h-1v1H3v-1H2V8h1V6h2V5h2V3H6V1z" fill="#0b0914"/>
   </g>
   <g id="body">
-    <!-- Cork & Neck Outline -->
-    <rect x="6" y="1" width="4" height="3" fill="#0b0914"/>
-    <rect x="5" y="4" width="6" height="2" fill="#0b0914"/>
-    <!-- Flask Bulb Outline -->
-    <rect x="3" y="6" width="10" height="7" fill="#0b0914"/>
-    <rect x="4" y="13" width="8" height="1" fill="#0b0914"/>
-    <!-- Cork -->
-    <rect x="7" y="2" width="2" height="2" fill="#c48b1c"/>
-    <rect x="7" y="2" width="1" height="1" fill="#f4c430"/>
-    <!-- Glass Neck -->
-    <rect x="6" y="4" width="4" height="2" fill="#2b2d3c"/>
-    <rect x="7" y="4" width="2" height="2" fill="#9aa3b8"/>
-    <!-- Flask Glass Interior -->
-    <rect x="4" y="7" width="8" height="5" fill="#14361e"/>
-    <rect x="5" y="12" width="6" height="1" fill="#14361e"/>
+    <!-- Cork & Neck -->
+    <rect x="7" y="2" width="2" height="1" fill="#c48b1c"/>
+    <rect x="7" y="3" width="2" height="2" fill="#555b70"/>
+    <!-- Flask glass upper -->
+    <rect x="5" y="6" width="6" height="2" fill="#2b2d3c"/>
+    <rect x="4" y="7" width="8" height="2" fill="#555b70"/>
+    <!-- Toxic liquid -->
+    <rect x="3" y="9" width="10" height="4" fill="#14361e"/>
+    <rect x="3" y="9" width="9" height="3" fill="#2d7a3c"/>
+    <rect x="4" y="9" width="7" height="2" fill="#64df6b"/>
   </g>
   <g id="details">
-    <!-- Toxic Liquid -->
-    <rect x="4" y="8" width="8" height="4" fill="#2d7a3c"/>
-    <rect x="5" y="12" width="6" height="1" fill="#2d7a3c"/>
-    <rect x="5" y="9" width="6" height="2" fill="#64df6b"/>
-    <rect x="5" y="8" width="2" height="1" fill="#64df6b"/>
+    <rect x="6" y="4" width="4" height="1" fill="#9aa3b8"/>
+    <rect x="5" y="11" width="2" height="1" fill="#14361e"/>
+    <rect x="9" y="10" width="2" height="2" fill="#2d7a3c"/>
   </g>
   <g id="highlights">
-    <!-- Glass Specular -->
-    <rect x="5" y="7" width="1" height="2" fill="#e2e8f0"/>
+    <!-- Glass specular -->
+    <rect x="4" y="7" width="1" height="2" fill="#e2e8f0"/>
+    <rect x="4" y="9" width="1" height="3" fill="#b7f79c"/>
     <rect x="6" y="9" width="2" height="1" fill="#b7f79c"/>
-    <rect x="9" y="10" width="1" height="1" fill="#b7f79c"/>
-  </g>
-  <g id="effects">
-    <rect x="12" y="3" width="1" height="1" fill="#64df6b"/>
-    <rect x="3" y="4" width="1" height="1" fill="#b7f79c"/>
+    <!-- Rising bubble -->
+    <rect x="8" y="7" width="1" height="1" fill="#64df6b"/>
   </g>
 </svg>

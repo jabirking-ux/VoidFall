@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use crate::spatial::SpatialGrid;
 
 /// Simulation state for an active projectile.
@@ -15,7 +13,7 @@ pub struct ProjectileState {
     pub pierce: i32,
     pub lifetime: f32,
     pub homing_strength: f32,
-    pub hit_enemies: HashSet<i32>,
+    pub hit_enemies: Vec<i32>,
 }
 
 impl ProjectileState {
@@ -43,7 +41,7 @@ impl ProjectileState {
             pierce,
             lifetime,
             homing_strength,
-            hit_enemies: HashSet::new(),
+            hit_enemies: Vec::new(),
         }
     }
 }
@@ -68,11 +66,36 @@ pub fn step_projectiles(
     max_enemy_radius: f32,
 ) -> ProjectileStepResult {
     let mut result = ProjectileStepResult::default();
+    let mut expired_indices = Vec::new();
+    step_projectiles_into(
+        projectiles,
+        enemy_grid,
+        delta,
+        max_enemy_radius,
+        &mut result,
+        &mut expired_indices,
+    );
+    result
+}
+
+/// Steps all projectiles into caller-provided scratch buffers to avoid per-frame allocations.
+pub fn step_projectiles_into(
+    projectiles: &mut Vec<ProjectileState>,
+    enemy_grid: &SpatialGrid,
+    delta: f32,
+    max_enemy_radius: f32,
+    result: &mut ProjectileStepResult,
+    expired_indices: &mut Vec<usize>,
+) {
+    result.positions.clear();
+    result.hits.clear();
+    result.expired.clear();
+    expired_indices.clear();
+
     if projectiles.is_empty() {
-        return result;
+        return;
     }
 
-    let mut expired_indices = Vec::new();
     let homing_range = 180.0f32;
 
     for (idx, p) in projectiles.iter_mut().enumerate() {
@@ -126,7 +149,7 @@ pub fn step_projectiles(
             if p.hit_enemies.contains(&target.id) {
                 continue;
             }
-            p.hit_enemies.insert(target.id);
+            p.hit_enemies.push(target.id);
             result.hits.push(p.id);
             result.hits.push(target.id);
             p.pierce -= 1;
@@ -147,11 +170,9 @@ pub fn step_projectiles(
     }
 
     // Remove expired projectiles in reverse index order.
-    for idx in expired_indices.into_iter().rev() {
+    for &idx in expired_indices.iter().rev() {
         projectiles.swap_remove(idx);
     }
-
-    result
 }
 
 #[cfg(test)]

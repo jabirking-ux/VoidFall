@@ -1,49 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
   <g id="shadow">
     <rect x="2" y="13" width="3" height="2" fill="#120e1f"/>
-    <rect x="5" y="10" width="2" height="2" fill="#120e1f"/>
+    <rect x="3" y="14" width="3" height="1" fill="#261d3d"/>
+  </g>
+  <g id="outline">
+    <path d="M11 1h4v4h-1v2h-1v1h-1v1h-1v1h-1v1H9v1H8v1H6v1H4v1H1v-3h1v-2h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1z" fill="#0b0914"/>
   </g>
   <g id="body">
-    <!-- Hilt & Pommel Outline -->
-    <rect x="1" y="12" width="3" height="3" fill="#0b0914"/>
-    <rect x="3" y="10" width="3" height="3" fill="#0b0914"/>
-    <!-- Crossguard Outline -->
-    <rect x="3" y="7" width="3" height="3" fill="#0b0914"/>
-    <rect x="5" y="9" width="4" height="3" fill="#0b0914"/>
-    <!-- Cleaver Blade Outline -->
-    <rect x="6" y="5" width="4" height="4" fill="#0b0914"/>
-    <rect x="8" y="3" width="5" height="5" fill="#0b0914"/>
-    <rect x="10" y="1" width="5" height="5" fill="#0b0914"/>
-    <rect x="13" y="1" width="2" height="2" fill="#0b0914"/>
-    <!-- Blade Core -->
-    <rect x="7" y="6" width="2" height="2" fill="#2b2d3c"/>
-    <rect x="9" y="4" width="3" height="3" fill="#2c164d"/>
-    <rect x="11" y="2" width="3" height="3" fill="#5c2799"/>
+    <!-- Pommel & Grip -->
+    <rect x="2" y="12" width="2" height="2" fill="#6b470c"/>
+    <rect x="2" y="12" width="1" height="1" fill="#c48b1c"/>
+    <rect x="3" y="11" width="2" height="1" fill="#555b70"/>
+    <rect x="4" y="10" width="1" height="1" fill="#2b2d3c"/>
+    <!-- Crossguard -->
+    <rect x="3" y="8" width="2" height="1" fill="#c48b1c"/>
+    <rect x="4" y="9" width="2" height="1" fill="#f4c430"/>
+    <rect x="5" y="10" width="2" height="1" fill="#c48b1c"/>
+    <rect x="6" y="11" width="1" height="2" fill="#6b470c"/>
   </g>
   <g id="armor">
-    <!-- Hilt & Crossguard Steel -->
-    <rect x="2" y="13" width="1" height="1" fill="#555b70"/>
-    <rect x="3" y="11" width="2" height="2" fill="#2b2d3c"/>
-    <rect x="4" y="8" width="1" height="2" fill="#555b70"/>
-    <rect x="5" y="10" width="3" height="1" fill="#9aa3b8"/>
-    <rect x="6" y="11" width="2" height="1" fill="#555b70"/>
+    <!-- Broad Cleaver Blade -->
+    <rect x="6" y="7" width="2" height="2" fill="#2c164d"/>
+    <rect x="7" y="6" width="2" height="2" fill="#5c2799"/>
+    <rect x="8" y="5" width="2" height="2" fill="#5c2799"/>
+    <rect x="9" y="4" width="2" height="2" fill="#5c2799"/>
+    <rect x="10" y="3" width="2" height="2" fill="#9d4edd"/>
+    <rect x="11" y="2" width="3" height="2" fill="#9d4edd"/>
+    <rect x="12" y="2" width="2" height="3" fill="#5c2799"/>
   </g>
   <g id="details">
-    <!-- Void Edge -->
-    <rect x="6" y="7" width="1" height="1" fill="#5c2799"/>
-    <rect x="8" y="5" width="1" height="2" fill="#9d4edd"/>
-    <rect x="10" y="3" width="1" height="2" fill="#9d4edd"/>
-    <rect x="12" y="2" width="2" height="1" fill="#9d4edd"/>
-    <rect x="13" y="3" width="1" height="2" fill="#5c2799"/>
+    <!-- Dark spine of blade -->
+    <rect x="6" y="8" width="1" height="1" fill="#2b2d3c"/>
+    <rect x="7" y="7" width="1" height="1" fill="#2b2d3c"/>
+    <rect x="8" y="6" width="1" height="1" fill="#2b2d3c"/>
+    <rect x="9" y="5" width="1" height="1" fill="#2b2d3c"/>
+    <rect x="10" y="4" width="1" height="1" fill="#555b70"/>
+    <!-- Void rune notches -->
+    <rect x="9" y="7" width="1" height="1" fill="#2c164d"/>
+    <rect x="11" y="5" width="1" height="1" fill="#2c164d"/>
   </g>
   <g id="highlights">
-    <rect x="9" y="4" width="1" height="1" fill="#e0aaff"/>
-    <rect x="11" y="2" width="2" height="1" fill="#e0aaff"/>
-    <rect x="13" y="2" width="1" height="1" fill="#e0aaff"/>
-    <rect x="4" y="9" width="1" height="1" fill="#e2e8f0"/>
-  </g>
-  <g id="effects">
-    <rect x="6" y="3" width="1" height="1" fill="#9d4edd"/>
-    <rect x="14" y="7" width="1" height="1" fill="#5c2799"/>
+    <!-- Glowing Void Edge -->
+    <rect x="11" y="2" width="3" height="1" fill="#e0aaff"/>
+    <rect x="13" y="3" width="1" height="2" fill="#e0aaff"/>
+    <rect x="10" y="3" width="1" height="1" fill="#e0aaff"/>
+    <rect x="9" y="4" width="1" height="1" fill="#9d4edd"/>
+    <rect x="4" y="9" width="1" height="1" fill="#fff3b0"/>
   </g>
 </svg>

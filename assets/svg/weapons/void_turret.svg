@@ -1,35 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
   <g id="shadow">
-    <rect x="3" y="13" width="10" height="2" fill="#120e1f"/>
+    <rect x="3" y="14" width="10" height="1" fill="#120e1f"/>
+  </g>
+  <g id="outline">
+    <path d="M6 1h4v2h1v4h-1v2h2v2h2v3H2v-3h2V9h2V7H5V3h1V1z" fill="#0b0914"/>
   </g>
   <g id="body">
-    <!-- Pedestal Base Outline -->
-    <rect x="3" y="10" width="10" height="4" fill="#0b0914"/>
-    <rect x="5" y="7" width="6" height="4" fill="#0b0914"/>
-    <!-- Floating Void Crystal Outline -->
-    <rect x="6" y="1" width="4" height="6" fill="#0b0914"/>
-    <rect x="5" y="2" width="6" height="4" fill="#0b0914"/>
+    <!-- Tripod Base -->
+    <rect x="3" y="12" width="10" height="2" fill="#2b2d3c"/>
+    <rect x="4" y="11" width="8" height="1" fill="#555b70"/>
+    <rect x="6" y="9" width="4" height="2" fill="#c48b1c"/>
+    <rect x="7" y="9" width="2" height="1" fill="#f4c430"/>
   </g>
   <g id="armor">
-    <!-- Stone & Steel Pedestal -->
-    <rect x="4" y="11" width="8" height="2" fill="#2b2d3c"/>
-    <rect x="5" y="11" width="6" height="1" fill="#555b70"/>
-    <rect x="6" y="8" width="4" height="3" fill="#353147"/>
-    <rect x="7" y="8" width="2" height="2" fill="#555070"/>
+    <!-- Floating Void Crystal -->
+    <rect x="6" y="2" width="4" height="5" fill="#2c164d"/>
+    <rect x="6" y="2" width="3" height="4" fill="#5c2799"/>
+    <rect x="7" y="3" width="2" height="2" fill="#9d4edd"/>
   </g>
   <g id="details">
-    <!-- Void Crystal Core -->
-    <rect x="7" y="2" width="2" height="4" fill="#5c2799"/>
-    <rect x="6" y="3" width="4" height="2" fill="#9d4edd"/>
-    <!-- Rune Eye on Pedestal -->
-    <rect x="7" y="9" width="2" height="1" fill="#9d4edd"/>
+    <rect x="3" y="13" width="2" height="1" fill="#555b70"/>
+    <rect x="11" y="13" width="2" height="1" fill="#555b70"/>
+    <rect x="7" y="12" width="2" height="2" fill="#1c162e"/>
   </g>
   <g id="highlights">
     <rect x="7" y="2" width="1" height="2" fill="#e0aaff"/>
-    <rect x="6" y="3" width="1" height="1" fill="#e0aaff"/>
-  </g>
-  <g id="effects">
-    <rect x="3" y="4" width="1" height="1" fill="#9d4edd"/>
-    <rect x="12" y="4" width="1" height="1" fill="#9d4edd"/>
+    <rect x="8" y="3" width="1" height="1" fill="#e0aaff"/>
+    <rect x="7" y="9" width="1" height="1" fill="#fff3b0"/>
   </g>
 </svg>

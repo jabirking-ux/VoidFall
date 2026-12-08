@@ -1,43 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
   <g id="shadow">
-    <rect x="4" y="13" width="8" height="2" fill="#120e1f"/>
+    <rect x="6" y="7" width="4" height="2" fill="#120e1f"/>
+  </g>
+  <g id="outline">
+    <!-- Top sigil -->
+    <rect x="5" y="1" width="6" height="5" fill="#0b0914"/>
+    <!-- Bottom-left sigil -->
+    <rect x="1" y="9" width="6" height="5" fill="#0b0914"/>
+    <!-- Bottom-right sigil -->
+    <rect x="9" y="9" width="6" height="5" fill="#0b0914"/>
   </g>
   <g id="body">
-    <!-- Outer Orbit Ring Outline -->
-    <rect x="5" y="1" width="6" height="2" fill="#0b0914"/>
-    <rect x="3" y="2" width="3" height="2" fill="#0b0914"/>
-    <rect x="10" y="2" width="3" height="2" fill="#0b0914"/>
-    <rect x="1" y="4" width="3" height="8" fill="#0b0914"/>
-    <rect x="12" y="4" width="3" height="8" fill="#0b0914"/>
-    <rect x="3" y="12" width="3" height="2" fill="#0b0914"/>
-    <rect x="10" y="12" width="3" height="2" fill="#0b0914"/>
-    <rect x="5" y="13" width="6" height="2" fill="#0b0914"/>
-    <!-- Ring Core -->
-    <rect x="5" y="2" width="6" height="1" fill="#5c2799"/>
-    <rect x="3" y="3" width="2" height="1" fill="#5c2799"/>
-    <rect x="11" y="3" width="2" height="1" fill="#5c2799"/>
-    <rect x="2" y="4" width="1" height="8" fill="#5c2799"/>
-    <rect x="13" y="4" width="1" height="8" fill="#5c2799"/>
-    <rect x="3" y="12" width="2" height="1" fill="#2c164d"/>
-    <rect x="11" y="12" width="2" height="1" fill="#2c164d"/>
-    <rect x="5" y="13" width="6" height="1" fill="#2c164d"/>
+    <!-- Top sigil body -->
+    <rect x="6" y="2" width="4" height="3" fill="#2c164d"/>
+    <rect x="6" y="2" width="3" height="2" fill="#5c2799"/>
+    <!-- Bottom-left sigil body -->
+    <rect x="2" y="10" width="4" height="3" fill="#103259"/>
+    <rect x="2" y="10" width="3" height="2" fill="#1f6fb2"/>
+    <!-- Bottom-right sigil body -->
+    <rect x="10" y="10" width="4" height="3" fill="#2c164d"/>
+    <rect x="10" y="10" width="3" height="2" fill="#5c2799"/>
   </g>
   <g id="details">
-    <!-- Three Orbiting Sigil Gems -->
-    <!-- Top Gem -->
-    <rect x="7" y="1" width="2" height="2" fill="#9d4edd"/>
-    <!-- Bottom Left Gem -->
-    <rect x="2" y="10" width="2" height="2" fill="#4cc9f0"/>
-    <!-- Bottom Right Gem -->
-    <rect x="12" y="10" width="2" height="2" fill="#9d4edd"/>
-    <!-- Inner Core -->
-    <rect x="6" y="6" width="4" height="4" fill="#0b0914"/>
-    <rect x="7" y="7" width="2" height="2" fill="#1f6fb2"/>
+    <!-- Orbit ring connectors -->
+    <rect x="3" y="6" width="1" height="2" fill="#4a3b75"/>
+    <rect x="12" y="6" width="1" height="2" fill="#4a3b75"/>
+    <rect x="7" y="12" width="2" height="1" fill="#4a3b75"/>
+    <!-- Center core -->
+    <rect x="7" y="7" width="2" height="2" fill="#5c2799"/>
   </g>
   <g id="highlights">
-    <rect x="7" y="1" width="1" height="1" fill="#e0aaff"/>
-    <rect x="2" y="10" width="1" height="1" fill="#caf0f8"/>
-    <rect x="12" y="10" width="1" height="1" fill="#e0aaff"/>
-    <rect x="7" y="7" width="1" height="1" fill="#caf0f8"/>
+    <!-- Rune glyphs -->
+    <rect x="7" y="2" width="2" height="2" fill="#9d4edd"/>
+    <rect x="7" y="3" width="1" height="1" fill="#e0aaff"/>
+    <rect x="3" y="10" width="2" height="2" fill="#4cc9f0"/>
+    <rect x="3" y="11" width="1" height="1" fill="#caf0f8"/>
+    <rect x="11" y="10" width="2" height="2" fill="#9d4edd"/>
+    <rect x="12" y="11" width="1" height="1" fill="#e0aaff"/>
+    <rect x="7" y="7" width="1" height="1" fill="#e0aaff"/>
   </g>
 </svg>

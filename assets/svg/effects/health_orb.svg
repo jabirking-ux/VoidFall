@@ -2,17 +2,17 @@
   <g id="shadow">
     <rect x="3" y="10" width="6" height="1" fill="#120e1f"/>
   </g>
-  <g id="body">
-    <rect x="3" y="2" width="6" height="8" fill="#0b0914"/>
-    <rect x="2" y="3" width="8" height="6" fill="#0b0914"/>
-    <rect x="3" y="3" width="6" height="6" fill="#540b18"/>
+  <g id="outline">
+    <path d="M4 2h4v1h1v1h1v4H9v1H8v1H4V9H3V8H2V4h1V3h1V2z" fill="#0b0914"/>
   </g>
-  <g id="details">
-    <rect x="3" y="4" width="5" height="4" fill="#a41623"/>
-    <rect x="4" y="3" width="4" height="4" fill="#f7254e"/>
+  <g id="body">
+    <rect x="4" y="3" width="4" height="6" fill="#540b18"/>
+    <rect x="3" y="4" width="6" height="4" fill="#540b18"/>
+    <rect x="4" y="4" width="4" height="4" fill="#a41623"/>
+    <rect x="4" y="4" width="3" height="3" fill="#f7254e"/>
   </g>
   <g id="highlights">
     <rect x="4" y="4" width="2" height="2" fill="#ff8fa3"/>
-    <rect x="4" y="4" width="1" height="1" fill="#fff3b0"/>
+    <rect x="4" y="4" width="1" height="1" fill="#f1ecf8"/>
   </g>
 </svg>

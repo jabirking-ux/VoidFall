@@ -1,58 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges">
-  <g id="shadow">
-    <rect x="10" y="28" width="12" height="2" fill="#120e1f"/>
+  <g id="outline">
+    <!-- Outer ring outline -->
+    <rect x="10" y="2" width="12" height="2" fill="#0b0914"/>
+    <rect x="6" y="4" width="4" height="2" fill="#0b0914"/>
+    <rect x="22" y="4" width="4" height="2" fill="#0b0914"/>
+    <rect x="4" y="6" width="2" height="4" fill="#0b0914"/>
+    <rect x="26" y="6" width="2" height="4" fill="#0b0914"/>
+    <rect x="2" y="10" width="2" height="12" fill="#0b0914"/>
+    <rect x="28" y="10" width="2" height="12" fill="#0b0914"/>
+    <rect x="4" y="22" width="2" height="4" fill="#0b0914"/>
+    <rect x="26" y="22" width="2" height="4" fill="#0b0914"/>
+    <rect x="6" y="26" width="4" height="2" fill="#0b0914"/>
+    <rect x="22" y="26" width="4" height="2" fill="#0b0914"/>
+    <rect x="10" y="28" width="12" height="2" fill="#0b0914"/>
   </g>
   <g id="body">
-    <!-- Outer Frost Ring Outline -->
-    <rect x="10" y="2" width="12" height="3" fill="#0b0914"/>
-    <rect x="6" y="4" width="5" height="3" fill="#0b0914"/>
-    <rect x="21" y="4" width="5" height="3" fill="#0b0914"/>
-    <rect x="3" y="7" width="4" height="5" fill="#0b0914"/>
-    <rect x="25" y="7" width="4" height="5" fill="#0b0914"/>
-    <rect x="2" y="11" width="3" height="10" fill="#0b0914"/>
-    <rect x="27" y="11" width="3" height="10" fill="#0b0914"/>
-    <rect x="3" y="20" width="4" height="5" fill="#0b0914"/>
-    <rect x="25" y="20" width="4" height="5" fill="#0b0914"/>
-    <rect x="6" y="25" width="5" height="3" fill="#0b0914"/>
-    <rect x="21" y="25" width="5" height="3" fill="#0b0914"/>
-    <rect x="10" y="27" width="12" height="3" fill="#0b0914"/>
-    <!-- Ring Mid Fill -->
-    <rect x="10" y="3" width="12" height="1" fill="#1f6fb2"/>
-    <rect x="7" y="5" width="4" height="1" fill="#1f6fb2"/>
-    <rect x="21" y="5" width="4" height="1" fill="#1f6fb2"/>
-    <rect x="4" y="8" width="2" height="4" fill="#1f6fb2"/>
-    <rect x="26" y="8" width="2" height="4" fill="#1f6fb2"/>
-    <rect x="3" y="11" width="1" height="10" fill="#1f6fb2"/>
-    <rect x="28" y="11" width="1" height="10" fill="#1f6fb2"/>
-    <rect x="4" y="20" width="2" height="4" fill="#103259"/>
-    <rect x="26" y="20" width="2" height="4" fill="#103259"/>
-    <rect x="7" y="26" width="4" height="1" fill="#103259"/>
-    <rect x="21" y="26" width="4" height="1" fill="#103259"/>
-    <rect x="10" y="28" width="12" height="1" fill="#103259"/>
+    <!-- Frost Ring -->
+    <rect x="10" y="3" width="12" height="2" fill="#1f6fb2"/>
+    <rect x="6" y="5" width="4" height="2" fill="#1f6fb2"/>
+    <rect x="22" y="5" width="4" height="2" fill="#1f6fb2"/>
+    <rect x="5" y="7" width="2" height="3" fill="#1f6fb2"/>
+    <rect x="25" y="7" width="2" height="3" fill="#1f6fb2"/>
+    <rect x="3" y="10" width="2" height="12" fill="#1f6fb2"/>
+    <rect x="27" y="10" width="2" height="12" fill="#1f6fb2"/>
+    <rect x="5" y="22" width="2" height="3" fill="#103259"/>
+    <rect x="25" y="22" width="2" height="3" fill="#103259"/>
+    <rect x="6" y="25" width="4" height="2" fill="#103259"/>
+    <rect x="22" y="25" width="4" height="2" fill="#103259"/>
+    <rect x="10" y="27" width="12" height="2" fill="#103259"/>
   </g>
   <g id="details">
-    <!-- Bright Frost Band -->
-    <rect x="11" y="3" width="10" height="1" fill="#4cc9f0"/>
-    <rect x="3" y="12" width="1" height="8" fill="#4cc9f0"/>
-    <rect x="28" y="12" width="1" height="8" fill="#4cc9f0"/>
-    <rect x="11" y="28" width="10" height="1" fill="#4cc9f0"/>
     <!-- Cardinal Ice Spikes -->
-    <rect x="15" y="1" width="2" height="4" fill="#4cc9f0"/>
-    <rect x="15" y="27" width="2" height="4" fill="#4cc9f0"/>
-    <rect x="1" y="15" width="4" height="2" fill="#4cc9f0"/>
-    <rect x="27" y="15" width="4" height="2" fill="#4cc9f0"/>
+    <rect x="15" y="1" width="2" height="3" fill="#4cc9f0"/>
+    <rect x="15" y="28" width="2" height="3" fill="#1f6fb2"/>
+    <rect x="1" y="15" width="3" height="2" fill="#4cc9f0"/>
+    <rect x="28" y="15" width="3" height="2" fill="#1f6fb2"/>
   </g>
   <g id="highlights">
-    <rect x="15" y="1" width="1" height="2" fill="#caf0f8"/>
-    <rect x="1" y="15" width="2" height="1" fill="#caf0f8"/>
-    <rect x="28" y="15" width="2" height="1" fill="#caf0f8"/>
-    <rect x="15" y="28" width="1" height="2" fill="#caf0f8"/>
-    <rect x="13" y="3" width="6" height="1" fill="#caf0f8"/>
-  </g>
-  <g id="effects">
-    <rect x="6" y="6" width="2" height="2" fill="#caf0f8"/>
-    <rect x="24" y="6" width="2" height="2" fill="#caf0f8"/>
-    <rect x="6" y="24" width="2" height="2" fill="#4cc9f0"/>
-    <rect x="24" y="24" width="2" height="2" fill="#4cc9f0"/>
+    <rect x="11" y="3" width="10" height="1" fill="#4cc9f0"/>
+    <rect x="3" y="11" width="1" height="10" fill="#4cc9f0"/>
+    <rect x="15" y="1" width="2" height="1" fill="#caf0f8"/>
+    <rect x="1" y="15" width="1" height="2" fill="#caf0f8"/>
+    <rect x="7" y="5" width="2" height="1" fill="#caf0f8"/>
+    <rect x="23" y="5" width="2" height="1" fill="#caf0f8"/>
   </g>
 </svg>

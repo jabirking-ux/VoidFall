@@ -1,16 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
-  <g id="body">
-    <rect x="4" y="2" width="8" height="12" fill="#0b0914"/>
+  <g id="outline">
+    <rect x="3" y="2" width="10" height="12" fill="#0b0914"/>
     <rect x="2" y="4" width="12" height="8" fill="#0b0914"/>
-    <rect x="5" y="3" width="6" height="10" fill="#2b2d3c"/>
-    <rect x="3" y="5" width="10" height="6" fill="#555b70"/>
   </g>
-  <g id="armor">
-    <rect x="5" y="4" width="6" height="8" fill="#555b70"/>
-    <rect x="6" y="5" width="4" height="6" fill="#9aa3b8"/>
+  <g id="body">
+    <rect x="4" y="3" width="8" height="10" fill="#2b2d3c"/>
+    <rect x="3" y="5" width="10" height="6" fill="#2b2d3c"/>
+    <rect x="4" y="3" width="6" height="8" fill="#555b70"/>
+    <rect x="3" y="5" width="8" height="4" fill="#555b70"/>
+  </g>
+  <g id="core">
+    <rect x="6" y="6" width="4" height="4" fill="#1f6fb2"/>
+    <rect x="7" y="7" width="2" height="2" fill="#4cc9f0"/>
   </g>
   <g id="highlights">
-    <rect x="6" y="5" width="2" height="2" fill="#e2e8f0"/>
-    <rect x="7" y="7" width="2" height="2" fill="#4cc9f0"/>
+    <rect x="4" y="3" width="4" height="1" fill="#9aa3b8"/>
+    <rect x="3" y="5" width="1" height="3" fill="#9aa3b8"/>
+    <rect x="7" y="7" width="1" height="1" fill="#caf0f8"/>
   </g>
 </svg>

@@ -12,7 +12,7 @@ use godot::prelude::*;
 
 use ai::EnemyState;
 use procedural::ArenaProp;
-use projectiles::ProjectileState;
+use projectiles::{ProjectileState, ProjectileStepResult};
 use spatial::SpatialGrid;
 
 struct VoidfallExtension;
@@ -32,6 +32,10 @@ pub struct VoidfallSim {
     enemy_index: HashMap<i32, usize>,
     max_enemy_radius: f32,
     projectiles: Vec<ProjectileState>,
+    enemy_out_scratch: Vec<f32>,
+    enemy_next_pos_scratch: Vec<(f32, f32, f32)>,
+    proj_result_scratch: ProjectileStepResult,
+    proj_expired_scratch: Vec<usize>,
     triggered_bosses: [bool; 3],
     rng_state: u64,
 }
@@ -48,6 +52,10 @@ impl IRefCounted for VoidfallSim {
             enemy_index: HashMap::with_capacity(512),
             max_enemy_radius: 24.0,
             projectiles: Vec::with_capacity(1024),
+            enemy_out_scratch: Vec::with_capacity(512 * 4),
+            enemy_next_pos_scratch: Vec::with_capacity(512),
+            proj_result_scratch: ProjectileStepResult::default(),
+            proj_expired_scratch: Vec::with_capacity(128),
             triggered_bosses: [false; 3],
             rng_state: 0x564f_4944_4641_4c4c,
         }
@@ -123,7 +131,7 @@ impl VoidfallSim {
     /// Steps all active enemies and returns flat stride-4 `[id, x, y, facing_x, ...]`.
     #[func]
     pub fn step_enemies(&mut self, delta: f32, player_x: f32, player_y: f32) -> PackedFloat32Array {
-        let out = ai::step_enemies(
+        ai::step_enemies_into(
             &mut self.enemies,
             &mut self.grid,
             delta,
@@ -131,8 +139,10 @@ impl VoidfallSim {
             player_y,
             self.arena_width,
             self.arena_height,
+            &mut self.enemy_out_scratch,
+            &mut self.enemy_next_pos_scratch,
         );
-        PackedFloat32Array::from(out.as_slice())
+        PackedFloat32Array::from(self.enemy_out_scratch.as_slice())
     }
 
     /// Returns the nearest enemy ID within `max_radius` of `(x, y)`, or `-1`.
@@ -181,16 +191,27 @@ impl VoidfallSim {
     /// Steps all projectiles and returns `{ "positions": PackedFloat32Array, "hits": PackedInt32Array, "expired": PackedInt32Array }`.
     #[func]
     pub fn step_projectiles(&mut self, delta: f32) -> VarDictionary {
-        let res = projectiles::step_projectiles(
+        projectiles::step_projectiles_into(
             &mut self.projectiles,
             &self.grid,
             delta,
             self.max_enemy_radius,
+            &mut self.proj_result_scratch,
+            &mut self.proj_expired_scratch,
         );
         let mut dict = VarDictionary::new();
-        dict.set("positions", &PackedFloat32Array::from(res.positions.as_slice()));
-        dict.set("hits", &PackedInt32Array::from(res.hits.as_slice()));
-        dict.set("expired", &PackedInt32Array::from(res.expired.as_slice()));
+        dict.set(
+            "positions",
+            &PackedFloat32Array::from(self.proj_result_scratch.positions.as_slice()),
+        );
+        dict.set(
+            "hits",
+            &PackedInt32Array::from(self.proj_result_scratch.hits.as_slice()),
+        );
+        dict.set(
+            "expired",
+            &PackedInt32Array::from(self.proj_result_scratch.expired.as_slice()),
+        );
         dict
     }
 

@@ -55,16 +55,45 @@ pub fn step_enemies(
     arena_width: f32,
     arena_height: f32,
 ) -> Vec<f32> {
+    let mut result = Vec::with_capacity(enemies.len() * 4);
+    let mut next_positions = Vec::with_capacity(enemies.len());
+    step_enemies_into(
+        enemies,
+        grid,
+        delta,
+        player_x,
+        player_y,
+        arena_width,
+        arena_height,
+        &mut result,
+        &mut next_positions,
+    );
+    result
+}
+
+/// Steps all active enemies into caller-provided scratch buffers to avoid per-frame allocations.
+#[allow(clippy::too_many_arguments)]
+pub fn step_enemies_into(
+    enemies: &mut [EnemyState],
+    grid: &mut SpatialGrid,
+    delta: f32,
+    player_x: f32,
+    player_y: f32,
+    arena_width: f32,
+    arena_height: f32,
+    result: &mut Vec<f32>,
+    next_positions: &mut Vec<(f32, f32, f32)>,
+) {
+    result.clear();
+    next_positions.clear();
     grid.clear();
-    let mut active_count = 0usize;
+
     for e in enemies.iter() {
         if e.active {
             grid.insert(e.id, e.x, e.y, e.radius);
-            active_count += 1;
         }
     }
 
-    let mut result = Vec::with_capacity(active_count * 4);
     if delta <= 0.0 {
         for e in enemies.iter() {
             if e.active {
@@ -74,11 +103,10 @@ pub fn step_enemies(
                 result.push(e.facing_x);
             }
         }
-        return result;
+        return;
     }
 
     // Compute new positions first from the snapshot in `grid` so update order is symmetric.
-    let mut next_positions = Vec::with_capacity(enemies.len());
 
     for e in enemies.iter() {
         if !e.active {
@@ -152,7 +180,7 @@ pub fn step_enemies(
         next_positions.push((nx, ny, facing_x));
     }
 
-    for (e, (nx, ny, facing_x)) in enemies.iter_mut().zip(next_positions.into_iter()) {
+    for (e, &(nx, ny, facing_x)) in enemies.iter_mut().zip(next_positions.iter()) {
         if e.active {
             e.x = nx;
             e.y = ny;
@@ -164,8 +192,6 @@ pub fn step_enemies(
             result.push(e.facing_x);
         }
     }
-
-    result
 }
 
 /// Computes normalized desired movement vector `(dir_x, dir_y)` based on `ai_type`.

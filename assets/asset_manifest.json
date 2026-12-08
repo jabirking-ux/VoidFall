@@ -299,9 +299,8 @@
       "groups": [
         "body",
         "details",
-        "effects",
         "highlights",
-        "shadow"
+        "outline"
       ]
     },
     {
@@ -313,8 +312,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -328,9 +327,8 @@
       "groups": [
         "body",
         "details",
-        "effects",
         "highlights",
-        "shadow"
+        "outline"
       ]
     },
     {
@@ -342,9 +340,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -358,9 +355,8 @@
       "groups": [
         "body",
         "details",
-        "effects",
         "highlights",
-        "shadow"
+        "outline"
       ]
     },
     {
@@ -372,8 +368,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -386,8 +382,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -400,8 +396,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -773,8 +769,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "details"
+        "base",
+        "details",
+        "highlights",
+        "midtone"
       ]
     },
     {
@@ -785,10 +783,12 @@
       "height": 32,
       "view_box": "0 0 32 32",
       "groups": [
-        "body",
-        "details",
+        "foliage_dark",
+        "foliage_mid",
+        "foliage_outline",
         "highlights",
-        "shadow"
+        "shadow",
+        "trunk"
       ]
     },
     {
@@ -799,9 +799,12 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "details",
-        "highlights"
+        "highlights",
+        "magma_bright",
+        "magma_dark",
+        "magma_mid",
+        "outline",
+        "rim"
       ]
     },
     {
@@ -812,9 +815,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
+        "base",
+        "bevel",
         "details",
-        "highlights"
+        "tiles"
       ]
     },
     {
@@ -825,10 +829,12 @@
       "height": 32,
       "view_box": "0 0 32 32",
       "groups": [
-        "body",
         "details",
-        "highlights",
-        "shadow"
+        "outline",
+        "shadow",
+        "stone_dark",
+        "stone_light",
+        "stone_mid"
       ]
     },
     {
@@ -842,6 +848,7 @@
         "body",
         "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -853,9 +860,11 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "details",
-        "highlights"
+        "base",
+        "highlights",
+        "void_bright",
+        "void_mid",
+        "void_outer"
       ]
     },
     {
@@ -866,9 +875,11 @@
       "height": 32,
       "view_box": "0 0 32 32",
       "groups": [
-        "body",
-        "details",
-        "highlights",
+        "ember_veins",
+        "outline",
+        "rock_dark",
+        "rock_light",
+        "rock_mid",
         "shadow"
       ]
     },
@@ -880,8 +891,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "details"
+        "base",
+        "ember_cracks",
+        "rock_light",
+        "rock_mid"
       ]
     },
     {
@@ -892,9 +905,11 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "details",
-        "highlights"
+        "cork",
+        "glass",
+        "highlights",
+        "liquid",
+        "outline"
       ]
     },
     {
@@ -905,9 +920,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "details",
-        "highlights"
+        "highlights",
+        "lens",
+        "outline",
+        "rim"
       ]
     },
     {
@@ -918,9 +934,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "armor",
         "body",
-        "highlights"
+        "core",
+        "highlights",
+        "outline"
       ]
     },
     {
@@ -931,8 +948,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "highlights"
+        "highlights",
+        "magnet_body",
+        "outline",
+        "tips"
       ]
     },
     {
@@ -943,9 +962,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "details",
-        "highlights"
+        "cover",
+        "emblem",
+        "outline",
+        "pages"
       ]
     },
     {
@@ -956,8 +976,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "body",
-        "highlights"
+        "coil",
+        "energy",
+        "highlights",
+        "outline"
       ]
     },
     {
@@ -970,7 +992,8 @@
       "groups": [
         "body",
         "details",
-        "highlights"
+        "highlights",
+        "outline"
       ]
     },
     {
@@ -981,9 +1004,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
+        "blood_tip",
         "body",
-        "details",
-        "highlights"
+        "highlights",
+        "outline"
       ]
     },
     {
@@ -995,9 +1019,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1010,9 +1033,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1024,10 +1046,9 @@
       "height": 12,
       "view_box": "0 0 12 12",
       "groups": [
-        "armor",
         "body",
-        "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1040,9 +1061,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1055,9 +1075,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1070,9 +1089,8 @@
       "view_box": "0 0 12 12",
       "groups": [
         "body",
-        "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1085,7 +1103,9 @@
       "view_box": "0 0 16 16",
       "groups": [
         "body",
-        "highlights"
+        "highlights",
+        "midtone",
+        "outline"
       ]
     },
     {
@@ -1097,7 +1117,8 @@
       "view_box": "0 0 16 16",
       "groups": [
         "body",
-        "highlights"
+        "highlights",
+        "outline"
       ]
     },
     {
@@ -1109,8 +1130,9 @@
       "view_box": "0 0 16 16",
       "groups": [
         "body",
-        "details",
-        "highlights"
+        "highlights",
+        "outline",
+        "rim"
       ]
     },
     {
@@ -1121,11 +1143,12 @@
       "height": 48,
       "view_box": "0 0 48 48",
       "groups": [
-        "armor",
-        "body",
-        "details",
+        "core",
+        "frame",
         "highlights",
-        "shadow"
+        "outline",
+        "shadow",
+        "wings"
       ]
     },
     {
@@ -1139,6 +1162,7 @@
         "body",
         "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1153,8 +1177,8 @@
         "armor",
         "body",
         "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1166,11 +1190,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "armor",
         "body",
         "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1183,8 +1206,9 @@
       "view_box": "0 0 16 16",
       "groups": [
         "body",
-        "effects",
+        "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1200,6 +1224,7 @@
         "body",
         "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1214,8 +1239,8 @@
         "armor",
         "body",
         "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1230,6 +1255,7 @@
         "body",
         "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1244,6 +1270,7 @@
         "body",
         "details",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1257,8 +1284,8 @@
       "groups": [
         "body",
         "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1270,11 +1297,10 @@
       "height": 16,
       "view_box": "0 0 16 16",
       "groups": [
-        "armor",
         "body",
         "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1289,8 +1315,8 @@
         "armor",
         "body",
         "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1305,8 +1331,8 @@
         "armor",
         "body",
         "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     },
@@ -1321,8 +1347,8 @@
         "armor",
         "body",
         "details",
-        "effects",
         "highlights",
+        "outline",
         "shadow"
       ]
     }
