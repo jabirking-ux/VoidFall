@@ -274,6 +274,28 @@ func _trigger_phase_2_evolution() -> void:
 		for i in range(count):
 			var ang := (TAU / float(count)) * float(i)
 			enemy_manager.spawn_enemy_projectile(position, Vector2.from_angle(ang) * 145.0, damage * 0.9, proj_svg)
+	_summon_boss_troops(4)
+
+
+func _summon_boss_troops(count: int) -> void:
+	if not enemy_manager or not enemy_manager.has_method("spawn_enemy"):
+		return
+	var troop_id := "ember_imp"
+	match boss_id:
+		"thorn_warden":
+			troop_id = "thorn_wisp"
+		"rune_sovereign":
+			troop_id = "rune_sentinel"
+		"glacial_monarch":
+			troop_id = "frost_wraith"
+		"crimson_seraph":
+			troop_id = "blood_zealot"
+		"void_harbinger":
+			troop_id = "ember_imp"
+	for i in range(count):
+		var ang := (TAU / float(count)) * float(i)
+		var offset := Vector2.from_angle(ang) * 38.0
+		enemy_manager.spawn_enemy(troop_id, position + offset, 1.0, 1.0)
 
 
 func _get_boss_proj_svg() -> String:

@@ -181,6 +181,76 @@
       "radius": 22.0,
       "xp_value": 250,
       "sprite": "res://assets/svg/bosses/archon_of_ashes"
+    },
+    {
+      "id": "thorn_wisp",
+      "name": "Thorn Wisp",
+      "archetype": "boss_troop",
+      "boss_only": true,
+      "ai_type": 1,
+      "hp": 42.0,
+      "speed": 78.0,
+      "damage": 14.0,
+      "armor": 0.0,
+      "radius": 7.0,
+      "xp_value": 3,
+      "sprite": "res://assets/svg/enemies/void_mite"
+    },
+    {
+      "id": "rune_sentinel",
+      "name": "Rune Sentinel",
+      "archetype": "boss_troop",
+      "boss_only": true,
+      "ai_type": 2,
+      "hp": 65.0,
+      "speed": 48.0,
+      "damage": 16.0,
+      "armor": 2.0,
+      "radius": 9.0,
+      "xp_value": 4,
+      "sprite": "res://assets/svg/enemies/rift_spitter"
+    },
+    {
+      "id": "ember_imp",
+      "name": "Ember Imp",
+      "archetype": "boss_troop",
+      "boss_only": true,
+      "ai_type": 1,
+      "hp": 48.0,
+      "speed": 84.0,
+      "damage": 18.0,
+      "armor": 0.0,
+      "radius": 7.0,
+      "xp_value": 4,
+      "sprite": "res://assets/svg/enemies/volatile_husk"
+    },
+    {
+      "id": "frost_wraith",
+      "name": "Frost Wraith",
+      "archetype": "boss_troop",
+      "boss_only": true,
+      "ai_type": 0,
+      "hp": 85.0,
+      "speed": 62.0,
+      "damage": 18.0,
+      "armor": 3.0,
+      "radius": 9.0,
+      "xp_value": 5,
+      "sprite": "res://assets/svg/enemies/shadow_stalker"
+    },
+    {
+      "id": "blood_zealot",
+      "name": "Blood Zealot",
+      "archetype": "boss_troop",
+      "boss_only": true,
+      "ai_type": 1,
+      "hp": 72.0,
+      "speed": 88.0,
+      "damage": 22.0,
+      "armor": 1.0,
+      "radius": 8.0,
+      "xp_value": 5,
+      "sprite": "res://assets/svg/enemies/cult_acolyte"
     }
   ]
 }
