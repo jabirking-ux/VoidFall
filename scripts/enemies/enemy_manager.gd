@@ -418,6 +418,7 @@ func _kill_enemy(sim_id: int) -> void:
 	GameState.run_kills += 1
 	player.on_enemy_killed()
 	enemy_killed.emit(pos, xp)
+	_spawn_death_burst(pos)
 
 	if arch_id == "volatile_husk":
 		AudioManager.play_sfx("explosion")
@@ -435,3 +436,26 @@ func _kill_enemy(sim_id: int) -> void:
 			pickup_manager.spawn_pickup("health_orb", pos + Vector2(6, 0), 15)
 		elif drop_roll < 0.09:
 			pickup_manager.spawn_pickup("void_shard", pos - Vector2(6, 0), randi_range(1, 3))
+
+
+func _spawn_death_burst(pos: Vector2) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var p := CPUParticles2D.new()
+	p.position = pos
+	p.emitting = true
+	p.one_shot = true
+	p.explosiveness = 1.0
+	p.amount = 8
+	p.lifetime = 0.28
+	p.spread = 180.0
+	p.initial_velocity_min = 28.0
+	p.initial_velocity_max = 65.0
+	p.scale_amount_min = 2.0
+	p.scale_amount_max = 3.0
+	p.color = Color(0.878, 0.667, 1.0, 0.95)
+	add_child(p)
+	get_tree().create_timer(0.35).timeout.connect(func() -> void:
+		if is_instance_valid(p):
+			p.queue_free()
+	)
