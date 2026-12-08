@@ -247,6 +247,18 @@ func _activate_ability() -> void:
 			_ward_timer = 2.0 * duration_mult
 			_invuln_timer = maxf(_invuln_timer, 0.6)
 			_spawn_ring(global_position, rad, Color(0.957, 0.769, 0.188, 0.85), 0.40)
+			var slam_sp := Sprite2D.new()
+			slam_sp.texture = SimBridge.load_texture_or_fallback("res://assets/svg/effects/frost_ring.svg", Vector2i(32, 32), Color(0.957, 0.769, 0.188))
+			slam_sp.position = global_position
+			slam_sp.modulate = Color(0.957, 0.769, 0.188, 0.95)
+			slam_sp.scale = Vector2(0.5, 0.5)
+			slam_sp.z_index = 6
+			get_parent().add_child(slam_sp)
+			var stw := create_tween()
+			var slam_sc := maxf(1.4, rad / 16.0)
+			stw.tween_property(slam_sp, "scale", Vector2(slam_sc, slam_sc), 0.30)
+			stw.parallel().tween_property(slam_sp, "modulate:a", 0.0, 0.32)
+			stw.tween_callback(slam_sp.queue_free)
 			AudioManager.play_sfx("explosion")
 			trigger_screen_shake(3.5)
 			if enemy_manager and enemy_manager.has_method("damage_enemies_in_radius"):
