@@ -130,11 +130,12 @@ func _pick_enemy_for_time(elapsed: float, elite_chance: float) -> String:
 		return "dread_knight"
 
 	var pool_ids: Array[String] = ["void_mite", "shadow_stalker"]
-	if elapsed >= 90.0:
+	if elapsed >= 30.0:
 		pool_ids.append("rift_spitter")
+	if elapsed >= 60.0:
 		pool_ids.append("obsidian_golem")
-	if elapsed >= 180.0:
 		pool_ids.append("volatile_husk")
+	if elapsed >= 120.0:
 		pool_ids.append("aegis_construct")
 		pool_ids.append("cult_acolyte")
 
