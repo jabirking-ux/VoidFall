@@ -216,6 +216,7 @@ func _activate_ability() -> void:
 	else:
 		ability_cd_remaining = ability_cd_total * cooldown_mult
 	GameState.ability_cooldown_changed.emit(ability_cd_remaining, ability_cd_total * cooldown_mult)
+	_punch_sprite_scale(Vector2(1.16, 1.16), 0.15)
 
 	match ability_id:
 		"phase_dash":
@@ -327,6 +328,7 @@ func take_damage(raw_amount: float) -> void:
 	current_hp = maxf(0.0, current_hp - dmg)
 	_invuln_timer = 0.45
 	_hit_flash_timer = 0.16
+	_punch_sprite_scale(Vector2(1.18, 0.84), 0.14)
 	AudioManager.play_sfx("player_hurt")
 	trigger_screen_shake(3.0)
 	GameState.hp_changed.emit(current_hp, max_hp)
@@ -337,6 +339,19 @@ func take_damage(raw_amount: float) -> void:
 		if weapon_manager and weapon_manager.has_method("get_summary_data"):
 			extra = weapon_manager.get_summary_data()
 		GameState.finish_run(false, extra)
+
+
+var _scale_tween: Tween
+
+
+func _punch_sprite_scale(target_scale: Vector2, duration: float) -> void:
+	if not sprite:
+		return
+	if _scale_tween and _scale_tween.is_valid():
+		_scale_tween.kill()
+	sprite.scale = target_scale
+	_scale_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	_scale_tween.tween_property(sprite, "scale", Vector2.ONE, duration)
 
 
 func heal(amount: float) -> void:
