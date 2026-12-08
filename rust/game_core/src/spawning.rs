@@ -115,12 +115,12 @@ mod tests {
 
         let t180 = evaluate_wave(180.0, 0, 100, &mut bosses);
         assert!((8..=11).contains(&t180.spawn_count));
-        assert!((t180.hp_mult - 1.435).abs() < 0.05);
-        assert!((t180.speed_mult - 1.105).abs() < 0.02);
+        assert!((t180.hp_mult - 1.705).abs() < 0.05);
+        assert!((t180.speed_mult - 1.15).abs() < 0.02);
 
         let t360 = evaluate_wave(360.0, 0, 100, &mut bosses);
         assert!((16..=20).contains(&t360.spawn_count));
-        assert!((t360.hp_mult - 2.14).abs() < 0.05);
-        assert!((t360.speed_mult - 1.21).abs() < 0.02);
+        assert!((t360.hp_mult - 2.86).abs() < 0.05);
+        assert!((t360.speed_mult - 1.30).abs() < 0.02);
     }
 }
