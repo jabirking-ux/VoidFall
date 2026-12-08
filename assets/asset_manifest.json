@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 116,
+  "total_assets": 120,
   "categories": [
     "bosses",
     "characters",
@@ -287,6 +287,58 @@
         "details",
         "highlights",
         "shadow"
+      ]
+    },
+    {
+      "id": "boss_ability_crimson",
+      "path": "assets/svg/effects/boss_ability_crimson.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
+      "id": "boss_ability_glacial",
+      "path": "assets/svg/effects/boss_ability_glacial.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
+      "id": "boss_ability_rune",
+      "path": "assets/svg/effects/boss_ability_rune.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
+      "id": "boss_ability_thorn",
+      "path": "assets/svg/effects/boss_ability_thorn.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
       ]
     },
     {

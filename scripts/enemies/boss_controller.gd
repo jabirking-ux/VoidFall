@@ -256,7 +256,7 @@ func _trigger_phase_2_evolution() -> void:
 
 	if DisplayServer.get_name() != "headless":
 		var sp := Sprite2D.new()
-		sp.texture = SimBridge.load_texture_or_fallback("res://assets/svg/effects/boss_roar.svg", Vector2i(32, 32), ring_col)
+		sp.texture = SimBridge.load_texture_or_fallback(_get_boss_ability_svg(), Vector2i(32, 32), ring_col)
 		sp.position = position
 		sp.modulate = ring_col
 		sp.scale = Vector2(0.6, 0.6)
@@ -288,6 +288,20 @@ func _get_boss_proj_svg() -> String:
 			return "res://assets/svg/projectiles/boss_blood_scythe.svg"
 		_:
 			return "res://assets/svg/projectiles/boss_ember_proj.svg"
+
+
+func _get_boss_ability_svg() -> String:
+	match boss_id:
+		"thorn_warden":
+			return "res://assets/svg/effects/boss_ability_thorn.svg"
+		"rune_sovereign":
+			return "res://assets/svg/effects/boss_ability_rune.svg"
+		"glacial_monarch":
+			return "res://assets/svg/effects/boss_ability_glacial.svg"
+		"crimson_seraph":
+			return "res://assets/svg/effects/boss_ability_crimson.svg"
+		_:
+			return "res://assets/svg/effects/boss_roar.svg"
 
 
 func _update_visuals(delta: float) -> void:
