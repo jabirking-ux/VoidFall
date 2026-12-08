@@ -305,15 +305,6 @@ func _fire_melee(w: WeaponInstance) -> void:
 		tw.tween_property(sp, "scale", Vector2(sc * 1.25, sc * 1.25), 0.18)
 		tw.parallel().tween_property(sp, "modulate:a", 0.0, 0.20)
 		tw.tween_callback(sp.queue_free)
-		_melee_arcs.append({
-			"pos": player.global_position,
-			"angle": ang,
-			"radius": rad,
-			"arc_span": TAU if is_360 else deg_to_rad(145.0),
-			"color": Color(0.878, 0.667, 1.0) if is_360 else Color(0.616, 0.306, 0.867),
-			"life": 0.18,
-			"max_life": 0.18
-		})
 
 	var ids := sim_bridge.query_enemies_in_radius(player.global_position.x, player.global_position.y, rad)
 	var status := {"type": "bleed", "duration": 2.5 * player.duration_mult, "potency": dmg * 0.25} if is_360 else {}
