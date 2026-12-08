@@ -290,8 +290,21 @@ func _fire_melee(w: WeaponInstance) -> void:
 	var count := 2 if is_360 else 1
 
 	AudioManager.play_sfx("slash")
+	var slash_tex := SimBridge.load_texture_or_fallback("res://assets/svg/effects/void_slash.svg", Vector2i(24, 24), Color(0.616, 0.306, 0.867))
 	for c in range(count):
 		var ang := base_angle + (float(c) * PI if is_360 else 0.0)
+		var sp := Sprite2D.new()
+		sp.texture = slash_tex
+		sp.position = player.global_position + Vector2.from_angle(ang) * (rad * 0.45)
+		sp.rotation = ang
+		var sc := maxf(1.2, rad / 24.0)
+		sp.scale = Vector2(sc * 0.8, sc * 0.8)
+		sp.z_index = 6
+		add_child(sp)
+		var tw := create_tween()
+		tw.tween_property(sp, "scale", Vector2(sc * 1.25, sc * 1.25), 0.18)
+		tw.parallel().tween_property(sp, "modulate:a", 0.0, 0.20)
+		tw.tween_callback(sp.queue_free)
 		_melee_arcs.append({
 			"pos": player.global_position,
 			"angle": ang,

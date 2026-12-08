@@ -19,7 +19,7 @@ func default_save() -> Dictionary:
 		"version": SAVE_VERSION,
 		"void_shards": 0,
 		"unlocked_characters": ["vael", "lyra"],
-		"unlocked_stages": ["forgotten_forest", "ancient_ruins", "frozen_ruins", "corrupted_temple"],
+		"unlocked_stages": ["forgotten_forest"],
 		"meta_ranks": {},
 		"achievements": [],
 		"stats": {
@@ -194,8 +194,13 @@ func record_run(summary: Dictionary) -> void:
 	stats["total_runs"] = int(stats.get("total_runs", 0)) + 1
 	if summary.get("victory", false):
 		stats["victories"] = int(stats.get("victories", 0)) + 1
-		if not is_stage_unlocked("volcanic_wasteland"):
-			data["unlocked_stages"].append("volcanic_wasteland")
+		var order := ["forgotten_forest", "ancient_ruins", "volcanic_wasteland", "frozen_ruins", "corrupted_temple"]
+		var cleared_stage := str(summary.get("stage_id", "forgotten_forest"))
+		var idx := order.find(cleared_stage)
+		if idx != -1 and idx + 1 < order.size():
+			var next_stage: String = order[idx + 1]
+			if not is_stage_unlocked(next_stage):
+				data["unlocked_stages"].append(next_stage)
 	var kills := int(summary.get("kills", 0))
 	stats["total_kills"] = int(stats.get("total_kills", 0)) + kills
 	var elapsed := float(summary.get("elapsed", 0.0))
