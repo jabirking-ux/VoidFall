@@ -102,7 +102,7 @@ func _build_arena() -> void:
 	# Subtle ground tile variation (random 90-deg rotation & flip) to break up grid repetition
 	var tile_rng := RandomNumberGenerator.new()
 	tile_rng.seed = seed_val ^ 0x5F3759DF
-	for _i in range(480):
+	for _i in range(60):
 		var tx := tile_rng.randi_range(0, TILES_X - 1) * TILE_SIZE + TILE_SIZE * 0.5
 		var ty := tile_rng.randi_range(0, TILES_Y - 1) * TILE_SIZE + TILE_SIZE * 0.5
 		var tile_sp := Sprite2D.new()

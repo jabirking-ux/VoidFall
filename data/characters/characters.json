@@ -13,7 +13,7 @@
         "description": "Dash invulnerably through enemies, leaving a damaging void wake."
       },
       "stats": {
-        "max_hp": 100.0,
+        "max_hp": 120.0,
         "move_speed": 108.0,
         "armor": 1.0,
         "might": 1.05,
@@ -39,7 +39,7 @@
         "description": "Emit a radial astral pulse that knocks back and shocks nearby foes."
       },
       "stats": {
-        "max_hp": 85.0,
+        "max_hp": 102.0,
         "move_speed": 102.0,
         "armor": 0.0,
         "might": 1.10,
@@ -65,7 +65,7 @@
         "description": "Smash the ground to stun enemies and gain a brief ward."
       },
       "stats": {
-        "max_hp": 140.0,
+        "max_hp": 168.0,
         "move_speed": 91.0,
         "armor": 3.0,
         "might": 1.0,
