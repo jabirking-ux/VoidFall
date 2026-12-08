@@ -156,7 +156,10 @@ func _build_ui() -> void:
 	_tools_box.add_child(p_row)
 	var lvl_btn := Button.new()
 	lvl_btn.text = "+1 Level"
-	lvl_btn.pressed.connect(func() -> void: GameState.add_xp(GameState.next_xp_threshold))
+	lvl_btn.pressed.connect(func() -> void:
+		visible = false
+		GameState.add_xp(GameState.next_xp_threshold)
+	)
 	p_row.add_child(lvl_btn)
 	var heal_btn := Button.new()
 	heal_btn.text = "Full Heal"
