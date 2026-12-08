@@ -32,6 +32,28 @@
       "ground_tile": "res://assets/svg/environment/volcanic_ground.svg",
       "obstacle_sprite": "res://assets/svg/environment/volcanic_crag.svg",
       "hazard_sprite": "res://assets/svg/environment/magma_vent.svg"
+    },
+    {
+      "id": "frozen_ruins",
+      "name": "Frozen Ruins",
+      "description": "Shattered glacial citadels where astral frost preserves ancient monoliths.",
+      "biome_palette": "frozen",
+      "duration_sec": 600.0,
+      "unlocked_by_default": true,
+      "ground_tile": "res://assets/svg/environment/frozen_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/frozen_obelisk.svg",
+      "hazard_sprite": "res://assets/svg/environment/frost_geyser.svg"
+    },
+    {
+      "id": "corrupted_temple",
+      "name": "Corrupted Temple",
+      "description": "A sunken obsidian sanctum pulsing with crimson-void rituals.",
+      "biome_palette": "temple",
+      "duration_sec": 600.0,
+      "unlocked_by_default": true,
+      "ground_tile": "res://assets/svg/environment/temple_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/temple_statue.svg",
+      "hazard_sprite": "res://assets/svg/environment/blood_altar_hazard.svg"
     }
   ]
 }

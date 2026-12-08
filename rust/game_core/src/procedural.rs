@@ -73,6 +73,18 @@ fn biome_spec(biome_id: &str) -> BiomeSpec {
             hazard_id: "magma_vent",
             deco_ids: ["ash_mound", "ember_shard"],
         },
+        "frozen_ruins" => BiomeSpec {
+            base_tile: 30,
+            obstacle_id: "ice_monolith",
+            hazard_id: "frost_fissure",
+            deco_ids: ["snow_drift", "frozen_pillar_shard"],
+        },
+        "corrupted_temple" => BiomeSpec {
+            base_tile: 40,
+            obstacle_id: "corrupted_obelisk",
+            hazard_id: "void_corruption_pool",
+            deco_ids: ["temple_brazier", "eldritch_rune"],
+        },
         // "forgotten_forest" and default fallback
         _ => BiomeSpec {
             base_tile: 0,
@@ -253,5 +265,30 @@ mod tests {
             let d = ((obs.x - cx).powi(2) + (obs.y - cy).powi(2)).sqrt();
             assert!(d >= 64.0, "Obstacle too close to center spawn: {d}");
         }
+    }
+
+    #[test]
+    fn frozen_ruins_and_corrupted_temple_biomes_are_distinct() {
+        let frozen = generate_arena(202, "frozen_ruins", 40, 30);
+        let temple = generate_arena(202, "corrupted_temple", 40, 30);
+        let forest = generate_arena(202, "forgotten_forest", 40, 30);
+
+        assert_eq!(frozen.obstacles[0].id, "ice_monolith");
+        assert_eq!(frozen.hazards[0].id, "frost_fissure");
+        assert!(frozen
+            .decorations
+            .iter()
+            .any(|d| d.id == "snow_drift" || d.id == "frozen_pillar_shard"));
+
+        assert_eq!(temple.obstacles[0].id, "corrupted_obelisk");
+        assert_eq!(temple.hazards[0].id, "void_corruption_pool");
+        assert!(temple
+            .decorations
+            .iter()
+            .any(|d| d.id == "temple_brazier" || d.id == "eldritch_rune"));
+
+        assert_ne!(frozen.tiles, temple.tiles);
+        assert_ne!(frozen.tiles, forest.tiles);
+        assert_ne!(temple.tiles, forest.tiles);
     }
 }

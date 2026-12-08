@@ -19,7 +19,7 @@ func default_save() -> Dictionary:
 		"version": SAVE_VERSION,
 		"void_shards": 0,
 		"unlocked_characters": ["vael", "lyra"],
-		"unlocked_stages": ["forgotten_forest", "ancient_ruins"],
+		"unlocked_stages": ["forgotten_forest", "ancient_ruins", "frozen_ruins", "corrupted_temple"],
 		"meta_ranks": {},
 		"achievements": [],
 		"stats": {
@@ -86,6 +86,9 @@ func _migrate_and_validate(raw: Dictionary) -> Dictionary:
 				raw["settings"][sk] = def["settings"][sk]
 	else:
 		raw["settings"] = def["settings"]
+	for sid in ["frozen_ruins", "corrupted_temple"]:
+		if raw.has("unlocked_stages") and raw["unlocked_stages"] is Array and not (sid in raw["unlocked_stages"]):
+			raw["unlocked_stages"].append(sid)
 	raw["version"] = SAVE_VERSION
 	return raw
 

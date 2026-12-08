@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 102,
+  "total_assets": 108,
   "categories": [
     "bosses",
     "characters",
@@ -762,6 +762,20 @@
       ]
     },
     {
+      "id": "blood_altar_hazard",
+      "path": "assets/svg/environment/blood_altar_hazard.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
       "id": "forest_ground",
       "path": "assets/svg/environment/forest_ground.svg",
       "category": "environment",
@@ -790,6 +804,47 @@
         "highlights",
         "shadow",
         "trunk"
+      ]
+    },
+    {
+      "id": "frost_geyser",
+      "path": "assets/svg/environment/frost_geyser.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "frozen_ground",
+      "path": "assets/svg/environment/frozen_ground.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
+      "id": "frozen_obelisk",
+      "path": "assets/svg/environment/frozen_obelisk.svg",
+      "category": "environment",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "shadow"
       ]
     },
     {
@@ -837,6 +892,34 @@
         "stone_dark",
         "stone_light",
         "stone_mid"
+      ]
+    },
+    {
+      "id": "temple_ground",
+      "path": "assets/svg/environment/temple_ground.svg",
+      "category": "environment",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "details",
+        "highlights"
+      ]
+    },
+    {
+      "id": "temple_statue",
+      "path": "assets/svg/environment/temple_statue.svg",
+      "category": "environment",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
       ]
     },
     {
