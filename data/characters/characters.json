@@ -61,7 +61,7 @@
       "active_ability": {
         "id": "aegis_slam",
         "name": "Aegis Slam",
-        "cooldown": 4.5,
+        "cooldown": 5.0,
         "description": "Smash the ground to stun enemies and gain a brief ward."
       },
       "stats": {

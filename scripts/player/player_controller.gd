@@ -210,7 +210,11 @@ func _handle_ability_input() -> void:
 
 
 func _activate_ability() -> void:
-	ability_cd_remaining = ability_cd_total * cooldown_mult
+	if ability_id == "aegis_slam":
+		var steps := floorf(GameState.run_elapsed / 30.0)
+		ability_cd_remaining = maxf(3.5, ability_cd_total * pow(0.94, steps) * cooldown_mult)
+	else:
+		ability_cd_remaining = ability_cd_total * cooldown_mult
 	GameState.ability_cooldown_changed.emit(ability_cd_remaining, ability_cd_total * cooldown_mult)
 
 	match ability_id:
