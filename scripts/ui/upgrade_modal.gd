@@ -81,14 +81,15 @@ func _create_card_button(opt: Dictionary, index: int) -> Button:
 	tag_lbl.add_theme_font_size_override("font_size", 6)
 	tag_lbl.add_theme_color_override("font_color", border_col)
 	tag_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var next_lvl := int(opt.get("next_level", opt.get("level", 1)))
 	if is_evolution:
 		tag_lbl.text = "EVOLUTION"
 	elif opt.has("tag"):
 		tag_lbl.text = str(opt["tag"]).to_upper()
-	elif int(opt.get("next_level", 1)) <= 1:
+	elif next_lvl <= 1:
 		tag_lbl.text = "NEW %s" % kind.to_upper()
 	else:
-		tag_lbl.text = "LV %d -> %d" % [int(opt.get("next_level", 2)) - 1, int(opt.get("next_level", 2))]
+		tag_lbl.text = "LV %d -> %d" % [next_lvl - 1, next_lvl]
 	vbox.add_child(tag_lbl)
 
 	var icon := TextureRect.new()
