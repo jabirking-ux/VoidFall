@@ -160,7 +160,7 @@ func _start_next_telegraph() -> void:
 		"the_prince":
 			patterns = ["block", "charge", "royal_attack"]
 		"the_king":
-			patterns = ["royal_attack", "spawn_mini_princes", "dash_slam"]
+			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
