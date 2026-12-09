@@ -141,7 +141,7 @@
       "armor": 7.0,
       "radius": 22.0,
       "xp_value": 200,
-      "sprite": "res://assets/svg/bosses/void_harbinger"
+      "sprite": "res://assets/svg/bosses/thorn_warden"
     },
     {
       "id": "rune_sovereign",
@@ -154,7 +154,7 @@
       "armor": 6.0,
       "radius": 22.0,
       "xp_value": 200,
-      "sprite": "res://assets/svg/bosses/void_harbinger"
+      "sprite": "res://assets/svg/bosses/rune_sovereign"
     },
     {
       "id": "glacial_monarch",
@@ -167,7 +167,7 @@
       "armor": 10.0,
       "radius": 22.0,
       "xp_value": 220,
-      "sprite": "res://assets/svg/bosses/archon_of_ashes"
+      "sprite": "res://assets/svg/bosses/glacial_monarch"
     },
     {
       "id": "crimson_seraph",
@@ -180,7 +180,7 @@
       "armor": 8.0,
       "radius": 22.0,
       "xp_value": 250,
-      "sprite": "res://assets/svg/bosses/archon_of_ashes"
+      "sprite": "res://assets/svg/bosses/crimson_seraph"
     },
     {
       "id": "thorn_wisp",
