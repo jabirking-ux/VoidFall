@@ -129,15 +129,47 @@ func _pick_enemy_for_time(elapsed: float, elite_chance: float) -> String:
 	if randf() < elite_chance:
 		return "dread_knight"
 
-	var pool_ids: Array[String] = ["void_mite", "shadow_stalker"]
-	if elapsed >= 30.0:
-		pool_ids.append("rift_spitter")
-	if elapsed >= 60.0:
-		pool_ids.append("obsidian_golem")
-		pool_ids.append("volatile_husk")
-	if elapsed >= 120.0:
-		pool_ids.append("aegis_construct")
-		pool_ids.append("cult_acolyte")
+	var pool_ids: Array[String] = []
+	match GameState.selected_stage_id:
+		"the_kingdom":
+			pool_ids = ["castle_warrior", "castle_archer"]
+			if elapsed >= 30.0:
+				pool_ids.append("castle_deflector")
+			if elapsed >= 120.0:
+				pool_ids.append("dread_knight")
+		"ancient_ruins":
+			pool_ids = ["aegis_construct", "cult_acolyte"]
+			if elapsed >= 30.0:
+				pool_ids.append("obsidian_golem")
+			if elapsed >= 60.0:
+				pool_ids.append("rift_spitter")
+		"volcanic_wasteland":
+			pool_ids = ["volatile_husk", "obsidian_golem"]
+			if elapsed >= 30.0:
+				pool_ids.append("rift_spitter")
+			if elapsed >= 90.0:
+				pool_ids.append("dread_knight")
+		"frozen_ruins":
+			pool_ids = ["shadow_stalker", "aegis_construct"]
+			if elapsed >= 30.0:
+				pool_ids.append("cult_acolyte")
+			if elapsed >= 60.0:
+				pool_ids.append("obsidian_golem")
+		"corrupted_temple":
+			pool_ids = ["cult_acolyte", "volatile_husk"]
+			if elapsed >= 30.0:
+				pool_ids.append("rift_spitter")
+			if elapsed >= 60.0:
+				pool_ids.append("aegis_construct")
+			if elapsed >= 120.0:
+				pool_ids.append("dread_knight")
+		_:
+			# forgotten_forest / default
+			pool_ids = ["void_mite", "shadow_stalker"]
+			if elapsed >= 30.0:
+				pool_ids.append("rift_spitter")
+			if elapsed >= 60.0:
+				pool_ids.append("obsidian_golem")
 
 	return pool_ids[randi() % pool_ids.size()]
 
