@@ -32,7 +32,7 @@ func _load_textures() -> void:
 		"xp_green": ["res://assets/svg/effects/xp_gem_green.svg", Color(0.392, 0.875, 0.420)],
 		"xp_purple": ["res://assets/svg/effects/xp_gem_purple.svg", Color(0.616, 0.306, 0.867)],
 		"health_orb": ["res://assets/svg/effects/health_orb.svg", Color(0.969, 0.145, 0.306)],
-		"full_heal_boost": ["res://assets/svg/effects/health_orb.svg", Color(1.0, 0.85, 0.25)],
+		"full_heal_boost": ["res://assets/svg/pickups/full_heal_boost.svg", Color(1.0, 0.85, 0.25)],
 		"void_shard": ["res://assets/svg/effects/void_shard.svg", Color(0.957, 0.769, 0.188)]
 	}
 	for k in defs.keys():

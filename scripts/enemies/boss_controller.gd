@@ -267,8 +267,10 @@ func _step_telegraph(delta: float) -> void:
 			var target: Vector2 = saved["target_pos"]
 			var dir := (target - position)
 			var dist := dir.length()
-			_dash_timer = 0.22
-			_dash_vel = (dir.normalized() * minf(dist / 0.22, 420.0)) if dist > 1.0 else Vector2.ZERO
+			_dash_timer = 0.28
+			_dash_vel = (dir.normalized() * minf(dist / 0.24, 560.0)) if dist > 1.0 else Vector2.ZERO
+			if boss_id == "the_prince" and sprite and ResourceLoader.exists("res://assets/svg/bosses/the_prince_charge_0.svg"):
+				sprite.texture = load("res://assets/svg/bosses/the_prince_charge_0.svg")
 		"royal_attack":
 			var aim := (player.global_position - position).normalized()
 			var count := 5 if boss_id == "the_prince" else 7

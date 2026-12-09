@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 295,
+  "total_assets": 296,
   "categories": [
     "bosses",
     "characters",
@@ -797,6 +797,21 @@
         "body",
         "details",
         "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_charge_0",
+      "path": "assets/svg/bosses/the_prince_charge_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "body",
+        "cape_trail",
+        "head",
+        "lance",
         "shadow"
       ]
     },
