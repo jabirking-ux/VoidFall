@@ -323,10 +323,19 @@ func _execute_slam_impact() -> void:
 	_attack_timer = 2.2 if phase == 1 else 1.6
 
 
+var _deflect_until_ms: int = 0
+
+
 func take_damage(amount: float) -> void:
 	if is_dead:
 		return
 	var final_amount := amount * (0.35 if _block_timer > 0.0 else 1.0)
+	if _block_timer > 0.0 and player != null and enemy_manager != null and enemy_manager.has_method("spawn_enemy_projectile"):
+		var now_ms := Time.get_ticks_msec()
+		if now_ms >= _deflect_until_ms:
+			_deflect_until_ms = now_ms + 350
+			var aim := (player.global_position - position).normalized()
+			enemy_manager.spawn_enemy_projectile(position, aim * 175.0, damage * 0.45, _get_boss_proj_svg())
 	hp = maxf(0.0, hp - final_amount)
 	_hit_flash_timer = 0.10
 	if sprite:
