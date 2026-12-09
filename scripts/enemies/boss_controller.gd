@@ -405,6 +405,8 @@ func _get_boss_proj_svg() -> String:
 			return "res://assets/svg/projectiles/boss_ice_lance.svg"
 		"crimson_seraph":
 			return "res://assets/svg/projectiles/boss_blood_scythe.svg"
+		"the_prince", "the_king":
+			return "res://assets/svg/projectiles/royal_lance.svg"
 		_:
 			return "res://assets/svg/projectiles/boss_ember_proj.svg"
 

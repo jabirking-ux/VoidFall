@@ -369,7 +369,8 @@ func _step_enemy_behaviors(delta: float) -> void:
 					if randf() < 0.12:
 						var miss_sign := 1.0 if randf() < 0.5 else -1.0
 						dir = dir.rotated(deg_to_rad(randf_range(22.0, 42.0) * miss_sign))
-					spawn_enemy_projectile(u.position, dir * (145.0 if is_archer else 118.0), u.damage)
+					var proj_tex := "res://assets/svg/projectiles/medieval_arrow.svg" if is_archer else ""
+					spawn_enemy_projectile(u.position, dir * (145.0 if is_archer else 118.0), u.damage, proj_tex)
 			"castle_deflector":
 				u.action_timer = 3.5
 				u.armor = maxf(u.armor, 8.0)

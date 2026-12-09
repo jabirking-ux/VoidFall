@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 291,
+  "total_assets": 293,
   "categories": [
     "bosses",
     "characters",
@@ -3960,6 +3960,15 @@
       ]
     },
     {
+      "id": "medieval_arrow",
+      "path": "assets/svg/projectiles/medieval_arrow.svg",
+      "category": "projectiles",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
+    },
+    {
       "id": "plague_flask_proj",
       "path": "assets/svg/projectiles/plague_flask_proj.svg",
       "category": "projectiles",
@@ -3972,6 +3981,15 @@
         "outline",
         "shadow"
       ]
+    },
+    {
+      "id": "royal_lance",
+      "path": "assets/svg/projectiles/royal_lance.svg",
+      "category": "projectiles",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
     },
     {
       "id": "void_turret_proj",

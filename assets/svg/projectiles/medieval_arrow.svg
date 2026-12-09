@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Feathered fletching (left) -->
+  <polygon points="1,5 4,7 4,9 1,11 2,8" fill="#a41623" stroke="#0b0914" stroke-width="0.75" stroke-linejoin="round"/>
+  <polygon points="2,6 4,7.5 4,8.5 2,10" fill="#f7254e"/>
+  <!-- Arrow shaft -->
+  <rect x="3" y="7" width="8" height="2" fill="#f4c430" stroke="#0b0914" stroke-width="0.75"/>
+  <!-- Broadhead tip (right) -->
+  <polygon points="10,4.5 15,8 10,11.5 11.2,8" fill="#f1ecf8" stroke="#0b0914" stroke-width="0.8" stroke-linejoin="round"/>
+  <polygon points="11.2,6.5 14,8 11.2,9.5" fill="#4cc9f0"/>
+</svg>

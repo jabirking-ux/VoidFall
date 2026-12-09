@@ -263,7 +263,7 @@
       "armor": 3.0,
       "radius": 10.0,
       "xp_value": 5,
-      "sprite": "res://assets/svg/enemies/dread_knight"
+      "sprite": "res://assets/svg/enemies/castle_warrior"
     },
     {
       "id": "castle_deflector",
@@ -276,7 +276,7 @@
       "armor": 5.0,
       "radius": 10.0,
       "xp_value": 6,
-      "sprite": "res://assets/svg/enemies/aegis_construct"
+      "sprite": "res://assets/svg/enemies/castle_deflector"
     },
     {
       "id": "castle_archer",
@@ -289,7 +289,7 @@
       "armor": 1.0,
       "radius": 8.0,
       "xp_value": 4,
-      "sprite": "res://assets/svg/enemies/rift_spitter"
+      "sprite": "res://assets/svg/enemies/castle_archer"
     },
     {
       "id": "the_prince",
@@ -302,7 +302,7 @@
       "armor": 5.0,
       "radius": 18.0,
       "xp_value": 150,
-      "sprite": "res://assets/svg/enemies/dread_knight"
+      "sprite": "res://assets/svg/bosses/the_prince"
     },
     {
       "id": "the_king",
@@ -315,7 +315,7 @@
       "armor": 8.0,
       "radius": 22.0,
       "xp_value": 300,
-      "sprite": "res://assets/svg/enemies/obsidian_golem"
+      "sprite": "res://assets/svg/bosses/the_king"
     },
     {
       "id": "mini_prince",
