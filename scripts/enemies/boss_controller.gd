@@ -46,10 +46,10 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 
 	boss_id = str(cfg.get("id", "void_harbinger"))
 	boss_name = str(cfg.get("name", "Void Harbinger"))
-	max_hp = float(cfg.get("hp", 850.0)) * hp_mult
+	max_hp = float(cfg.get("hp", 850.0)) * hp_mult * 1.25
 	hp = max_hp
-	speed = float(cfg.get("speed", 54.0))
-	damage = float(cfg.get("damage", 28.0))
+	speed = float(cfg.get("speed", 54.0)) * 1.08
+	damage = float(cfg.get("damage", 28.0)) * 1.15
 	armor = float(cfg.get("armor", 4.0))
 	radius = float(cfg.get("radius", 18.0))
 	xp_value = int(cfg.get("xp_value", 50))
