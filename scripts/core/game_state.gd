@@ -87,3 +87,18 @@ func finish_run(victory: bool, extra: Dictionary = {}) -> void:
 	}
 	SaveManager.record_run(last_run_summary)
 	run_ended.emit(victory, last_run_summary)
+
+
+var _hitstop_until_ms: int = 0
+
+
+func trigger_hitstop(duration_sec: float = 0.025) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var now_ms := Time.get_ticks_msec()
+	if now_ms < _hitstop_until_ms:
+		return
+	_hitstop_until_ms = now_ms + int(duration_sec * 1000.0) + 120
+	Engine.time_scale = 0.08
+	var t := get_tree().create_timer(duration_sec, true, false, true)
+	t.timeout.connect(func() -> void: Engine.time_scale = 1.0)

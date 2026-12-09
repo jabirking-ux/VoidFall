@@ -479,6 +479,8 @@ func damage_enemy(sim_id: int, base_damage: float, crit_chance: float, source_po
 
 	u.hp -= dmg
 	u.trigger_hit_flash()
+	if is_crit and dmg >= 35.0:
+		GameState.trigger_hitstop(0.020)
 	GameState.run_damage_dealt += dmg
 	enemy_damaged.emit(u.position, dmg, is_crit)
 
