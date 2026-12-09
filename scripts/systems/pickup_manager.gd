@@ -121,6 +121,9 @@ func _collect(item: Dictionary) -> void:
 			GameState.run_shards_earned += val
 			player.heal(25.0)
 			GameState.add_xp(150)
+			for other in _pool:
+				if bool(other["active"]) and str(other["type"]) == "xp":
+					other["magnetized"] = true
 			AudioManager.play_sfx("level_up")
 		"void_shard":
 			GameState.run_shards_earned += val
