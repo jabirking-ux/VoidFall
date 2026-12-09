@@ -185,6 +185,7 @@
       "groups": [
         "body",
         "eyes",
+        "halo",
         "shadow",
         "wings"
       ]
@@ -333,6 +334,7 @@
       "view_box": "0 0 48 48",
       "groups": [
         "arms",
+        "crown",
         "head",
         "legs",
         "shadow",
@@ -491,6 +493,7 @@
       "height": 48,
       "view_box": "0 0 48 48",
       "groups": [
+        "crown",
         "head",
         "monoliths",
         "robe",

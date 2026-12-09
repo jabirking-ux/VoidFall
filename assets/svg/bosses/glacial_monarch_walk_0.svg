@@ -4,36 +4,36 @@
     <ellipse cx="24" cy="44" rx="9" ry="1" fill="#261d3d"/>
   </g>
   <g id="legs">
-    <polygon points="15,32 21,32 20,42 14,42" fill="#0b0914"/>
-    <polygon points="16,33 20,33 19,41 15,41" fill="#261d3d"/>
-    <rect x="17" y="34" width="2" height="6" fill="#4cc9f0"/>
-    <polygon points="27,34 33,34 34,44 28,44" fill="#0b0914"/>
-    <polygon points="28,35 32,35 33,43 29,43" fill="#261d3d"/>
-    <rect x="29" y="36" width="2" height="6" fill="#4cc9f0"/>
+    <polygon points="15,33 21,33 20,43 14,43" fill="#0b0914"/>
+    <polygon points="16,34 20,34 19,42 15,42" fill="#261d3d"/>
+    <rect x="17" y="35" width="2" height="6" fill="#4cc9f0"/>
+    <polygon points="27,33 33,33 34,43 28,43" fill="#0b0914"/>
+    <polygon points="28,34 32,34 33,42 29,42" fill="#261d3d"/>
+    <rect x="29" y="35" width="2" height="6" fill="#4cc9f0"/>
   </g>
   <g id="torso">
-    <polygon points="13,14 24,11 35,14 33,33 15,33" fill="#0b0914"/>
-    <polygon points="14,15 24,12 34,15 32,32 16,32" fill="#1a152b"/>
-    <polygon points="16,16 24,14 32,16 30,30 18,30" fill="#261d3d"/>
-    <polygon points="18,18 24,16 30,18 28,27 20,27" fill="#4cc9f0"/>
-    <polygon points="21,20 24,18 27,20 26,24 22,24" fill="#caf0f8"/>
+    <polygon points="13,15 24,12 35,15 33,34 15,34" fill="#0b0914"/>
+    <polygon points="14,16 24,13 34,16 32,33 16,33" fill="#1a152b"/>
+    <polygon points="16,17 24,15 32,17 30,31 18,31" fill="#261d3d"/>
+    <polygon points="18,19 24,17 30,19 28,28 20,28" fill="#4cc9f0"/>
+    <polygon points="21,21 24,19 27,21 26,25 22,25" fill="#caf0f8"/>
   </g>
   <g id="arms">
-    <polygon points="13,16 7,19 8,30 13,29" fill="#0b0914"/>
-    <polygon points="12,17 8,20 9,29 12,28" fill="#261d3d"/>
-    <rect x="9" y="20" width="2" height="7" fill="#4cc9f0"/>
-    <polygon points="35,13 45,9 46,35 39,37 35,27" fill="#0b0914"/>
-    <polygon points="36,14 44,11 45,34 40,35 36,26" fill="#4cc9f0"/>
-    <polygon points="38,15 42,13 43,32 40,33 38,25" fill="#caf0f8"/>
+    <polygon points="13,17 7,20 8,31 13,30" fill="#0b0914"/>
+    <polygon points="12,18 8,21 9,30 12,29" fill="#261d3d"/>
+    <rect x="9" y="21" width="2" height="7" fill="#4cc9f0"/>
+    <polygon points="35,14 45,10 46,36 39,38 35,28" fill="#0b0914"/>
+    <polygon points="36,15 44,12 45,35 40,36 36,27" fill="#4cc9f0"/>
+    <polygon points="38,16 42,14 43,33 40,34 38,26" fill="#caf0f8"/>
   </g>
   <g id="crown">
-    <polygon points="16,9 18,2 21,7 24,0 27,7 30,2 32,9" fill="#0b0914"/>
-    <polygon points="17,9 18,3 21,8 24,1 27,8 30,3 31,9" fill="#caf0f8"/>
+    <polygon points="16,10 18,3 21,8 24,1 27,8 30,3 32,10" fill="#0b0914"/>
+    <polygon points="17,10 18,4 21,9 24,2 27,9 30,4 31,10" fill="#caf0f8"/>
   </g>
   <g id="head">
-    <polygon points="18,9 30,9 31,15 24,17 17,15" fill="#0b0914"/>
-    <polygon points="19,10 29,10 30,14 24,16 18,14" fill="#261d3d"/>
-    <rect x="19" y="12" width="3" height="2" fill="#f1ecf8"/>
-    <rect x="26" y="12" width="3" height="2" fill="#f1ecf8"/>
+    <polygon points="18,10 30,10 31,16 24,18 17,16" fill="#0b0914"/>
+    <polygon points="19,11 29,11 30,15 24,17 18,15" fill="#261d3d"/>
+    <rect x="19" y="13" width="3" height="2" fill="#f1ecf8"/>
+    <rect x="26" y="13" width="3" height="2" fill="#f1ecf8"/>
   </g>
 </svg>

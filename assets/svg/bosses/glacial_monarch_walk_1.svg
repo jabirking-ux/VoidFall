@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges">
+  <g transform="translate(0,-1)">
   <g id="shadow">
     <ellipse cx="24" cy="45" rx="12" ry="2" fill="#120e1f"/>
     <ellipse cx="24" cy="44" rx="9" ry="1" fill="#261d3d"/>
   </g>
   <g id="legs">
-    <polygon points="15,34 21,34 20,44 14,44" fill="#0b0914"/>
-    <polygon points="16,35 20,35 19,43 15,43" fill="#261d3d"/>
-    <rect x="17" y="36" width="2" height="6" fill="#4cc9f0"/>
-    <polygon points="27,32 33,32 34,42 28,42" fill="#0b0914"/>
-    <polygon points="28,33 32,33 33,41 29,41" fill="#261d3d"/>
-    <rect x="29" y="34" width="2" height="6" fill="#4cc9f0"/>
+    <polygon points="15,33 21,33 20,43 14,43" fill="#0b0914"/>
+    <polygon points="16,34 20,34 19,42 15,42" fill="#261d3d"/>
+    <rect x="17" y="35" width="2" height="6" fill="#4cc9f0"/>
+    <polygon points="27,33 33,33 34,43 28,43" fill="#0b0914"/>
+    <polygon points="28,34 32,34 33,42 29,42" fill="#261d3d"/>
+    <rect x="29" y="35" width="2" height="6" fill="#4cc9f0"/>
   </g>
   <g id="torso">
     <polygon points="13,15 24,12 35,15 33,34 15,34" fill="#0b0914"/>
@@ -35,5 +36,6 @@
     <polygon points="19,11 29,11 30,15 24,17 18,15" fill="#261d3d"/>
     <rect x="19" y="13" width="3" height="2" fill="#f1ecf8"/>
     <rect x="26" y="13" width="3" height="2" fill="#f1ecf8"/>
+  </g>
   </g>
 </svg>
