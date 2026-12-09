@@ -20,11 +20,16 @@ extends CanvasLayer
 var _hp_tween: Tween = null
 var _xp_tween: Tween = null
 var _boss_hp_tween: Tween = null
+var _boss_indicator: Polygon2D = null
+var _toast_panel: PanelContainer = null
+var _toast_label: Label = null
+var _toast_tween: Tween = null
 
 
 func _ready() -> void:
 	_root.theme = UITheme.get_theme()
 	_setup_bar_styles()
+	_setup_toast_banner()
 
 	_boss_panel.visible = false
 	_level_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
@@ -49,12 +54,14 @@ func _ready() -> void:
 	_on_xp_changed(GameState.player_xp, GameState.next_xp_threshold, GameState.player_level)
 	_on_ability_cooldown_changed(0.0, 1.0)
 	_refresh_starting_weapon()
+	_setup_boss_indicator()
 
 
 func _process(_delta: float) -> void:
 	_timer_label.text = UITheme.format_time(GameState.run_elapsed)
 	_kills_label.text = "KILLS: %d" % GameState.run_kills
 	_shards_label.text = "SHARDS: %d" % GameState.run_shards_earned
+	_update_boss_indicator()
 
 
 func _setup_bar_styles() -> void:
@@ -111,6 +118,7 @@ func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
 	_boss_hp_bar.max_value = maxf(1.0, max_hp)
 	_boss_hp_bar.value = max_hp
 	_boss_panel.visible = true
+	_show_toast("BOSS APPROACHES: %s" % boss_name.to_upper(), UITheme.color("crimson_glow", Color("#ff8fa3")))
 
 
 func _on_boss_hp_changed(current: float, max_hp: float) -> void:
@@ -120,6 +128,58 @@ func _on_boss_hp_changed(current: float, max_hp: float) -> void:
 
 func _on_boss_defeated(_boss_name: String) -> void:
 	_boss_panel.visible = false
+	if _boss_indicator:
+		_boss_indicator.visible = false
+
+
+func _setup_boss_indicator() -> void:
+	_boss_indicator = Polygon2D.new()
+	_boss_indicator.polygon = PackedVector2Array([
+		Vector2(7.0, 0.0),
+		Vector2(-5.0, -5.0),
+		Vector2(-2.0, 0.0),
+		Vector2(-5.0, 5.0),
+	])
+	_boss_indicator.color = UITheme.color("gold_bright", Color("#f4c430"))
+	_boss_indicator.visible = false
+	_boss_indicator.z_index = 10
+	_root.add_child(_boss_indicator)
+
+
+func _update_boss_indicator() -> void:
+	if not _boss_indicator:
+		return
+	if not _boss_panel.visible:
+		_boss_indicator.visible = false
+		return
+	var boss := get_tree().get_first_node_in_group("bosses") as Node2D
+	if not is_instance_valid(boss):
+		_boss_indicator.visible = false
+		return
+	var cam := get_viewport().get_camera_2d()
+	if not cam:
+		_boss_indicator.visible = false
+		return
+	var viewport_size := Vector2(480.0, 270.0)
+	var screen_pos: Vector2 = (boss.global_position - cam.get_screen_center_position()) * cam.zoom + viewport_size * 0.5
+	if Rect2(Vector2.ZERO, viewport_size).has_point(screen_pos):
+		_boss_indicator.visible = false
+		return
+	var center := viewport_size * 0.5
+	var dir := (screen_pos - center).normalized()
+	if dir.length_squared() < 0.0001:
+		_boss_indicator.visible = false
+		return
+	var pad := 14.0
+	var half_w := viewport_size.x * 0.5 - pad
+	var half_h := viewport_size.y * 0.5 - pad
+	var tx := half_w / absf(dir.x) if absf(dir.x) > 0.0001 else INF
+	var ty := half_h / absf(dir.y) if absf(dir.y) > 0.0001 else INF
+	var t := minf(tx, ty)
+	_boss_indicator.position = center + dir * t
+	_boss_indicator.rotation = dir.angle()
+	_boss_indicator.visible = true
+	_show_toast("BOSS VANQUISHED!", UITheme.color("gold_bright", Color("#f4c430")))
 
 
 func _on_ability_cooldown_changed(remaining: float, total: float) -> void:
@@ -198,3 +258,52 @@ func _populate_slots(container: HBoxContainer, items: Array, is_weapon: bool) ->
 		slot.add_child(lvl_lbl)
 
 		container.add_child(slot)
+
+
+func _setup_toast_banner() -> void:
+	_toast_panel = PanelContainer.new()
+	_toast_panel.name = "ToastBanner"
+	_toast_panel.visible = false
+	_toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast_panel.anchor_left = 0.5
+	_toast_panel.anchor_right = 0.5
+	_toast_panel.anchor_top = 0.0
+	_toast_panel.anchor_bottom = 0.0
+	_toast_panel.offset_top = 18.0
+	_toast_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_toast_panel.grow_vertical = Control.GROW_DIRECTION_END
+
+	_toast_label = Label.new()
+	_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_MD)
+	_toast_panel.add_child(_toast_label)
+
+	_root.add_child(_toast_panel)
+
+
+func _show_toast(text: String, accent: Color) -> void:
+	if _toast_panel == null or _toast_label == null:
+		return
+	if _toast_tween != null and _toast_tween.is_valid():
+		_toast_tween.kill()
+
+	_toast_label.text = text
+	_toast_label.add_theme_color_override("font_color", accent)
+	_toast_panel.add_theme_stylebox_override(
+		"panel",
+		UITheme.make_panel_style(UITheme.color("ui_bg_dark", Color("#0f0c1a")), accent, 1, 8, 3)
+	)
+	_toast_panel.visible = true
+	_toast_panel.modulate.a = 0.0
+	_toast_panel.offset_top = 10.0
+
+	_toast_tween = create_tween()
+	_toast_tween.set_parallel(true)
+	_toast_tween.tween_property(_toast_panel, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_toast_tween.tween_property(_toast_panel, "offset_top", 18.0, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_toast_tween.set_parallel(false)
+	_toast_tween.tween_interval(2.2)
+	_toast_tween.tween_property(_toast_panel, "modulate:a", 0.0, 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_toast_tween.tween_callback(func() -> void: _toast_panel.visible = false)

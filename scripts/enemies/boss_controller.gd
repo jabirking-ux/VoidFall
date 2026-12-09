@@ -37,6 +37,7 @@ var _troop_timer: float = 20.0
 
 
 func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerController, p_enemy_mgr: Node, hp_mult: float = 1.0) -> void:
+	add_to_group("bosses")
 	sim_id = id
 	position = spawn_pos
 	player = p_player
