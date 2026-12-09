@@ -293,6 +293,7 @@ func _step_telegraph(delta: float) -> void:
 					atw.tween_property(aura, "position", position + dir.normalized() * minf(dist, 160.0), 0.30)
 					atw.tween_property(aura, "modulate:a", 0.0, 0.34)
 					atw.chain().tween_callback(aura.queue_free)
+			_attack_timer = (2.6 if phase == 1 else 1.85) * 0.95
 		"royal_attack":
 			var lead_pos := player.global_position + player.velocity * 0.28
 			var aim := (lead_pos - position).normalized()
