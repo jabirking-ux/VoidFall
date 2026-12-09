@@ -1,50 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges">
   <g id="shadow">
-    <rect x="6" y="21" width="12" height="2" fill="#120e1f" opacity="0.6"/>
+    <rect x="6" y="21" width="11" height="2" fill="#0b0914"/>
+    <rect x="8" y="20" width="7" height="1" fill="#120e1f"/>
   </g>
   <g id="body">
-    <!-- Hooded Castle Archer silhouette -->
-    <path d="M9,3 h6 v1 h1 v2 h1 v4 h1 v5 h-1 v5 h-2 v-3 h-1 v3 h-2 v-3 h-2 v3 h-2 v-5 h-1 v-5 h1 v-4 h1 v-2 h1 Z" fill="#0b0914"/>
-    <!-- Cloak & tunic -->
-    <path d="M10,4 h4 v1 h1 v4 h-6 v-4 h1 Z" fill="#1a152b"/>
-    <path d="M8,10 h8 v7 h-8 Z" fill="#261d3d"/>
-    <rect x="8" y="17" width="3" height="4" fill="#1a152b"/>
-    <rect x="13" y="17" width="3" height="4" fill="#1a152b"/>
-    <!-- Boots -->
-    <rect x="8" y="20" width="3" height="2" fill="#0b0914"/>
-    <rect x="13" y="20" width="3" height="2" fill="#0b0914"/>
+    <!-- Boots & legs -->
+    <rect x="8" y="17" width="2" height="4" fill="#0b0914"/>
+    <rect x="9" y="17" width="1" height="3" fill="#540b18"/>
+    <rect x="12" y="17" width="2" height="4" fill="#0b0914"/>
+    <rect x="12" y="17" width="1" height="3" fill="#540b18"/>
+    <!-- Forest-green tunic -->
+    <rect x="7" y="10" width="8" height="7" fill="#0b0914"/>
+    <rect x="8" y="10" width="6" height="6" fill="#1b3b2b"/>
+    <rect x="9" y="11" width="4" height="4" fill="#2d7a3c"/>
+    <rect x="8" y="14" width="6" height="1" fill="#540b18"/>
+    <rect x="10" y="14" width="2" height="1" fill="#f4c430"/>
+    <!-- Hood & head -->
+    <rect x="7" y="4" width="7" height="6" fill="#0b0914"/>
+    <rect x="8" y="5" width="5" height="5" fill="#1b3b2b"/>
+    <rect x="9" y="5" width="3" height="2" fill="#2d7a3c"/>
+    <rect x="10" y="7" width="3" height="3" fill="#120e1f"/>
+    <rect x="11" y="8" width="1" height="1" fill="#64df6b"/>
   </g>
   <g id="armor">
-    <!-- Leather/steel chestguard & shoulder -->
-    <rect x="9" y="10" width="6" height="5" fill="#4a3b75"/>
-    <rect x="8" y="10" width="2" height="3" fill="#4a3b75"/>
-    <rect x="14" y="10" width="2" height="3" fill="#4a3b75"/>
-    <!-- Belt -->
-    <rect x="8" y="15" width="8" height="2" fill="#540b18"/>
-    <rect x="11" y="15" width="2" height="2" fill="#f4c430"/>
-    <!-- Bow in left hand (viewer's right) -->
-    <path d="M17,5 h1 v2 h1 v7 h-1 v2 h-1 v-1 h1 v-9 h-1 Z" fill="#0b0914"/>
-    <rect x="18" y="7" width="1" height="7" fill="#f4c430"/>
-    <rect x="17" y="6" width="1" height="1" fill="#f4c430"/>
-    <rect x="17" y="14" width="1" height="1" fill="#f4c430"/>
-    <!-- Bowstring -->
-    <rect x="16" y="7" width="1" height="7" fill="#f1ecf8"/>
+    <!-- Leather quiver on back -->
+    <rect x="5" y="7" width="3" height="6" fill="#0b0914"/>
+    <rect x="6" y="8" width="1" height="4" fill="#a41623"/>
+    <rect x="5" y="6" width="1" height="1" fill="#f1ecf8"/>
+    <rect x="7" y="6" width="1" height="1" fill="#f4c430"/>
+    <!-- Arms -->
+    <rect x="14" y="11" width="3" height="2" fill="#0b0914"/>
+    <rect x="14" y="11" width="2" height="1" fill="#2d7a3c"/>
+    <rect x="7" y="11" width="2" height="2" fill="#2d7a3c"/>
   </g>
   <g id="details">
-    <!-- Glowing visor eyes -->
-    <rect x="10" y="7" width="1" height="1" fill="#f7254e"/>
-    <rect x="13" y="7" width="1" height="1" fill="#f7254e"/>
-    <!-- Quiver on back -->
-    <rect x="6" y="9" width="2" height="5" fill="#540b18"/>
-    <rect x="6" y="8" width="1" height="1" fill="#f7254e"/>
-    <rect x="7" y="8" width="1" height="1" fill="#f1ecf8"/>
-    <!-- Nocked arrow -->
-    <rect x="14" y="10" width="5" height="1" fill="#f1ecf8"/>
-    <rect x="19" y="10" width="1" height="1" fill="#4cc9f0"/>
+    <!-- Tall medieval longbow -->
+    <rect x="17" y="3" width="2" height="17" fill="#0b0914"/>
+    <rect x="17" y="4" width="1" height="15" fill="#540b18"/>
+    <rect x="18" y="6" width="1" height="11" fill="#a41623"/>
+    <!-- Bowstring -->
+    <rect x="16" y="4" width="1" height="1" fill="#f1ecf8"/>
+    <rect x="15" y="5" width="1" height="13" fill="#4a3b75"/>
+    <rect x="16" y="18" width="1" height="1" fill="#f1ecf8"/>
+    <!-- Drawn feathered arrow -->
+    <rect x="11" y="11" width="10" height="1" fill="#f1ecf8"/>
+    <rect x="20" y="10" width="1" height="3" fill="#0b0914"/>
+    <rect x="21" y="11" width="1" height="1" fill="#4cc9f0"/>
+    <rect x="10" y="10" width="2" height="1" fill="#f7254e"/>
+    <rect x="10" y="12" width="2" height="1" fill="#f7254e"/>
   </g>
   <g id="highlights">
-    <rect x="10" y="4" width="4" height="1" fill="#4a3b75"/>
-    <rect x="9" y="10" width="2" height="1" fill="#9d4edd"/>
-    <rect x="18" y="8" width="1" height="2" fill="#f1ecf8"/>
+    <rect x="9" y="5" width="2" height="1" fill="#64df6b"/>
+    <rect x="10" y="11" width="2" height="1" fill="#64df6b"/>
+    <rect x="18" y="10" width="1" height="3" fill="#f4c430"/>
   </g>
 </svg>

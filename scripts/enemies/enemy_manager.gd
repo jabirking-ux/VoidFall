@@ -343,14 +343,14 @@ func _step_enemy_behaviors(delta: float) -> void:
 		match u.archetype_id:
 			"rift_spitter", "castle_archer":
 				var is_archer := (u.archetype_id == "castle_archer")
-				u.action_timer = 2.2 if is_archer else 2.6
+				u.action_timer = 2.5 if is_archer else 2.8
 				var dist := u.position.distance_to(ppos)
-				if dist <= (210.0 if is_archer else 185.0) and dist > 16.0:
+				if dist <= (200.0 if is_archer else 180.0) and dist > 16.0:
 					var dir := (ppos - u.position).normalized()
-					if randf() < 0.10:
+					if randf() < 0.12:
 						var miss_sign := 1.0 if randf() < 0.5 else -1.0
 						dir = dir.rotated(deg_to_rad(randf_range(22.0, 42.0) * miss_sign))
-					spawn_enemy_projectile(u.position, dir * (165.0 if is_archer else 125.0), u.damage)
+					spawn_enemy_projectile(u.position, dir * (145.0 if is_archer else 118.0), u.damage)
 			"castle_deflector":
 				u.action_timer = 3.5
 				u.armor = maxf(u.armor, 8.0)
