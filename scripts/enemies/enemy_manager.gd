@@ -122,7 +122,7 @@ func _step_wave_director(delta: float) -> void:
 	var stage_diff := _get_stage_difficulty()
 	var effective_spawn_count := spawn_count
 	if GameState.selected_stage_id == "the_kingdom":
-		var kingdom_ramp := lerpf(0.30, 0.85, clampf(GameState.run_elapsed / 300.0, 0.0, 1.0))
+		var kingdom_ramp := lerpf(0.25, 0.75, clampf(GameState.run_elapsed / 360.0, 0.0, 1.0))
 		effective_spawn_count = maxi(1, int(ceil(float(spawn_count) * kingdom_ramp)))
 	for _i in range(effective_spawn_count):
 		var eid := _pick_enemy_for_time(GameState.run_elapsed, elite_chance)
@@ -133,17 +133,17 @@ func _step_wave_director(delta: float) -> void:
 func _get_stage_difficulty() -> Vector2:
 	match GameState.selected_stage_id:
 		"forgotten_forest":
-			return Vector2(0.85, 0.88)
+			return Vector2(0.72, 0.82)
 		"ancient_ruins":
-			return Vector2(0.95, 0.94)
+			return Vector2(0.82, 0.88)
 		"volcanic_wasteland":
-			return Vector2(1.05, 0.98)
+			return Vector2(0.92, 0.92)
 		"frozen_ruins":
-			return Vector2(1.12, 1.02)
+			return Vector2(1.00, 0.96)
 		"corrupted_temple":
-			return Vector2(1.20, 1.06)
+			return Vector2(1.08, 1.00)
 		"the_kingdom":
-			return Vector2(1.35, 1.12)
+			return Vector2(1.18, 1.05)
 		_:
 			return Vector2(1.0, 1.0)
 
