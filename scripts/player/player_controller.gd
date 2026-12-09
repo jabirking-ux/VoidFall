@@ -120,7 +120,7 @@ func recalculate_stats(reset_hp: bool = false) -> void:
 		current_hp = minf(max_hp, current_hp)
 
 	var speed_mult := 1.0 + SaveManager.get_meta_bonus("move_speed_mult") + float(_passives.get("swift_boots", 0)) * 0.10
-	move_speed = float(base.get("move_speed", 90.0)) * 1.15 * speed_mult
+	move_speed = float(base.get("move_speed", 90.0)) * 1.15 * speed_mult + 3.0
 
 	armor = float(base.get("armor", 0.0)) + SaveManager.get_meta_bonus("armor") + float(iron_lvl) * 1.5
 	might = float(base.get("might", 1.0)) + SaveManager.get_meta_bonus("might") + float(_passives.get("might_tome", 0)) * 0.12
