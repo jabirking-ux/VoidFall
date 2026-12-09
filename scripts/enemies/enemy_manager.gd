@@ -153,9 +153,9 @@ func _get_stage_difficulty() -> Vector2:
 		"frozen_ruins":
 			return Vector2(1.00, 0.96)
 		"corrupted_temple":
-			return Vector2(1.08, 1.00)
+			return Vector2(1.02, 0.96)
 		"the_kingdom":
-			return Vector2(1.18, 1.05)
+			return Vector2(1.08, 0.99)
 		_:
 			return Vector2(1.0, 1.0)
 
