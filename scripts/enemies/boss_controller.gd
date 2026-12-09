@@ -160,7 +160,7 @@ func _start_next_telegraph() -> void:
 		"the_prince":
 			patterns = ["block", "charge", "royal_attack"]
 		"the_king":
-			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam"]
+			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -297,8 +297,8 @@ func _step_telegraph(delta: float) -> void:
 		"royal_attack":
 			var lead_pos := player.global_position + player.velocity * 0.28
 			var aim := (lead_pos - position).normalized()
-			var count := 5 if boss_id == "the_prince" else 7
-			var spread := 50.0 if boss_id == "the_prince" else 72.0
+			var count := 5 if boss_id == "the_prince" else 9
+			var spread := 50.0 if boss_id == "the_prince" else 88.0
 			var proj_svg := _get_boss_proj_svg()
 			for i in range(count):
 				var t := (float(i) / float(maxi(1, count - 1))) - 0.5
