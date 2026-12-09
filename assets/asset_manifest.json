@@ -164,9 +164,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "crimson_seraph_idle_0",
@@ -175,9 +173,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "crimson_seraph_walk_0",
@@ -186,9 +182,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "crimson_seraph_walk_1",
@@ -197,9 +191,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "crimson_seraph_walk_2",
@@ -208,9 +200,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "crimson_seraph_walk_3",
@@ -219,9 +209,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "crimson_seraph_walk_4",
@@ -230,9 +218,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "crimson_seraph_walk_5",
@@ -241,9 +227,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "crimson_seraph_walk_6",
@@ -252,9 +236,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_attack_0",
@@ -263,9 +245,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_idle_0",
@@ -274,9 +254,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_walk_0",
@@ -285,9 +263,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_walk_1",
@@ -296,9 +272,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_walk_2",
@@ -307,9 +281,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_walk_3",
@@ -318,9 +290,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_walk_4",
@@ -329,9 +299,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_walk_5",
@@ -340,9 +308,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "glacial_monarch_walk_6",
@@ -351,9 +317,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_attack_0",
@@ -362,9 +326,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_idle_0",
@@ -373,9 +335,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_walk_0",
@@ -384,9 +344,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_walk_1",
@@ -395,9 +353,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_walk_2",
@@ -406,9 +362,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_walk_3",
@@ -417,9 +371,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_walk_4",
@@ -428,9 +380,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_walk_5",
@@ -439,9 +389,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "rune_sovereign_walk_6",
@@ -450,9 +398,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_attack_0",
@@ -461,9 +407,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_idle_0",
@@ -472,9 +416,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_walk_0",
@@ -483,9 +425,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_walk_1",
@@ -494,9 +434,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_walk_2",
@@ -505,9 +443,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_walk_3",
@@ -516,9 +452,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_walk_4",
@@ -527,9 +461,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_walk_5",
@@ -538,9 +470,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "thorn_warden_walk_6",
@@ -549,9 +479,7 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": [
-        "shadow"
-      ]
+      "groups": []
     },
     {
       "id": "void_harbinger_attack_0",

@@ -90,14 +90,32 @@ func _tween_bar(bar: ProgressBar, target: float, duration: float, prev_tween: Tw
 	return tw
 
 
+var _low_hp_vignette: ColorRect = null
+var _low_hp_tween: Tween = null
+
+
 func _on_hp_changed(current: float, max_hp: float) -> void:
 	_hp_bar.max_value = maxf(1.0, max_hp)
 	_hp_tween = _tween_bar(_hp_bar, clampf(current, 0.0, max_hp), 0.12, _hp_tween)
 	_hp_label.text = "%d / %d" % [ceili(maxf(0.0, current)), ceili(max_hp)]
+	if _low_hp_vignette == null:
+		_low_hp_vignette = ColorRect.new()
+		_low_hp_vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_low_hp_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_low_hp_vignette.color = Color(0.85, 0.05, 0.15, 0.0)
+		add_child(_low_hp_vignette)
+		move_child(_low_hp_vignette, 0)
 	if max_hp > 0.0 and (current / max_hp) < 0.30 and current > 0.0:
 		_hp_bar.modulate = Color(1.0, 0.35, 0.35, 1.0)
+		if _low_hp_tween == null or not _low_hp_tween.is_valid():
+			_low_hp_tween = create_tween().set_loops()
+			_low_hp_tween.tween_property(_low_hp_vignette, "color:a", 0.22, 0.45)
+			_low_hp_tween.tween_property(_low_hp_vignette, "color:a", 0.06, 0.45)
 	else:
 		_hp_bar.modulate = Color.WHITE
+		if _low_hp_tween != null and _low_hp_tween.is_valid():
+			_low_hp_tween.kill()
+		_low_hp_vignette.color.a = 0.0
 
 
 func _on_xp_changed(xp: int, next_threshold: int, level: int) -> void:
