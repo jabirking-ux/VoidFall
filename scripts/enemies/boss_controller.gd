@@ -294,7 +294,8 @@ func _step_telegraph(delta: float) -> void:
 					atw.tween_property(aura, "modulate:a", 0.0, 0.34)
 					atw.chain().tween_callback(aura.queue_free)
 		"royal_attack":
-			var aim := (player.global_position - position).normalized()
+			var lead_pos := player.global_position + player.velocity * 0.28
+			var aim := (lead_pos - position).normalized()
 			var count := 5 if boss_id == "the_prince" else 7
 			var spread := 50.0 if boss_id == "the_prince" else 72.0
 			var proj_svg := _get_boss_proj_svg()
