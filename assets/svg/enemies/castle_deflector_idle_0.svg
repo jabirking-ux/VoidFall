@@ -1,19 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" shape-rendering="crispEdges">
   <g id="shadow">
-    <ellipse cx="12" cy="22" rx="7" ry="1" fill="#120e1f"/>
+    <rect x="5" y="21" width="14" height="2" fill="#120e1f" opacity="0.6"/>
   </g>
   <g id="body">
-    <rect x="6" y="7" width="8" height="13" fill="#0b0914"/>
-    <rect x="7" y="8" width="6" height="11" fill="#261d3d"/>
-    <rect x="7" y="3" width="6" height="5" fill="#0b0914"/>
-    <rect x="8" y="4" width="4" height="3" fill="#4a3b75"/>
-    <rect x="9" y="5" width="2" height="1" fill="#4cc9f0"/>
+    <!-- Heavy Castle Deflector silhouette -->
+    <path d="M8,3 h8 v2 h2 v12 h-2 v4 h-3 v-2 h-2 v2 h-3 v-4 h-2 v-12 h2 Z" fill="#0b0914"/>
+    <!-- Armored torso & legs -->
+    <rect x="9" y="4" width="6" height="5" fill="#261d3d"/>
+    <rect x="8" y="9" width="8" height="8" fill="#1a152b"/>
+    <rect x="9" y="17" width="2" height="4" fill="#261d3d"/>
+    <rect x="13" y="17" width="2" height="4" fill="#261d3d"/>
   </g>
-  <g id="tower_shield">
-    <polygon points="12,3 21,3 21,18 16,21 12,18" fill="#0b0914"/>
-    <polygon points="13,4 20,4 20,17 16,20 13,17" fill="#f4c430"/>
-    <polygon points="14,5 19,5 19,16 16,18 14,16" fill="#4a3b75"/>
-    <rect x="16" y="7" width="1" height="8" fill="#f4c430"/>
-    <rect x="15" y="10" width="3" height="1" fill="#f4c430"/>
+  <g id="armor">
+    <!-- Helm -->
+    <rect x="9" y="4" width="6" height="4" fill="#4a3b75"/>
+    <rect x="11" y="3" width="2" height="1" fill="#f4c430"/>
+    <!-- Great Tower Shield (front/left) -->
+    <path d="M4,7 h7 v11 h-7 Z" fill="#0b0914"/>
+    <rect x="5" y="8" width="5" height="9" fill="#261d3d"/>
+    <rect x="6" y="9" width="3" height="7" fill="#4a3b75"/>
+    <!-- Shield trim -->
+    <rect x="5" y="8" width="5" height="1" fill="#4cc9f0"/>
+    <rect x="5" y="16" width="5" height="1" fill="#4cc9f0"/>
+    <!-- Pauldron -->
+    <rect x="15" y="9" width="3" height="4" fill="#4a3b75"/>
+  </g>
+  <g id="details">
+    <!-- Visor slit -->
+    <rect x="10" y="6" width="4" height="1" fill="#0b0914"/>
+    <rect x="11" y="6" width="2" height="1" fill="#4cc9f0"/>
+    <!-- Shield rune -->
+    <rect x="7" y="11" width="1" height="3" fill="#9d4edd"/>
+    <rect x="6" y="12" width="3" height="1" fill="#9d4edd"/>
+  </g>
+  <g id="highlights">
+    <rect x="9" y="4" width="2" height="1" fill="#f1ecf8"/>
+    <rect x="5" y="8" width="2" height="1" fill="#f1ecf8"/>
+    <rect x="15" y="9" width="2" height="1" fill="#9d4edd"/>
   </g>
 </svg>
