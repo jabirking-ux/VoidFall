@@ -48,6 +48,8 @@ func get_projectile_count() -> int:
 	if is_evolved:
 		return base
 	var bonus := 0
+	if id == "orbiting_sigils" and level >= 2:
+		bonus += 2
 	if level >= 3:
 		bonus += 1
 	if level >= 5:

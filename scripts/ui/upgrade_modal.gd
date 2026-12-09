@@ -111,7 +111,16 @@ func _create_card_button(opt: Dictionary, index: int) -> Button:
 	vbox.add_child(name_lbl)
 
 	var desc_lbl := Label.new()
-	desc_lbl.text = str(opt.get("description", ""))
+	var desc_txt := str(opt.get("description", ""))
+	if not is_evolution and next_lvl > 1 and kind == "weapon":
+		var wid := str(opt.get("id", ""))
+		var changes := "+22% DMG, -8% CD, +10% Area"
+		if wid == "orbiting_sigils" and next_lvl == 2:
+			changes = "+2 Blades, " + changes
+		elif next_lvl == 3 or next_lvl == 5:
+			changes = "+1 Projectile, " + changes
+		desc_txt = "%s\n[%s]" % [desc_txt, changes]
+	desc_lbl.text = desc_txt
 	desc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
