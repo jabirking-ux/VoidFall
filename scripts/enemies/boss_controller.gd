@@ -267,10 +267,23 @@ func _step_telegraph(delta: float) -> void:
 			var target: Vector2 = saved["target_pos"]
 			var dir := (target - position)
 			var dist := dir.length()
-			_dash_timer = 0.24
-			_dash_vel = (dir.normalized() * minf(dist / 0.18, 760.0)) if dist > 1.0 else Vector2.ZERO
+			_dash_timer = 0.34
+			_dash_vel = (dir.normalized() * minf(dist / 0.22, 760.0)) if dist > 1.0 else Vector2.ZERO
 			if boss_id == "the_prince" and sprite and ResourceLoader.exists("res://assets/svg/bosses/the_prince_charge_0.svg"):
 				sprite.texture = load("res://assets/svg/bosses/the_prince_charge_0.svg")
+				if get_parent() != null and ResourceLoader.exists("res://assets/svg/effects/prince_charge_aura.svg"):
+					var aura := Sprite2D.new()
+					aura.texture = load("res://assets/svg/effects/prince_charge_aura.svg")
+					aura.position = position
+					aura.rotation = dir.angle()
+					aura.scale = Vector2(1.8, 1.8)
+					aura.z_index = 3
+					get_parent().add_child(aura)
+					var atw := aura.create_tween()
+					atw.set_parallel(true)
+					atw.tween_property(aura, "position", position + dir.normalized() * minf(dist, 160.0), 0.30)
+					atw.tween_property(aura, "modulate:a", 0.0, 0.34)
+					atw.chain().tween_callback(aura.queue_free)
 		"royal_attack":
 			var aim := (player.global_position - position).normalized()
 			var count := 5 if boss_id == "the_prince" else 7
