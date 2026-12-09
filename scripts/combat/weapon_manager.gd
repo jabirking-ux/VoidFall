@@ -271,6 +271,10 @@ func _fire_weapon(w: WeaponInstance) -> void:
 			_fire_chain(w)
 		"plague_flask", "blight_cataclysm":
 			_fire_plague_flask(w)
+		"void_revolver":
+			_fire_projectile_fan(w, 0.10, false)
+		"photon_shotgun":
+			_fire_projectile_fan(w, 0.52, false)
 		"frost_nova":
 			_fire_frost_nova(w)
 		"void_turret":

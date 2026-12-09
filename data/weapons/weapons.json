@@ -136,6 +136,36 @@
       "evolution_id": "",
       "evolution_passive": "",
       "icon": "res://assets/svg/weapons/void_turret.svg"
+    },
+    {
+      "id": "void_revolver",
+      "name": "Void Revolver",
+      "rarity": "rare",
+      "max_level": 5,
+      "base_damage": 24.0,
+      "cooldown": 0.75,
+      "projectile_count": 2,
+      "speed": 320.0,
+      "range": 240.0,
+      "pierce": 1,
+      "area": 1.0,
+      "description": "Rapid-fire sidearm that blasts high-velocity rounds at nearby foes.",
+      "icon": "res://assets/svg/weapons/void_revolver.svg"
+    },
+    {
+      "id": "photon_shotgun",
+      "name": "Scatter Cannon",
+      "rarity": "epic",
+      "max_level": 5,
+      "base_damage": 18.0,
+      "cooldown": 1.35,
+      "projectile_count": 5,
+      "speed": 270.0,
+      "range": 175.0,
+      "pierce": 2,
+      "area": 1.0,
+      "description": "Fires a wide 5-pellet kinetic spread that shreds crowds.",
+      "icon": "res://assets/svg/weapons/photon_shotgun.svg"
     }
   ],
   "evolutions": [

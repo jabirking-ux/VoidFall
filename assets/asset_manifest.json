@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 297,
+  "total_assets": 300,
   "categories": [
     "bosses",
     "characters",
@@ -3987,6 +3987,15 @@
       ]
     },
     {
+      "id": "bullet_proj",
+      "path": "assets/svg/projectiles/bullet_proj.svg",
+      "category": "projectiles",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
+    },
+    {
       "id": "crimson_lance_proj",
       "path": "assets/svg/projectiles/crimson_lance_proj.svg",
       "category": "projectiles",
@@ -4359,6 +4368,15 @@
       ]
     },
     {
+      "id": "photon_shotgun",
+      "path": "assets/svg/weapons/photon_shotgun.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
+    },
+    {
       "id": "plague_flask",
       "path": "assets/svg/weapons/plague_flask.svg",
       "category": "weapons",
@@ -4419,6 +4437,15 @@
         "outline",
         "shadow"
       ]
+    },
+    {
+      "id": "void_revolver",
+      "path": "assets/svg/weapons/void_revolver.svg",
+      "category": "weapons",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
     },
     {
       "id": "void_turret",
