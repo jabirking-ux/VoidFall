@@ -34,8 +34,8 @@ var _enemy_proj_tex: Texture2D
 func _ready() -> void:
 	_preload_enemy_textures()
 	_enemy_proj_tex = SimBridge.load_texture_or_fallback(
-		"res://assets/svg/weapons/projectile_void.svg",
-		Vector2i(10, 10),
+		"res://assets/svg/projectiles/enemy_rift_proj.svg",
+		Vector2i(12, 12),
 		Color(0.969, 0.145, 0.306)
 	)
 
