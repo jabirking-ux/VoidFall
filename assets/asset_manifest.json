@@ -1802,9 +1802,9 @@
       "height": 32,
       "view_box": "0 0 32 32",
       "groups": [
-        "inner_flash",
+        "heraldic_cross",
         "outer_ring",
-        "spikes"
+        "royal_crown_core"
       ]
     },
     {
@@ -1828,8 +1828,8 @@
       "height": 32,
       "view_box": "0 0 32 32",
       "groups": [
-        "core",
-        "trail"
+        "joust_lance",
+        "pennant"
       ]
     },
     {

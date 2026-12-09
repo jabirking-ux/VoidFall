@@ -4,14 +4,15 @@
     <circle cx="16" cy="16" r="14" fill="none" stroke="#a41623" stroke-width="2"/>
     <circle cx="16" cy="16" r="13" fill="none" stroke="#f4c430" stroke-width="1"/>
   </g>
-  <g id="spikes">
-    <polygon points="16,0 18,4 14,4" fill="#f4c430"/>
-    <polygon points="16,32 18,28 14,28" fill="#f4c430"/>
-    <polygon points="0,16 4,14 4,18" fill="#f4c430"/>
-    <polygon points="32,16 28,14 28,18" fill="#f4c430"/>
+  <g id="heraldic_cross">
+    <rect x="14" y="2" width="4" height="28" fill="#f4c430"/>
+    <rect x="2" y="14" width="28" height="4" fill="#f4c430"/>
+    <rect x="15" y="4" width="2" height="24" fill="#a41623"/>
+    <rect x="4" y="15" width="24" height="2" fill="#a41623"/>
   </g>
-  <g id="inner_flash">
-    <circle cx="16" cy="16" r="7" fill="none" stroke="#f7254e" stroke-width="2"/>
-    <circle cx="16" cy="16" r="4" fill="#ff8fa3"/>
+  <g id="royal_crown_core">
+    <polygon points="10,19 10,12 13,15 16,10 19,15 22,12 22,19" fill="#0b0914"/>
+    <polygon points="11,18 11,13 13,16 16,11 19,16 21,13 21,18" fill="#f4c430"/>
+    <rect x="15" y="14" width="2" height="2" fill="#f7254e"/>
   </g>
 </svg>
