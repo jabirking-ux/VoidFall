@@ -123,7 +123,7 @@ func recalculate_stats(reset_hp: bool = false) -> void:
 	move_speed = float(base.get("move_speed", 90.0)) * 1.15 * speed_mult + 3.0
 
 	armor = float(base.get("armor", 0.0)) + SaveManager.get_meta_bonus("armor") + float(iron_lvl) * 1.5
-	might = float(base.get("might", 1.0)) + SaveManager.get_meta_bonus("might") + float(_passives.get("might_tome", 0)) * 0.12
+	might = (float(base.get("might", 1.0)) + SaveManager.get_meta_bonus("might") + float(_passives.get("might_tome", 0)) * 0.12) * 1.05
 	area = float(base.get("area", 1.0)) + float(_passives.get("arcane_lens", 0)) * 0.12 + float(_passives.get("alchemist_vial", 0)) * 0.15
 	cooldown_mult = maxf(0.35, float(base.get("cooldown_mult", 1.0)) - float(_passives.get("storm_coil", 0)) * 0.08)
 	duration_mult = 1.0 + float(_passives.get("alchemist_vial", 0)) * 0.15
