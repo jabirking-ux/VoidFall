@@ -119,10 +119,29 @@ func _step_wave_director(delta: float) -> void:
 		var boss_id := major_boss_id if boss_trigger == "archon_of_ashes" else "void_harbinger"
 		spawn_boss(boss_id, hp_mult)
 
+	var stage_diff := _get_stage_difficulty()
 	for _i in range(spawn_count):
 		var eid := _pick_enemy_for_time(GameState.run_elapsed, elite_chance)
 		var pos := _pick_spawn_position_around_player()
-		spawn_enemy(eid, pos, hp_mult, speed_mult)
+		spawn_enemy(eid, pos, hp_mult * stage_diff.x, speed_mult * stage_diff.y)
+
+
+func _get_stage_difficulty() -> Vector2:
+	match GameState.selected_stage_id:
+		"forgotten_forest":
+			return Vector2(0.85, 0.88)
+		"ancient_ruins":
+			return Vector2(0.95, 0.94)
+		"volcanic_wasteland":
+			return Vector2(1.05, 0.98)
+		"frozen_ruins":
+			return Vector2(1.12, 1.02)
+		"corrupted_temple":
+			return Vector2(1.20, 1.06)
+		"the_kingdom":
+			return Vector2(1.35, 1.12)
+		_:
+			return Vector2(1.0, 1.0)
 
 
 func _pick_enemy_for_time(elapsed: float, elite_chance: float) -> String:
