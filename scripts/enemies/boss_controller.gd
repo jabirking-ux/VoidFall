@@ -205,14 +205,14 @@ func _start_next_telegraph() -> void:
 				"radius": 28.0
 			}
 		"block":
-			_block_timer = 2.5 if phase == 1 else 3.0
-			_attack_timer = 1.6 if phase == 1 else 1.2
+			_block_timer = 2.0 if phase == 1 else 2.5
+			_attack_timer = 0.85 if phase == 1 else 0.65
 		"charge":
-			var target := player.global_position
+			var target := player.global_position + player.velocity * 0.25
 			_active_telegraph = {
 				"type": "charge",
-				"timer": 0.65 if phase == 1 else 0.48,
-				"max_timer": 0.65 if phase == 1 else 0.48,
+				"timer": 0.45 if phase == 1 else 0.34,
+				"max_timer": 0.45 if phase == 1 else 0.34,
 				"target_pos": target,
 				"radius": 34.0
 			}
