@@ -282,11 +282,12 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 		get_tree().create_timer(1.5).timeout.connect(func() -> void:
 			if not GameState.is_run_active:
 				return
-			var king_boss := spawn_boss("the_king", 1.0)
-			if king_boss != null and ResourceLoader.exists("res://assets/svg/effects/king_crush_shockwave.svg"):
+			spawn_boss("the_king", 1.0)
+			if ResourceLoader.exists("res://assets/svg/effects/king_crush_shockwave.svg"):
 				var ring := Sprite2D.new()
 				ring.texture = load("res://assets/svg/effects/king_crush_shockwave.svg")
-				ring.position = king_boss.position
+				var bosses_list := get_active_bosses()
+				ring.position = bosses_list.back().position if not bosses_list.is_empty() else (player.global_position if player else Vector2.ZERO)
 				ring.scale = Vector2(0.5, 0.5)
 				ring.z_index = 4
 				add_child(ring)
