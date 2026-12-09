@@ -286,7 +286,7 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 			if ResourceLoader.exists("res://assets/svg/effects/king_crush_shockwave.svg"):
 				var ring := Sprite2D.new()
 				ring.texture = load("res://assets/svg/effects/king_crush_shockwave.svg")
-				var bosses_list := get_active_bosses()
+				var bosses_list := _bosses_by_id.values()
 				ring.position = bosses_list.back().position if not bosses_list.is_empty() else (player.global_position if player else Vector2.ZERO)
 				ring.scale = Vector2(0.5, 0.5)
 				ring.z_index = 4
