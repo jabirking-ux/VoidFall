@@ -139,6 +139,26 @@ static func build_theme() -> Theme:
 	return t
 
 
+static func make_glass_style(
+	tint: Color = Color(0.10, 0.08, 0.18, 0.58),
+	border: Color = Color(0.75, 0.65, 1.0, 0.42),
+	corner_r: int = 6
+) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = tint
+	sb.border_color = border
+	sb.set_border_width_all(1)
+	sb.border_width_top = 2
+	sb.set_corner_radius_all(corner_r)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 5
+	sb.content_margin_bottom = 5
+	sb.shadow_color = Color(0.02, 0.01, 0.05, 0.45)
+	sb.shadow_size = 4
+	return sb
+
+
 static func make_panel_style(
 	bg: Color,
 	border: Color,

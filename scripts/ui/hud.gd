@@ -322,7 +322,7 @@ func _show_toast(text: String, accent: Color) -> void:
 
 	_toast_label.text = text
 	_toast_label.add_theme_color_override("font_color", accent)
-	_toast_panel.add_theme_stylebox_override(
+	_toast_panel.add_theme_stylebox_override("panel", UITheme.make_glass_style(Color(0.11, 0.08, 0.20, 0.62), Color(0.95, 0.77, 0.25, 0.55), 6))
 		"panel",
 		UITheme.make_panel_style(UITheme.color("ui_bg_dark", Color("#0f0c1a")), accent, 1, 8, 3)
 	)
