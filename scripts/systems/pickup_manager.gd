@@ -117,6 +117,11 @@ func _collect(item: Dictionary) -> void:
 		"full_heal_boost":
 			player.heal(GameState.player_max_hp)
 			AudioManager.play_sfx("xp_pickup")
+		"chest":
+			GameState.run_shards_earned += val
+			player.heal(25.0)
+			GameState.add_xp(150)
+			AudioManager.play_sfx("level_up")
 		"void_shard":
 			GameState.run_shards_earned += val
 			AudioManager.play_sfx("xp_pickup")
