@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 296,
+  "total_assets": 297,
   "categories": [
     "bosses",
     "characters",
@@ -3895,6 +3895,18 @@
         "details",
         "highlights",
         "shadow"
+      ]
+    },
+    {
+      "id": "treasure_chest",
+      "path": "assets/svg/pickups/treasure_chest.svg",
+      "category": "pickups",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "chest_base",
+        "gold_trim"
       ]
     },
     {

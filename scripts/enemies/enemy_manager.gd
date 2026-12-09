@@ -278,6 +278,7 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 	if boss_id == "the_prince":
 		if pickup_manager:
 			pickup_manager.spawn_pickup("full_heal_boost", pos, 100)
+			pickup_manager.spawn_pickup("chest", pos + Vector2(20, 0), 25)
 		GameState.boss_defeated.emit("THE PRINCE FALLS — 100% HEALTH BOOST! THE KING DESCENDS...")
 		get_tree().create_timer(1.5).timeout.connect(func() -> void:
 			if not GameState.is_run_active:
