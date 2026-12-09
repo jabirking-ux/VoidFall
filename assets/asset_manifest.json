@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 293,
+  "total_assets": 295,
   "categories": [
     "bosses",
     "characters",
@@ -1795,6 +1795,19 @@
       ]
     },
     {
+      "id": "king_crush_shockwave",
+      "path": "assets/svg/effects/king_crush_shockwave.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "inner_flash",
+        "outer_ring",
+        "spikes"
+      ]
+    },
+    {
       "id": "plague_pool",
       "path": "assets/svg/effects/plague_pool.svg",
       "category": "effects",
@@ -1805,6 +1818,18 @@
         "bubbles",
         "pool_inner",
         "pool_outer"
+      ]
+    },
+    {
+      "id": "prince_charge_aura",
+      "path": "assets/svg/effects/prince_charge_aura.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "core",
+        "trail"
       ]
     },
     {
