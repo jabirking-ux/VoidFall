@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges">
+  <g transform="translate(0,-1)">
+  <g id="shadow">
+    <ellipse cx="24" cy="45" rx="10" ry="2" fill="#120e1f"/>
+    <ellipse cx="24" cy="44" rx="7" ry="1" fill="#261d3d"/>
+  </g>
+  <g id="monoliths">
+    <polygon points="5,13 9,10 11,26 7,29 3,25" fill="#0b0914"/>
+    <polygon points="6,14 9,12 10,25 7,27 4,24" fill="#4a3b75"/>
+    <rect x="6" y="17" width="2" height="5" fill="#f4c430"/>
+    <polygon points="43,13 39,10 37,26 41,29 45,25" fill="#0b0914"/>
+    <polygon points="42,14 39,12 38,25 41,27 44,24" fill="#4a3b75"/>
+    <rect x="40" y="17" width="2" height="5" fill="#f4c430"/>
+  </g>
+  <g id="robe">
+    <path d="M17,13 L31,13 L35,41 L28,38 L24,42 L20,38 L13,41 Z" fill="#0b0914"/>
+    <path d="M18,14 L30,14 L33,39 L28,36 L24,40 L20,36 L15,39 Z" fill="#1a152b"/>
+    <path d="M20,16 L28,16 L30,35 L24,38 L18,35 Z" fill="#4a3b75"/>
+    <polygon points="22,19 26,19 27,32 24,35 21,32" fill="#9d4edd"/>
+    <rect x="23" y="21" width="2" height="9" fill="#f4c430"/>
+    <rect x="21" y="24" width="6" height="1" fill="#f4c430"/>
+  </g>
+  <g id="crown">
+    <polygon points="16,8 19,3 22,6 24,1 26,6 29,3 32,8" fill="#0b0914"/>
+    <polygon points="17,8 19,4 22,7 24,2 26,7 29,4 31,8" fill="#f4c430"/>
+    <rect x="23" y="4" width="2" height="2" fill="#4cc9f0"/>
+  </g>
+  <g id="head">
+    <polygon points="18,8 30,8 31,15 24,17 17,15" fill="#0b0914"/>
+    <polygon points="19,9 29,9 30,14 24,16 18,14" fill="#1a152b"/>
+    <rect x="21" y="11" width="6" height="2" fill="#4cc9f0"/>
+    <rect x="23" y="11" width="2" height="2" fill="#f1ecf8"/>
+  </g>
+  </g>
+</svg>
