@@ -115,8 +115,17 @@ func _physics_process(delta: float) -> void:
 
 	# Chase player smoothly when not mid-telegraph
 	var to_player := player.global_position - position
-	if to_player.length_squared() > 1.0:
+	var dist_sq := to_player.length_squared()
+	if dist_sq > 1.0:
 		var move_dir := to_player.normalized()
+		if boss_id in ["the_prince", "the_king"]:
+			var perp := Vector2(-move_dir.y, move_dir.x)
+			var weave := sin(float(Time.get_ticks_msec()) * 0.0032) * 0.55
+			move_dir = (move_dir + perp * weave).normalized()
+			if dist_sq < 32400.0 and randf() < delta * 0.35:
+				var side := 1.0 if randf() < 0.5 else -1.0
+				_dash_timer = 0.16
+				_dash_vel = perp * side * 340.0
 		position += move_dir * speed * (1.18 if phase == 2 else 1.0) * delta
 		_clamp_pos()
 		if sprite:
