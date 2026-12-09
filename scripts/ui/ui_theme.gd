@@ -64,12 +64,12 @@ static func build_theme() -> Theme:
 	t.set_stylebox("panel", "PanelContainer", panel_sb)
 	t.set_stylebox("panel", "Panel", make_panel_style(bg_panel, border, 1, 0, 0))
 
-	# Buttons
-	var btn_normal := make_panel_style(bg_panel, border, 1, 6, 3)
-	var btn_hover := make_panel_style(void_dark, border_hi, 1, 6, 3)
-	var btn_focus := make_panel_style(void_dark, gold, 1, 6, 3)
-	var btn_pressed := make_panel_style(void_mid, text_pri, 1, 6, 3)
-	var btn_disabled := make_panel_style(bg_dark, Color("#261d3d"), 1, 6, 3)
+	# Buttons (distinct rounded-corner arcane pill/bevel style)
+	var btn_normal := make_panel_style(bg_panel, border, 1, 8, 4, 4)
+	var btn_hover := make_panel_style(void_dark, border_hi, 1, 8, 4, 4)
+	var btn_focus := make_panel_style(void_dark, gold, 1, 8, 4, 4)
+	var btn_pressed := make_panel_style(void_mid, text_pri, 1, 8, 4, 4)
+	var btn_disabled := make_panel_style(bg_dark, Color("#261d3d"), 1, 8, 4, 4)
 
 	t.set_stylebox("normal", "Button", btn_normal)
 	t.set_stylebox("hover", "Button", btn_hover)
@@ -135,7 +135,8 @@ static func make_panel_style(
 	border: Color,
 	border_w: int = 1,
 	pad_h: int = 6,
-	pad_v: int = 4
+	pad_v: int = 4,
+	corner_r: int = 0
 ) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
@@ -144,6 +145,10 @@ static func make_panel_style(
 	sb.border_width_top = border_w
 	sb.border_width_right = border_w + 1
 	sb.border_width_bottom = border_w + 1
+	sb.corner_radius_top_left = corner_r
+	sb.corner_radius_top_right = corner_r
+	sb.corner_radius_bottom_left = corner_r
+	sb.corner_radius_bottom_right = corner_r
 	sb.shadow_color = Color(0.02, 0.01, 0.05, 0.78)
 	sb.shadow_size = 2
 	sb.shadow_offset = Vector2(1, 1)
