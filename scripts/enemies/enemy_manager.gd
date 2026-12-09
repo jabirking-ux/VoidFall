@@ -282,9 +282,22 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 		get_tree().create_timer(1.5).timeout.connect(func() -> void:
 			if not GameState.is_run_active:
 				return
-			spawn_boss("the_king", 1.0)
+			var king_boss := spawn_boss("the_king", 1.0)
+			if king_boss != null and ResourceLoader.exists("res://assets/svg/effects/king_crush_shockwave.svg"):
+				var ring := Sprite2D.new()
+				ring.texture = load("res://assets/svg/effects/king_crush_shockwave.svg")
+				ring.position = king_boss.position
+				ring.scale = Vector2(0.5, 0.5)
+				ring.z_index = 4
+				add_child(ring)
+				var rtw := ring.create_tween()
+				rtw.set_parallel(true)
+				rtw.tween_property(ring, "scale", Vector2(4.2, 4.2), 0.55).set_ease(Tween.EASE_OUT)
+				rtw.tween_property(ring, "modulate:a", 0.0, 0.55)
+				rtw.chain().tween_callback(ring.queue_free)
+			GameState.trigger_hitstop(0.030)
 			if player:
-				player.trigger_screen_shake(6.0)
+				player.trigger_screen_shake(9.0)
 			if has_node("/root/AudioManager"):
 				get_node("/root/AudioManager").play_sfx("boss_spawn")
 		)

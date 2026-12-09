@@ -102,7 +102,20 @@ func _on_hp_changed(current: float, max_hp: float) -> void:
 		_low_hp_vignette = ColorRect.new()
 		_low_hp_vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
 		_low_hp_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_low_hp_vignette.color = Color(0.85, 0.05, 0.15, 0.0)
+		_low_hp_vignette.color = Color(0.95, 0.08, 0.18, 0.0)
+		var sh := Shader.new()
+		sh.code = """
+shader_type canvas_item;
+void fragment() {
+	vec2 uv = UV - vec2(0.5);
+	float d = length(uv) * 1.414;
+	float edge = smoothstep(0.45, 1.0, d);
+	COLOR = vec4(COLOR.rgb, COLOR.a * edge);
+}
+"""
+		var mat := ShaderMaterial.new()
+		mat.shader = sh
+		_low_hp_vignette.material = mat
 		add_child(_low_hp_vignette)
 		move_child(_low_hp_vignette, 0)
 	if max_hp > 0.0 and (current / max_hp) < 0.30 and current > 0.0:
