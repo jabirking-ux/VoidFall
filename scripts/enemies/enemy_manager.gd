@@ -122,7 +122,8 @@ func _step_wave_director(delta: float) -> void:
 	var stage_diff := _get_stage_difficulty()
 	var effective_spawn_count := spawn_count
 	if GameState.selected_stage_id == "the_kingdom":
-		effective_spawn_count = maxi(1, int(ceil(float(spawn_count) * 0.55)))
+		var kingdom_ramp := lerpf(0.30, 0.85, clampf(GameState.run_elapsed / 300.0, 0.0, 1.0))
+		effective_spawn_count = maxi(1, int(ceil(float(spawn_count) * kingdom_ramp)))
 	for _i in range(effective_spawn_count):
 		var eid := _pick_enemy_for_time(GameState.run_elapsed, elite_chance)
 		var pos := _pick_spawn_position_around_player()
