@@ -364,7 +364,7 @@ func heal(amount: float) -> void:
 
 func on_enemy_killed() -> void:
 	_base_kill_heal_counter += 1
-	if _base_kill_heal_counter >= 3 or (_base_kill_heal_counter >= 1 and randf() < 0.35):
+	if GameState.run_elapsed >= 300.0 or _base_kill_heal_counter >= 3 or (_base_kill_heal_counter >= 1 and randf() < 0.35):
 		_base_kill_heal_counter = 0
 		heal(0.5)
 	if vampiric_level <= 0:
