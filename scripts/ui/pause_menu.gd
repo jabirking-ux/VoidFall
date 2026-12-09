@@ -10,6 +10,7 @@ const SETTINGS_SCENE := preload("res://scenes/ui/settings_menu.tscn")
 @onready var _abandon_btn: Button = %AbandonButton
 
 var _settings_overlay: Control = null
+var _build_row: HBoxContainer = null
 
 
 func _ready() -> void:
@@ -27,6 +28,12 @@ func _ready() -> void:
 
 	for btn in [_resume_btn, _settings_btn, _abandon_btn]:
 		_bind_button_feedback(btn)
+
+	_build_row = HBoxContainer.new()
+	_build_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_build_row.add_theme_constant_override("separation", 3)
+	_title_label.get_parent().add_child(_build_row)
+	_title_label.get_parent().move_child(_build_row, _title_label.get_index() + 1)
 
 	visible = false
 
@@ -49,7 +56,35 @@ func open_pause() -> void:
 	get_tree().paused = true
 	UITheme.play_click()
 	UITheme.animate_pop_in(_root)
+	_refresh_build_row()
 	_resume_btn.grab_focus()
+
+
+func _refresh_build_row() -> void:
+	if _build_row == null:
+		return
+	for ch in _build_row.get_children():
+		ch.queue_free()
+	var items: Array = []
+	items.append_array(GameState.get_meta("weapons", []))
+	items.append_array(GameState.get_meta("passives", []))
+	for entry in items:
+		if not (entry is Dictionary):
+			continue
+		var item_id := str(entry.get("id", ""))
+		var lvl := int(entry.get("level", 1))
+		var cfg: Dictionary = DataRegistry.evolutions.get(item_id, DataRegistry.weapons.get(item_id, DataRegistry.passives.get(item_id, {})))
+		var slot := PanelContainer.new()
+		slot.custom_minimum_size = Vector2(18, 18)
+		slot.mouse_filter = Control.MOUSE_FILTER_PASS
+		slot.tooltip_text = "%s (LV %d)\n%s" % [str(cfg.get("name", item_id)), lvl, str(cfg.get("description", ""))]
+		var icon := TextureRect.new()
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.texture = SimBridge.load_texture_or_fallback(str(cfg.get("icon", "")), Vector2i(14, 14))
+		slot.add_child(icon)
+		_build_row.add_child(slot)
 
 
 func close_pause() -> void:

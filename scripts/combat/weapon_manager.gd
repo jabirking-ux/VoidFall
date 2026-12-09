@@ -43,13 +43,13 @@ func _ready() -> void:
 
 func _preload_projectile_textures() -> void:
 	var defs := {
-		"astral_bolt": ["res://assets/svg/weapons/astral_bolt.svg", Color(0.298, 0.788, 0.941)],
-		"starfall_barrage": ["res://assets/svg/weapons/starfall_barrage.svg", Color(0.792, 0.941, 0.973)],
-		"crimson_lance": ["res://assets/svg/weapons/crimson_lance.svg", Color(0.969, 0.145, 0.306)],
-		"void_turret": ["res://assets/svg/weapons/void_turret.svg", Color(0.616, 0.306, 0.867)],
+		"astral_bolt": ["res://assets/svg/projectiles/astral_bolt_proj.svg", Color(0.298, 0.788, 0.941)],
+		"starfall_barrage": ["res://assets/svg/projectiles/astral_bolt_proj.svg", Color(0.792, 0.941, 0.973)],
+		"crimson_lance": ["res://assets/svg/projectiles/crimson_lance_proj.svg", Color(0.969, 0.145, 0.306)],
+		"void_turret": ["res://assets/svg/projectiles/void_turret_proj.svg", Color(0.616, 0.306, 0.867)],
 		"orbiting_sigils": ["res://assets/svg/weapons/orbiting_sigils.svg", Color(0.298, 0.788, 0.941)],
 		"abyssal_halo": ["res://assets/svg/weapons/abyssal_halo.svg", Color(1.0, 0.482, 0.0)],
-		"plague_flask": ["res://assets/svg/weapons/plague_flask.svg", Color(0.392, 0.875, 0.420)]
+		"plague_flask": ["res://assets/svg/projectiles/plague_flask_proj.svg", Color(0.392, 0.875, 0.420)]
 	}
 	for k in defs.keys():
 		_proj_textures[k] = SimBridge.load_texture_or_fallback(defs[k][0], Vector2i(12, 12), defs[k][1])
