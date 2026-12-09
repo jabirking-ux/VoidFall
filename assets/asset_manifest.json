@@ -164,7 +164,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "crimson_seraph_idle_0",
@@ -173,7 +179,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "crimson_seraph_walk_0",
@@ -182,7 +194,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "crimson_seraph_walk_1",
@@ -191,7 +209,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "crimson_seraph_walk_2",
@@ -200,7 +224,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "crimson_seraph_walk_3",
@@ -209,7 +239,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "crimson_seraph_walk_4",
@@ -218,7 +254,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "crimson_seraph_walk_5",
@@ -227,7 +269,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "crimson_seraph_walk_6",
@@ -236,7 +284,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "body",
+        "eyes",
+        "halo",
+        "shadow",
+        "wings"
+      ]
     },
     {
       "id": "glacial_monarch_attack_0",
@@ -245,7 +299,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "glacial_monarch_idle_0",
@@ -254,7 +315,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "glacial_monarch_walk_0",
@@ -263,7 +331,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "glacial_monarch_walk_1",
@@ -272,7 +347,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "glacial_monarch_walk_2",
@@ -281,7 +363,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "glacial_monarch_walk_3",
@@ -290,7 +379,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "glacial_monarch_walk_4",
@@ -299,7 +395,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "glacial_monarch_walk_5",
@@ -308,7 +411,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "glacial_monarch_walk_6",
@@ -317,7 +427,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "arms",
+        "crown",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "rune_sovereign_attack_0",
@@ -326,7 +443,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "rune_sovereign_idle_0",
@@ -335,7 +458,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "rune_sovereign_walk_0",
@@ -344,7 +473,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "rune_sovereign_walk_1",
@@ -353,7 +488,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "rune_sovereign_walk_2",
@@ -362,7 +503,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "rune_sovereign_walk_3",
@@ -371,7 +518,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "rune_sovereign_walk_4",
@@ -380,7 +533,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "rune_sovereign_walk_5",
@@ -389,7 +548,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "rune_sovereign_walk_6",
@@ -398,7 +563,13 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "crown",
+        "head",
+        "monoliths",
+        "robe",
+        "shadow"
+      ]
     },
     {
       "id": "thorn_warden_attack_0",
@@ -407,7 +578,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "thorn_warden_idle_0",
@@ -416,7 +594,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "thorn_warden_walk_0",
@@ -425,7 +610,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "thorn_warden_walk_1",
@@ -434,7 +626,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "thorn_warden_walk_2",
@@ -443,7 +642,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "thorn_warden_walk_3",
@@ -452,7 +658,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "thorn_warden_walk_4",
@@ -461,7 +674,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "thorn_warden_walk_5",
@@ -470,7 +690,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "thorn_warden_walk_6",
@@ -479,7 +706,14 @@
       "width": 48,
       "height": 48,
       "view_box": "0 0 48 48",
-      "groups": []
+      "groups": [
+        "antlers",
+        "arms",
+        "head",
+        "legs",
+        "shadow",
+        "torso"
+      ]
     },
     {
       "id": "void_harbinger_attack_0",
