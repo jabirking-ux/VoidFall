@@ -21,6 +21,7 @@ var ability_id: String = "phase_dash"
 var ability_cd_total: float = 3.5
 var ability_cd_remaining: float = 0.0
 var _regen_timer: float = 0.0
+var _base_kill_heal_counter: int = 0
 
 # Aggregated effective stats
 var max_hp: float = 100.0
@@ -362,7 +363,10 @@ func heal(amount: float) -> void:
 
 
 func on_enemy_killed() -> void:
-	heal(0.5)
+	_base_kill_heal_counter += 1
+	if _base_kill_heal_counter >= 3 or (_base_kill_heal_counter >= 1 and randf() < 0.35):
+		_base_kill_heal_counter = 0
+		heal(0.5)
 	if vampiric_level <= 0:
 		return
 	_kill_heal_counter += 1
