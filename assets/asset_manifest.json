@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 300,
+  "total_assets": 301,
   "categories": [
     "bosses",
     "characters",
@@ -2751,6 +2751,21 @@
         "body",
         "details",
         "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "mini_prince_idle_0",
+      "path": "assets/svg/enemies/mini_prince_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "blade",
+        "cape",
+        "crown_head",
         "shadow"
       ]
     },

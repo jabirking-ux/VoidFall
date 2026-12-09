@@ -329,7 +329,7 @@
       "armor": 1.0,
       "radius": 9.0,
       "xp_value": 10,
-      "sprite": "res://assets/svg/enemies/shadow_stalker"
+      "sprite": "res://assets/svg/enemies/mini_prince"
     }
   ]
 }
