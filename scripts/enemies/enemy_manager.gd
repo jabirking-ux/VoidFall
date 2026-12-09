@@ -97,9 +97,20 @@ func _physics_process(delta: float) -> void:
 	_step_enemy_projectiles(delta)
 
 
+var _chest_timer: float = 25.0
+
+
 func _step_wave_director(delta: float) -> void:
 	if GameState.simulation_no_autospawn:
 		return
+	_chest_timer -= delta
+	if _chest_timer <= 0.0 and pickup_manager:
+		_chest_timer = 35.0
+		var c_ang := randf() * TAU
+		var c_pos := player.global_position + Vector2.from_angle(c_ang) * randf_range(140.0, 220.0)
+		c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
+		c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
+		pickup_manager.spawn_pickup("chest", c_pos, 25)
 	_wave_timer -= delta
 	if _wave_timer > 0.0:
 		return
