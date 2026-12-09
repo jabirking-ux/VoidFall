@@ -612,11 +612,21 @@ func _step_vfx(delta: float) -> void:
 	queue_redraw()
 
 
+var _plague_pool_tex: Texture2D = null
+
+
 func _draw() -> void:
+	if _plague_pool_tex == null and ResourceLoader.exists("res://assets/svg/effects/plague_pool.svg"):
+		_plague_pool_tex = load("res://assets/svg/effects/plague_pool.svg")
 	for z in _aoe_zones:
-		var col := Color(0.718, 0.969, 0.612, 0.25) if bool(z["evolved"]) else Color(0.392, 0.875, 0.420, 0.22)
-		draw_circle(to_local(z["pos"] as Vector2), float(z["radius"]), col)
-		draw_arc(to_local(z["pos"] as Vector2), float(z["radius"]), 0.0, TAU, 24, Color(0.392, 0.875, 0.420, 0.65), 1.5)
+		var center := to_local(z["pos"] as Vector2)
+		var r := float(z["radius"])
+		if _plague_pool_tex != null:
+			var tint := Color(1.0, 1.0, 1.0, 0.72) if bool(z["evolved"]) else Color(1.0, 1.0, 1.0, 0.58)
+			draw_texture_rect(_plague_pool_tex, Rect2(center - Vector2(r, r), Vector2(r * 2.0, r * 2.0)), false, tint)
+		else:
+			var col := Color(0.718, 0.969, 0.612, 0.25) if bool(z["evolved"]) else Color(0.392, 0.875, 0.420, 0.22)
+			draw_circle(center, r, col)
 
 	for m in _melee_arcs:
 		var alpha := clampf(float(m["life"]) / float(m["max_life"]), 0.0, 1.0)

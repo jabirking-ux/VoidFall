@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 240,
+  "total_assets": 241,
   "categories": [
     "bosses",
     "characters",
@@ -1490,6 +1490,19 @@
         "highlights",
         "outline",
         "shadow"
+      ]
+    },
+    {
+      "id": "plague_pool",
+      "path": "assets/svg/effects/plague_pool.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "bubbles",
+        "pool_inner",
+        "pool_outer"
       ]
     },
     {

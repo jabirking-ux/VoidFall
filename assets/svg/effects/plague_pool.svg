@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges">
+  <g id="pool_outer">
+    <ellipse cx="16" cy="16" rx="14" ry="12" fill="#0b0914"/>
+    <ellipse cx="16" cy="16" rx="13" ry="11" fill="#1b3b2b"/>
+    <ellipse cx="16" cy="16" rx="11" ry="9" fill="#2d7a3c"/>
+  </g>
+  <g id="pool_inner">
+    <ellipse cx="15" cy="15" rx="8" ry="6" fill="#64df6b"/>
+    <ellipse cx="14" cy="14" rx="4" ry="3" fill="#b7f79c"/>
+  </g>
+  <g id="bubbles">
+    <circle cx="9" cy="13" r="1" fill="#b7f79c"/>
+    <circle cx="22" cy="19" r="1" fill="#b7f79c"/>
+    <rect x="20" y="10" width="2" height="2" fill="#64df6b"/>
+    <rect x="11" y="21" width="2" height="2" fill="#64df6b"/>
+  </g>
+</svg>
