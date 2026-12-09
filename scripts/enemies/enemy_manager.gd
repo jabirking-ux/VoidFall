@@ -120,7 +120,10 @@ func _step_wave_director(delta: float) -> void:
 		spawn_boss(boss_id, hp_mult)
 
 	var stage_diff := _get_stage_difficulty()
-	for _i in range(spawn_count):
+	var effective_spawn_count := spawn_count
+	if GameState.selected_stage_id == "the_kingdom":
+		effective_spawn_count = maxi(1, int(ceil(float(spawn_count) * 0.55)))
+	for _i in range(effective_spawn_count):
 		var eid := _pick_enemy_for_time(GameState.run_elapsed, elite_chance)
 		var pos := _pick_spawn_position_around_player()
 		spawn_enemy(eid, pos, hp_mult * stage_diff.x, speed_mult * stage_diff.y)
