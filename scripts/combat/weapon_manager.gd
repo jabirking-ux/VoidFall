@@ -87,6 +87,8 @@ func evolve_weapon(evolution_id: String) -> void:
 			_clear_orbital(source_id)
 			weapons[i] = WeaponInstance.new(evolution_id, evo_cfg, true)
 			SaveManager.unlock_achievement("weapon_evolved")
+			if player and player.has_method("trigger_screen_shake"):
+				player.trigger_screen_shake(0.8, 0.08)
 			GameState.inventory_changed.emit()
 			return
 

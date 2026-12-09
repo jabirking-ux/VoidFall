@@ -14,10 +14,26 @@ func _ready() -> void:
 	UITheme.animate_corner_reveal(self)
 	_shards_label.add_theme_color_override("font_color", UITheme.color("gold_bright", Color("#f4c430")))
 	_back_btn.pressed.connect(_on_back_pressed)
+	_bind_focus_scale(_back_btn)
 	SaveManager.save_updated.connect(_refresh_all)
 
 	_refresh_all()
 	_back_btn.grab_focus()
+
+
+func _bind_focus_scale(btn: Button) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	btn.focus_entered.connect(func() -> void:
+		btn.pivot_offset = btn.size * 0.5
+		var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(btn, "scale", Vector2(1.04, 1.04), 0.12)
+	)
+	btn.focus_exited.connect(func() -> void:
+		btn.pivot_offset = btn.size * 0.5
+		var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(btn, "scale", Vector2.ONE, 0.1)
+	)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -77,6 +93,7 @@ func _build_meta_upgrades() -> void:
 			buy_btn.text = "Upgrade (%d)" % cost
 			buy_btn.disabled = SaveManager.get_shards() < cost
 			buy_btn.pressed.connect(_on_buy_meta.bind(uid))
+		_bind_focus_scale(buy_btn)
 		hbox.add_child(buy_btn)
 
 		_meta_list.add_child(row_panel)

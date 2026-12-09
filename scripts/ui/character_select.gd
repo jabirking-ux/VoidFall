@@ -46,6 +46,8 @@ func _ready() -> void:
 	_back_btn.pressed.connect(_on_back_pressed)
 	_unlock_btn.pressed.connect(_on_unlock_pressed)
 	_start_btn.pressed.connect(_on_start_pressed)
+	for btn in [_back_btn, _unlock_btn, _start_btn]:
+		_bind_focus_scale(btn)
 
 	_build_character_cards()
 	_build_stage_list()
@@ -53,6 +55,21 @@ func _ready() -> void:
 
 	if _char_buttons.has(_selected_char_id):
 		(_char_buttons[_selected_char_id] as Button).grab_focus()
+
+
+func _bind_focus_scale(btn: Button) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	btn.focus_entered.connect(func() -> void:
+		btn.pivot_offset = btn.size * 0.5
+		var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(btn, "scale", Vector2(1.04, 1.04), 0.12)
+	)
+	btn.focus_exited.connect(func() -> void:
+		btn.pivot_offset = btn.size * 0.5
+		var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(btn, "scale", Vector2.ONE, 0.1)
+	)
 
 
 func _unhandled_input(event: InputEvent) -> void:
