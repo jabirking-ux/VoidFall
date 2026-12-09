@@ -100,8 +100,15 @@ func _physics_process(delta: float) -> void:
 var _chest_timer: float = randf_range(60.0, 180.0)
 
 
+func _is_royal_duel_active() -> bool:
+	for b in _bosses_by_id.values():
+		if not b.is_dead and b.boss_id in ["the_prince", "the_king"]:
+			return true
+	return false
+
+
 func _step_wave_director(delta: float) -> void:
-	if GameState.simulation_no_autospawn:
+	if GameState.simulation_no_autospawn or _is_royal_duel_active():
 		return
 	_chest_timer -= delta
 	if _chest_timer <= 0.0 and pickup_manager:
@@ -346,9 +353,22 @@ func _step_sim_enemies(delta: float) -> void:
 
 		if _active_by_id.has(sim_id):
 			var u: EnemyUnit = _active_by_id[sim_id]
-			u.position = Vector2(ex, ey)
-			u.facing_x = fx
-			u.step_visuals(delta)
+			if _is_royal_duel_active() and u.archetype_id != "mini_prince":
+				var away := (u.position - ppos)
+				var away_dir := away.normalized() if away.length_squared() > 1.0 else Vector2.RIGHT
+				u.position += away_dir * 160.0 * delta
+				u.facing_x = away_dir.x
+				u.step_visuals(delta)
+				if u.position.distance_to(ppos) > 360.0:
+					u.deactivate()
+					sim_bridge.remove_enemy(sim_id)
+					_active_by_id.erase(sim_id)
+				else:
+					sim_bridge.spawn_enemy(sim_id, u.position.x, u.position.y, 0.0, u.radius, u.hp, u.armor, u.ai_type)
+			else:
+				u.position = Vector2(ex, ey)
+				u.facing_x = fx
+				u.step_visuals(delta)
 
 			if u.position.distance_to(ppos) <= u.radius + 7.0:
 				player.take_damage(u.damage)
