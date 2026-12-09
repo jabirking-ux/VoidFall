@@ -217,6 +217,8 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 		if weapon_manager and weapon_manager.has_method("get_summary_data"):
 			extra = weapon_manager.get_summary_data()
 		GameState.finish_run(true, extra)
+	elif _bosses_by_id.is_empty() and has_node("/root/AudioManager"):
+		get_node("/root/AudioManager").start_ambient_music(GameState.selected_stage_id)
 
 
 func _step_sim_enemies(delta: float) -> void:

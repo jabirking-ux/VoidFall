@@ -205,14 +205,63 @@ func _synth_ambient_loop(stage_id: String = "") -> AudioStreamWAV:
 	var count := int(SAMPLE_RATE * duration)
 	var bytes := PackedByteArray()
 	bytes.resize(count * 2)
-	# 4-bar dark-arcane progression in A minor (Am - F - G - Em), 2.0s per bar.
-	var bass_roots := [110.0, 87.31, 98.0, 82.41]
+
+	# Distinct key, tempo multiplier, and arpeggio per biome + dedicated boss track.
+	var bass_roots := [110.0, 87.31, 98.0, 82.41] # Am - F - G - Em
 	var arp_patterns := [
 		[220.0, 261.63, 329.63, 392.0, 329.63, 261.63, 220.0, 196.0],
 		[174.61, 220.0, 261.63, 349.23, 261.63, 220.0, 174.61, 164.81],
 		[196.0, 246.94, 293.66, 392.0, 293.66, 246.94, 196.0, 174.61],
 		[164.81, 196.0, 246.94, 329.63, 246.94, 196.0, 164.81, 146.83],
 	]
+	var arp_rate := 4.0
+	var bass_rate := 4.0
+	var pad_gain := 0.26
+
+	if stage_id == "boss":
+		# Urgent D-minor harmonic boss theme, double-time pulse
+		bass_roots = [73.42, 73.42, 87.31, 69.30] # D2 - D2 - F2 - C#2
+		arp_patterns = [
+			[293.66, 349.23, 440.0, 554.37, 440.0, 349.23, 293.66, 277.18],
+			[293.66, 440.0, 587.33, 554.37, 440.0, 349.23, 293.66, 220.0],
+			[349.23, 440.0, 523.25, 698.46, 523.25, 440.0, 349.23, 329.63],
+			[277.18, 349.23, 440.0, 554.37, 440.0, 349.23, 277.18, 220.0],
+		]
+		arp_rate = 8.0
+		bass_rate = 8.0
+		pad_gain = 0.30
+	elif "thorn" in stage_id or "forest" in stage_id:
+		# E Dorian eerie woodland
+		bass_roots = [82.41, 98.0, 110.0, 92.50]
+		arp_patterns = [
+			[164.81, 196.0, 246.94, 329.63, 293.66, 246.94, 196.0, 164.81],
+			[196.0, 246.94, 293.66, 392.0, 293.66, 246.94, 196.0, 185.0],
+			[220.0, 261.63, 329.63, 440.0, 329.63, 261.63, 220.0, 196.0],
+			[185.0, 220.0, 277.18, 369.99, 277.18, 220.0, 185.0, 164.81],
+		]
+		arp_rate = 3.0
+	elif "glacial" in stage_id or "frost" in stage_id or "ice" in stage_id:
+		# C# minor crystalline chimes
+		bass_roots = [69.30, 82.41, 92.50, 77.78]
+		arp_patterns = [
+			[277.18, 329.63, 415.30, 554.37, 415.30, 329.63, 277.18, 246.94],
+			[329.63, 415.30, 493.88, 659.25, 493.88, 415.30, 329.63, 277.18],
+			[369.99, 440.0, 554.37, 739.99, 554.37, 440.0, 369.99, 329.63],
+			[311.13, 369.99, 466.16, 622.25, 466.16, 369.99, 311.13, 277.18],
+		]
+		arp_rate = 4.0
+	elif "ember" in stage_id or "ash" in stage_id or "crimson" in stage_id:
+		# F Phrygian aggressive industrial
+		bass_roots = [87.31, 92.50, 77.78, 87.31]
+		arp_patterns = [
+			[174.61, 185.0, 261.63, 349.23, 261.63, 185.0, 174.61, 155.56],
+			[185.0, 233.08, 277.18, 369.99, 277.18, 233.08, 185.0, 174.61],
+			[155.56, 196.0, 233.08, 311.13, 233.08, 196.0, 155.56, 138.59],
+			[174.61, 207.65, 261.63, 349.23, 261.63, 207.65, 174.61, 155.56],
+		]
+		arp_rate = 6.0
+		bass_rate = 6.0
+
 	var arp_phase := 0.0
 	var lp_pulse := 0.0
 	for i in range(count):
@@ -221,8 +270,8 @@ func _synth_ambient_loop(stage_id: String = "") -> AudioStreamWAV:
 		var bar_t := fmod(t, 2.0) / 2.0
 		var root := float(bass_roots[bar])
 
-		# Detuned warm sub-bass with 8th-note synthwave pulse.
-		var bass_pulse := 0.55 + 0.45 * exp(-fmod(t * 4.0, 1.0) * 3.5)
+		# Detuned warm sub-bass with synthwave pulse.
+		var bass_pulse := 0.55 + 0.45 * exp(-fmod(t * bass_rate, 1.0) * 3.5)
 		var bass_f := root * 0.5
 		var bass_a := sin(TAU * (bass_f - 0.35) * t)
 		var bass_b := sin(TAU * (bass_f + 0.35) * t)
@@ -233,11 +282,11 @@ func _synth_ambient_loop(stage_id: String = "") -> AudioStreamWAV:
 		var raw_pulse := sin(TAU * root * t) * 0.55 + sin(TAU * root * 1.5 * t) * 0.30 + sin(TAU * root * 1.189 * t) * 0.15
 		lp_pulse = lerpf(lp_pulse, raw_pulse, lerpf(0.08, 0.24, lfo))
 		var bar_env := minf(1.0, bar_t / 0.06) * minf(1.0, (1.0 - bar_t) / 0.06)
-		var pad := lp_pulse * 0.26 * (0.65 + 0.35 * bar_env)
+		var pad := lp_pulse * pad_gain * (0.65 + 0.35 * bar_env)
 
-		# Melodic minor-key arpeggio (4 steps per second = 8 steps per 2s bar).
-		var step := int(t * 4.0) % 8
-		var step_t := fmod(t * 4.0, 1.0)
+		# Melodic arpeggio.
+		var step := int(t * arp_rate) % 8
+		var step_t := fmod(t * arp_rate, 1.0)
 		var arp_freq := float(arp_patterns[bar][step])
 		arp_phase += TAU * arp_freq / float(SAMPLE_RATE)
 		var arp_attack := minf(1.0, step_t / 0.06)

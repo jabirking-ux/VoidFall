@@ -35,10 +35,19 @@ static func get_theme() -> Theme:
 
 static func build_theme() -> Theme:
 	var t := Theme.new()
-	var px_font := SystemFont.new()
-	px_font.font_names = PackedStringArray(["Cascadia Mono", "Consolas", "Courier New", "monospace"])
-	px_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-	px_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	var px_font: Font = null
+	if ResourceLoader.exists("res://assets/fonts/Silkscreen-Regular.ttf"):
+		var ff := load("res://assets/fonts/Silkscreen-Regular.ttf") as FontFile
+		if ff != null:
+			ff.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+			ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+			px_font = ff
+	if px_font == null:
+		var sys := SystemFont.new()
+		sys.font_names = PackedStringArray(["Cascadia Mono", "Consolas", "Courier New", "monospace"])
+		sys.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+		sys.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		px_font = sys
 	t.default_font = px_font
 	t.default_font_size = FONT_SIZE_MD
 

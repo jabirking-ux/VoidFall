@@ -55,7 +55,9 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 	phase = 1
 	is_dead = false
 
-	var sprite_base := str(cfg.get("sprite", "res://assets/svg/bosses/void_harbinger"))
+	var sprite_base := str(cfg.get("sprite", "res://assets/svg/bosses/" + boss_id))
+	if ResourceLoader.exists("res://assets/svg/bosses/" + boss_id + "_idle_0.svg"):
+		sprite_base = "res://assets/svg/bosses/" + boss_id
 	var fallback_col := Color(0.616, 0.306, 0.867) if boss_id == "void_harbinger" else Color(0.969, 0.145, 0.306)
 	_textures.clear()
 	for suffix in ["_idle_0.svg", "_walk_0.svg", "_walk_1.svg", "_walk_2.svg", "_walk_3.svg", "_walk_4.svg", "_walk_5.svg", "_walk_6.svg", "_attack_0.svg"]:
@@ -67,6 +69,8 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 
 	if sprite and not _textures.is_empty():
 		sprite.texture = _textures[0]
+	if Engine.is_editor_hint() == false and has_node("/root/AudioManager"):
+		get_node("/root/AudioManager").start_ambient_music("boss")
 
 	AudioManager.play_sfx("boss_spawn")
 	GameState.boss_spawned.emit(boss_name, max_hp)

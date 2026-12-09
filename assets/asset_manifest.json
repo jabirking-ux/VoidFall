@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 166,
+  "total_assets": 202,
   "categories": [
     "bosses",
     "characters",
@@ -154,6 +154,402 @@
         "details",
         "halo",
         "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_attack_0",
+      "path": "assets/svg/bosses/crimson_seraph_attack_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_idle_0",
+      "path": "assets/svg/bosses/crimson_seraph_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_walk_0",
+      "path": "assets/svg/bosses/crimson_seraph_walk_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_walk_1",
+      "path": "assets/svg/bosses/crimson_seraph_walk_1.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_walk_2",
+      "path": "assets/svg/bosses/crimson_seraph_walk_2.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_walk_3",
+      "path": "assets/svg/bosses/crimson_seraph_walk_3.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_walk_4",
+      "path": "assets/svg/bosses/crimson_seraph_walk_4.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_walk_5",
+      "path": "assets/svg/bosses/crimson_seraph_walk_5.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "crimson_seraph_walk_6",
+      "path": "assets/svg/bosses/crimson_seraph_walk_6.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_attack_0",
+      "path": "assets/svg/bosses/glacial_monarch_attack_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_idle_0",
+      "path": "assets/svg/bosses/glacial_monarch_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_walk_0",
+      "path": "assets/svg/bosses/glacial_monarch_walk_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_walk_1",
+      "path": "assets/svg/bosses/glacial_monarch_walk_1.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_walk_2",
+      "path": "assets/svg/bosses/glacial_monarch_walk_2.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_walk_3",
+      "path": "assets/svg/bosses/glacial_monarch_walk_3.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_walk_4",
+      "path": "assets/svg/bosses/glacial_monarch_walk_4.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_walk_5",
+      "path": "assets/svg/bosses/glacial_monarch_walk_5.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "glacial_monarch_walk_6",
+      "path": "assets/svg/bosses/glacial_monarch_walk_6.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_attack_0",
+      "path": "assets/svg/bosses/rune_sovereign_attack_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_idle_0",
+      "path": "assets/svg/bosses/rune_sovereign_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_walk_0",
+      "path": "assets/svg/bosses/rune_sovereign_walk_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_walk_1",
+      "path": "assets/svg/bosses/rune_sovereign_walk_1.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_walk_2",
+      "path": "assets/svg/bosses/rune_sovereign_walk_2.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_walk_3",
+      "path": "assets/svg/bosses/rune_sovereign_walk_3.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_walk_4",
+      "path": "assets/svg/bosses/rune_sovereign_walk_4.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_walk_5",
+      "path": "assets/svg/bosses/rune_sovereign_walk_5.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "rune_sovereign_walk_6",
+      "path": "assets/svg/bosses/rune_sovereign_walk_6.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_attack_0",
+      "path": "assets/svg/bosses/thorn_warden_attack_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_idle_0",
+      "path": "assets/svg/bosses/thorn_warden_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_walk_0",
+      "path": "assets/svg/bosses/thorn_warden_walk_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_walk_1",
+      "path": "assets/svg/bosses/thorn_warden_walk_1.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_walk_2",
+      "path": "assets/svg/bosses/thorn_warden_walk_2.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_walk_3",
+      "path": "assets/svg/bosses/thorn_warden_walk_3.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_walk_4",
+      "path": "assets/svg/bosses/thorn_warden_walk_4.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_walk_5",
+      "path": "assets/svg/bosses/thorn_warden_walk_5.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "thorn_warden_walk_6",
+      "path": "assets/svg/bosses/thorn_warden_walk_6.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
         "shadow"
       ]
     },
