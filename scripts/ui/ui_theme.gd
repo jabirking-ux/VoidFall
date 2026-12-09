@@ -139,6 +139,33 @@ static func build_theme() -> Theme:
 	return t
 
 
+static func apply_liquid_glass(
+	control: Control,
+	tint: Color = Color(0.10, 0.08, 0.18, 0.52),
+	border: Color = Color(0.75, 0.65, 1.0, 0.45),
+	corner_r: int = 6
+) -> void:
+	if control == null:
+		return
+	if control is PanelContainer or control is Panel:
+		control.add_theme_stylebox_override("panel", make_glass_style(tint, border, corner_r))
+	var sh := Shader.new()
+	sh.code = """
+shader_type canvas_item;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+void fragment() {
+	vec2 px = SCREEN_PIXEL_SIZE;
+	vec2 refract_uv = SCREEN_UV + (UV - vec2(0.5)) * px * 6.0;
+	vec4 bg = texture(SCREEN_TEXTURE, refract_uv, 1.5);
+	vec4 base = COLOR;
+	COLOR = vec4(mix(bg.rgb, base.rgb, base.a), max(base.a, 0.72));
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	control.material = mat
+
+
 static func make_glass_style(
 	tint: Color = Color(0.10, 0.08, 0.18, 0.58),
 	border: Color = Color(0.75, 0.65, 1.0, 0.42),
