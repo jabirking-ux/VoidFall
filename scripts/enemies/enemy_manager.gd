@@ -127,7 +127,15 @@ func _step_wave_director(delta: float) -> void:
 
 func _pick_enemy_for_time(elapsed: float, elite_chance: float) -> String:
 	if randf() < elite_chance:
-		return "dread_knight"
+		match GameState.selected_stage_id:
+			"the_kingdom":
+				return "castle_deflector"
+			"ancient_ruins", "frozen_ruins":
+				return "aegis_construct"
+			"volcanic_wasteland", "forgotten_forest":
+				return "obsidian_golem"
+			_:
+				return "dread_knight"
 
 	var pool_ids: Array[String] = []
 	match GameState.selected_stage_id:
