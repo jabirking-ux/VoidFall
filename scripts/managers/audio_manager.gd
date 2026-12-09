@@ -200,7 +200,7 @@ func _synth_arpeggio(freqs: Array, step_dur: float, gain: float) -> AudioStreamW
 	return _make_wav(bytes, false)
 
 
-func _synth_ambient_loop() -> AudioStreamWAV:
+func _synth_ambient_loop(stage_id: String = "") -> AudioStreamWAV:
 	var duration := 8.0
 	var count := int(SAMPLE_RATE * duration)
 	var bytes := PackedByteArray()
