@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 241,
+  "total_assets": 291,
   "categories": [
     "bosses",
     "characters",
@@ -8,7 +8,9 @@
     "enemies",
     "environment",
     "icons",
+    "pickups",
     "projectiles",
+    "props",
     "ui",
     "weapons"
   ],
@@ -627,6 +629,306 @@
         "head",
         "monoliths",
         "robe",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_attack_0",
+      "path": "assets/svg/bosses/the_king_attack_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_idle_0",
+      "path": "assets/svg/bosses/the_king_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_walk_0",
+      "path": "assets/svg/bosses/the_king_walk_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_walk_1",
+      "path": "assets/svg/bosses/the_king_walk_1.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_walk_2",
+      "path": "assets/svg/bosses/the_king_walk_2.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_walk_3",
+      "path": "assets/svg/bosses/the_king_walk_3.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_walk_4",
+      "path": "assets/svg/bosses/the_king_walk_4.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_walk_5",
+      "path": "assets/svg/bosses/the_king_walk_5.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_walk_6",
+      "path": "assets/svg/bosses/the_king_walk_6.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_king_walk_7",
+      "path": "assets/svg/bosses/the_king_walk_7.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_attack_0",
+      "path": "assets/svg/bosses/the_prince_attack_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_idle_0",
+      "path": "assets/svg/bosses/the_prince_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_walk_0",
+      "path": "assets/svg/bosses/the_prince_walk_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_walk_1",
+      "path": "assets/svg/bosses/the_prince_walk_1.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_walk_2",
+      "path": "assets/svg/bosses/the_prince_walk_2.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_walk_3",
+      "path": "assets/svg/bosses/the_prince_walk_3.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_walk_4",
+      "path": "assets/svg/bosses/the_prince_walk_4.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_walk_5",
+      "path": "assets/svg/bosses/the_prince_walk_5.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_walk_6",
+      "path": "assets/svg/bosses/the_prince_walk_6.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "the_prince_walk_7",
+      "path": "assets/svg/bosses/the_prince_walk_7.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
         "shadow"
       ]
     },
@@ -1712,6 +2014,411 @@
     {
       "id": "aegis_construct_walk_7",
       "path": "assets/svg/enemies/aegis_construct_walk_7.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_idle_0",
+      "path": "assets/svg/enemies/castle_archer_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_walk_0",
+      "path": "assets/svg/enemies/castle_archer_walk_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_walk_1",
+      "path": "assets/svg/enemies/castle_archer_walk_1.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_walk_2",
+      "path": "assets/svg/enemies/castle_archer_walk_2.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_walk_3",
+      "path": "assets/svg/enemies/castle_archer_walk_3.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_walk_4",
+      "path": "assets/svg/enemies/castle_archer_walk_4.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_walk_5",
+      "path": "assets/svg/enemies/castle_archer_walk_5.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_walk_6",
+      "path": "assets/svg/enemies/castle_archer_walk_6.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_archer_walk_7",
+      "path": "assets/svg/enemies/castle_archer_walk_7.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_idle_0",
+      "path": "assets/svg/enemies/castle_deflector_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_walk_0",
+      "path": "assets/svg/enemies/castle_deflector_walk_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_walk_1",
+      "path": "assets/svg/enemies/castle_deflector_walk_1.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_walk_2",
+      "path": "assets/svg/enemies/castle_deflector_walk_2.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_walk_3",
+      "path": "assets/svg/enemies/castle_deflector_walk_3.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_walk_4",
+      "path": "assets/svg/enemies/castle_deflector_walk_4.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_walk_5",
+      "path": "assets/svg/enemies/castle_deflector_walk_5.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_walk_6",
+      "path": "assets/svg/enemies/castle_deflector_walk_6.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_deflector_walk_7",
+      "path": "assets/svg/enemies/castle_deflector_walk_7.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_idle_0",
+      "path": "assets/svg/enemies/castle_warrior_idle_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_walk_0",
+      "path": "assets/svg/enemies/castle_warrior_walk_0.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_walk_1",
+      "path": "assets/svg/enemies/castle_warrior_walk_1.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_walk_2",
+      "path": "assets/svg/enemies/castle_warrior_walk_2.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_walk_3",
+      "path": "assets/svg/enemies/castle_warrior_walk_3.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_walk_4",
+      "path": "assets/svg/enemies/castle_warrior_walk_4.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_walk_5",
+      "path": "assets/svg/enemies/castle_warrior_walk_5.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_walk_6",
+      "path": "assets/svg/enemies/castle_warrior_walk_6.svg",
+      "category": "enemies",
+      "width": 24,
+      "height": 24,
+      "view_box": "0 0 24 24",
+      "groups": [
+        "armor",
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_warrior_walk_7",
+      "path": "assets/svg/enemies/castle_warrior_walk_7.svg",
       "category": "enemies",
       "width": 24,
       "height": 24,
@@ -3134,6 +3841,19 @@
       ]
     },
     {
+      "id": "full_heal_boost",
+      "path": "assets/svg/pickups/full_heal_boost.svg",
+      "category": "pickups",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": [
+        "body",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
       "id": "astral_bolt_proj",
       "path": "assets/svg/projectiles/astral_bolt_proj.svg",
       "category": "projectiles",
@@ -3263,6 +3983,34 @@
         "body",
         "highlights",
         "outline",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_banner",
+      "path": "assets/svg/props/castle_banner.svg",
+      "category": "props",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
+        "shadow"
+      ]
+    },
+    {
+      "id": "castle_pillar",
+      "path": "assets/svg/props/castle_pillar.svg",
+      "category": "props",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "body",
+        "details",
+        "highlights",
         "shadow"
       ]
     },

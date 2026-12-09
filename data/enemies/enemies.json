@@ -251,6 +251,85 @@
       "radius": 8.0,
       "xp_value": 5,
       "sprite": "res://assets/svg/enemies/cult_acolyte"
+    },
+    {
+      "id": "castle_warrior",
+      "name": "Castle Warrior",
+      "archetype": "heavy",
+      "ai_type": 0,
+      "hp": 110.0,
+      "speed": 48.0,
+      "damage": 20.0,
+      "armor": 3.0,
+      "radius": 10.0,
+      "xp_value": 5,
+      "sprite": "res://assets/svg/enemies/dread_knight"
+    },
+    {
+      "id": "castle_deflector",
+      "name": "Castle Deflector",
+      "archetype": "shielded",
+      "ai_type": 3,
+      "hp": 130.0,
+      "speed": 40.0,
+      "damage": 16.0,
+      "armor": 5.0,
+      "radius": 10.0,
+      "xp_value": 6,
+      "sprite": "res://assets/svg/enemies/aegis_construct"
+    },
+    {
+      "id": "castle_archer",
+      "name": "Castle Archer",
+      "archetype": "ranged",
+      "ai_type": 2,
+      "hp": 52.0,
+      "speed": 50.0,
+      "damage": 14.0,
+      "armor": 1.0,
+      "radius": 8.0,
+      "xp_value": 4,
+      "sprite": "res://assets/svg/enemies/rift_spitter"
+    },
+    {
+      "id": "the_prince",
+      "name": "The Prince",
+      "archetype": "boss",
+      "ai_type": 5,
+      "hp": 3200.0,
+      "speed": 72.0,
+      "damage": 32.0,
+      "armor": 5.0,
+      "radius": 18.0,
+      "xp_value": 150,
+      "sprite": "res://assets/svg/enemies/dread_knight"
+    },
+    {
+      "id": "the_king",
+      "name": "The King",
+      "archetype": "boss",
+      "ai_type": 5,
+      "hp": 5400.0,
+      "speed": 58.0,
+      "damage": 42.0,
+      "armor": 8.0,
+      "radius": 22.0,
+      "xp_value": 300,
+      "sprite": "res://assets/svg/enemies/obsidian_golem"
+    },
+    {
+      "id": "mini_prince",
+      "name": "Mini Prince",
+      "archetype": "boss_troop",
+      "boss_only": true,
+      "ai_type": 1,
+      "hp": 320.0,
+      "speed": 105.0,
+      "damage": 24.0,
+      "armor": 2.0,
+      "radius": 9.0,
+      "xp_value": 10,
+      "sprite": "res://assets/svg/enemies/shadow_stalker"
     }
   ]
 }

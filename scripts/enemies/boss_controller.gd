@@ -29,6 +29,7 @@ var _attack_pattern_idx: int = 0
 var _active_telegraph: Dictionary = {} # {type, timer, max_timer, target_pos, points, radius}
 var _dash_timer: float = 0.0
 var _dash_vel: Vector2 = Vector2.ZERO
+var _block_timer: float = 0.0
 var _hit_flash_timer: float = 0.0
 var _textures: Array[Texture2D] = []
 var _anim_timer: float = 0.0
@@ -82,6 +83,10 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_update_visuals(delta)
+
+	if _block_timer > 0.0:
+		_block_timer = maxf(0.0, _block_timer - delta)
+		queue_redraw()
 
 	if phase == 2:
 		_troop_timer -= delta
@@ -143,6 +148,10 @@ func _start_next_telegraph() -> void:
 			patterns = ["radial_volley", "dash_slam"]
 		"crimson_seraph":
 			patterns = ["dash_slam", "radial_volley"]
+		"the_prince":
+			patterns = ["block", "charge", "royal_attack"]
+		"the_king":
+			patterns = ["royal_attack", "spawn_mini_princes", "dash_slam"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -186,6 +195,34 @@ func _start_next_telegraph() -> void:
 				"points": pts,
 				"radius": 28.0
 			}
+		"block":
+			_block_timer = 2.5 if phase == 1 else 3.0
+			_attack_timer = 1.6 if phase == 1 else 1.2
+		"charge":
+			var target := player.global_position
+			_active_telegraph = {
+				"type": "charge",
+				"timer": 0.65 if phase == 1 else 0.48,
+				"max_timer": 0.65 if phase == 1 else 0.48,
+				"target_pos": target,
+				"radius": 34.0
+			}
+		"royal_attack":
+			_active_telegraph = {
+				"type": "royal_attack",
+				"timer": 0.55 if phase == 1 else 0.42,
+				"max_timer": 0.55 if phase == 1 else 0.42,
+				"target_pos": player.global_position,
+				"radius": 44.0
+			}
+		"spawn_mini_princes":
+			_active_telegraph = {
+				"type": "spawn_mini_princes",
+				"timer": 0.75,
+				"max_timer": 0.75,
+				"target_pos": position,
+				"radius": 42.0
+			}
 	queue_redraw()
 
 
@@ -226,6 +263,30 @@ func _step_telegraph(delta: float) -> void:
 			AudioManager.play_sfx("explosion")
 			player.trigger_screen_shake(3.0)
 			_attack_timer = 2.6 if phase == 1 else 1.85
+		"charge":
+			var target: Vector2 = saved["target_pos"]
+			var dir := (target - position)
+			var dist := dir.length()
+			_dash_timer = 0.22
+			_dash_vel = (dir.normalized() * minf(dist / 0.22, 420.0)) if dist > 1.0 else Vector2.ZERO
+		"royal_attack":
+			var aim := (player.global_position - position).normalized()
+			var count := 5 if boss_id == "the_prince" else 7
+			var spread := 50.0 if boss_id == "the_prince" else 72.0
+			var proj_svg := _get_boss_proj_svg()
+			for i in range(count):
+				var t := (float(i) / float(maxi(1, count - 1))) - 0.5
+				var dir := aim.rotated(deg_to_rad(t * spread))
+				if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+					enemy_manager.spawn_enemy_projectile(position, dir * 185.0, damage * 0.9, proj_svg)
+			if player.global_position.distance_to(position) <= radius + 36.0:
+				player.take_damage(damage * 1.15)
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 2.0 if phase == 1 else 1.45
+		"spawn_mini_princes":
+			_summon_boss_troops(2)
+			AudioManager.play_sfx("boss_spawn")
+			_attack_timer = 2.8 if phase == 1 else 2.2
 
 
 func _execute_slam_impact() -> void:
@@ -239,7 +300,8 @@ func _execute_slam_impact() -> void:
 func take_damage(amount: float) -> void:
 	if is_dead:
 		return
-	hp = maxf(0.0, hp - amount)
+	var final_amount := amount * (0.35 if _block_timer > 0.0 else 1.0)
+	hp = maxf(0.0, hp - final_amount)
 	_hit_flash_timer = 0.10
 	if sprite:
 		sprite.modulate = Color(1.0, 0.4, 0.4, 1.0)
@@ -325,6 +387,8 @@ func _summon_boss_troops(count: int) -> void:
 			troop_id = "blood_zealot"
 		"void_harbinger":
 			troop_id = "ember_imp"
+		"the_king":
+			troop_id = "mini_prince"
 	for i in range(count):
 		var ang := (TAU / float(count)) * float(i)
 		var offset := Vector2.from_angle(ang) * 38.0
@@ -374,6 +438,8 @@ func _update_visuals(delta: float) -> void:
 
 
 func _draw() -> void:
+	if _block_timer > 0.0:
+		draw_arc(Vector2.ZERO, radius + 8.0, 0.0, TAU, 28, Color(0.98, 0.84, 0.28, 0.85), 2.5)
 	if _active_telegraph.is_empty():
 		return
 	var t_type: String = _active_telegraph["type"]
@@ -382,13 +448,13 @@ func _draw() -> void:
 	var border_col := Color(0.969, 0.145, 0.306, 0.85)
 
 	match t_type:
-		"dash_slam":
+		"dash_slam", "charge":
 			var target_local := to_local(_active_telegraph["target_pos"] as Vector2)
 			var rad: float = _active_telegraph["radius"]
 			draw_line(Vector2.ZERO, target_local, border_col, 2.0)
 			draw_circle(target_local, rad, fill_col)
 			draw_arc(target_local, rad, 0.0, TAU, 28, border_col, 1.5)
-		"radial_volley":
+		"radial_volley", "royal_attack", "spawn_mini_princes":
 			var rad := float(_active_telegraph["radius"]) * (0.6 + progress * 0.6)
 			draw_arc(Vector2.ZERO, rad, 0.0, TAU, 28, border_col, 2.0)
 		"void_pillars":

@@ -85,6 +85,12 @@ fn biome_spec(biome_id: &str) -> BiomeSpec {
             hazard_id: "void_corruption_pool",
             deco_ids: ["temple_brazier", "eldritch_rune"],
         },
+        "the_kingdom" | "kingdom" => BiomeSpec {
+            base_tile: 50,
+            obstacle_id: "castle_pillar",
+            hazard_id: "royal_spike_trap",
+            deco_ids: ["royal_banner", "marble_cobble"],
+        },
         // "forgotten_forest" and default fallback
         _ => BiomeSpec {
             base_tile: 0,
@@ -290,5 +296,24 @@ mod tests {
         assert_ne!(frozen.tiles, temple.tiles);
         assert_ne!(frozen.tiles, forest.tiles);
         assert_ne!(temple.tiles, forest.tiles);
+    }
+
+    #[test]
+    fn the_kingdom_biome_generates_distinct_tiles_and_props() {
+        let kingdom = generate_arena(303, "the_kingdom", 40, 30);
+        let forest = generate_arena(303, "forgotten_forest", 40, 30);
+        let temple = generate_arena(303, "corrupted_temple", 40, 30);
+
+        assert!(kingdom.tiles.iter().all(|&t| (50..54).contains(&t)));
+        assert_eq!(kingdom.obstacles[0].id, "castle_pillar");
+        assert_eq!(kingdom.hazards[0].id, "royal_spike_trap");
+        assert!(kingdom
+            .decorations
+            .iter()
+            .any(|d| d.id == "royal_banner" || d.id == "marble_cobble"));
+
+        assert_ne!(kingdom.tiles, forest.tiles);
+        assert_ne!(kingdom.tiles, temple.tiles);
+        assert_ne!(kingdom.obstacles, forest.obstacles);
     }
 }

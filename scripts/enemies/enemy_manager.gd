@@ -212,7 +212,22 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 		pickup_manager.spawn_pickup("void_shard", pos + Vector2(12, 0), 15)
 		pickup_manager.spawn_pickup("health_orb", pos - Vector2(12, 0), 25)
 
-	if boss_id == "archon_of_ashes":
+	if boss_id == "the_prince":
+		if pickup_manager:
+			pickup_manager.spawn_pickup("full_heal_boost", pos, 100)
+		GameState.boss_defeated.emit("THE PRINCE FALLS — 100% HEALTH BOOST! THE KING DESCENDS...")
+		get_tree().create_timer(1.5).timeout.connect(func() -> void:
+			if not GameState.is_run_active:
+				return
+			spawn_boss("the_king", 1.0)
+			if player:
+				player.trigger_screen_shake(6.0)
+			if has_node("/root/AudioManager"):
+				get_node("/root/AudioManager").play_sfx("boss_spawn")
+		)
+		return
+
+	if boss_id == "archon_of_ashes" or boss_id == "the_king":
 		var extra := {}
 		if weapon_manager and weapon_manager.has_method("get_summary_data"):
 			extra = weapon_manager.get_summary_data()
