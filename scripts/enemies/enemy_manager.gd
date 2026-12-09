@@ -351,6 +351,12 @@ func _step_enemy_behaviors(delta: float) -> void:
 				for _m in range(2):
 					var offset := Vector2(randf_range(-18.0, 18.0), randf_range(-18.0, 18.0))
 					spawn_enemy("void_mite", u.position + offset, 1.0, 1.0)
+			"castle_warrior":
+				u.action_timer = 2.8
+				sim_bridge.set_enemy_ai_state(sim_id, u.ai_type, u.get_effective_speed() * 1.55)
+			"mini_prince":
+				u.action_timer = 2.6
+				sim_bridge.set_enemy_ai_state(sim_id, u.ai_type, u.get_effective_speed() * 1.60)
 			"dread_knight":
 				u.action_timer = 3.2
 				sim_bridge.set_enemy_ai_state(sim_id, u.ai_type, u.get_effective_speed() * 1.65)
