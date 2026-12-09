@@ -46,14 +46,15 @@ func play_sfx(sfx_name: String, pitch_jitter: float = 0.08) -> void:
 	p.play()
 
 
-func start_ambient_music() -> void:
+func start_ambient_music(stage_id: String = "") -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	if _music_player.playing:
+	var key := "ambient_%s" % (stage_id if stage_id != "" else "default")
+	if not _sfx_streams.has(key):
+		_sfx_streams[key] = _synth_ambient_loop(stage_id)
+	if _music_player.stream == _sfx_streams[key] and _music_player.playing:
 		return
-	if not _sfx_streams.has("ambient_loop"):
-		_sfx_streams["ambient_loop"] = _synth_ambient_loop()
-	_music_player.stream = _sfx_streams["ambient_loop"]
+	_music_player.stream = _sfx_streams[key]
 	_music_player.play()
 
 

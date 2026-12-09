@@ -35,6 +35,11 @@ static func get_theme() -> Theme:
 
 static func build_theme() -> Theme:
 	var t := Theme.new()
+	var px_font := SystemFont.new()
+	px_font.font_names = PackedStringArray(["Cascadia Mono", "Consolas", "Courier New", "monospace"])
+	px_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	px_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	t.default_font = px_font
 	t.default_font_size = FONT_SIZE_MD
 
 	var bg_dark := color("ui_bg_dark", Color("#0f0c1a"))
