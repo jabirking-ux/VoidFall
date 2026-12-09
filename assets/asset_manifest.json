@@ -2034,10 +2034,10 @@
       "height": 24,
       "view_box": "0 0 24 24",
       "groups": [
-        "armor",
         "body",
-        "details",
-        "highlights",
+        "bow",
+        "hood",
+        "legs",
         "shadow"
       ]
     },
@@ -2169,11 +2169,9 @@
       "height": 24,
       "view_box": "0 0 24 24",
       "groups": [
-        "armor",
         "body",
-        "details",
-        "highlights",
-        "shadow"
+        "shadow",
+        "tower_shield"
       ]
     },
     {
@@ -2305,9 +2303,8 @@
       "view_box": "0 0 24 24",
       "groups": [
         "armor",
-        "body",
-        "details",
-        "highlights",
+        "broadsword",
+        "legs",
         "shadow"
       ]
     },
