@@ -136,7 +136,7 @@ static func make_panel_style(
 	border_w: int = 1,
 	pad_h: int = 6,
 	pad_v: int = 4,
-	corner_r: int = 0
+	corner_r: int = 4
 ) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
