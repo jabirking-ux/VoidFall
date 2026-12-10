@@ -617,10 +617,15 @@ func _step_allies(delta: float) -> void:
 	if not _ban_triggered and phase == 2:
 		_ban_triggered = true
 		_trigger_ban_hammer_sequence()
-	if _ally_prince != null and is_instance_valid(_ally_prince) and player != null:
-		_ally_prince.position = _ally_prince.position.lerp(player.global_position + Vector2(-42, -20), clampf(delta * 4.5, 0.0, 1.0))
-	if _ally_king != null and is_instance_valid(_ally_king) and player != null:
-		_ally_king.position = _ally_king.position.lerp(player.global_position + Vector2(42, -24), clampf(delta * 4.0, 0.0, 1.0))
+	var t := float(Time.get_ticks_msec()) * 0.0018
+	if _ally_prince != null and is_instance_valid(_ally_prince):
+		var target_p := position + Vector2(cos(t), sin(t)) * 95.0
+		_ally_prince.position = _ally_prince.position.lerp(target_p, clampf(delta * 3.5, 0.0, 1.0))
+		_ally_prince.flip_h = position.x < _ally_prince.position.x
+	if _ally_king != null and is_instance_valid(_ally_king):
+		var target_k := position + Vector2(cos(t + PI), sin(t + PI)) * 110.0
+		_ally_king.position = _ally_king.position.lerp(target_k, clampf(delta * 3.2, 0.0, 1.0))
+		_ally_king.flip_h = position.x < _ally_king.position.x
 	if (_ally_prince != null and is_instance_valid(_ally_prince)) or (_ally_king != null and is_instance_valid(_ally_king)):
 		_ally_fire_timer -= delta
 		if _ally_fire_timer <= 0.0:
