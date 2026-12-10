@@ -162,7 +162,7 @@ func _start_next_telegraph() -> void:
 		"the_king":
 			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
 		"h4ck3r":
-			patterns = ["lag_spike", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
+			patterns = ["reverse_controls", "lag_spike", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -273,6 +273,14 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.42,
 				"target_pos": position,
 				"radius": 56.0
+			}
+		"reverse_controls":
+			_active_telegraph = {
+				"type": "reverse_controls",
+				"timer": 0.45,
+				"max_timer": 0.45,
+				"target_pos": player.global_position,
+				"radius": 44.0
 			}
 		"corrupt_blink":
 			_active_telegraph = {
@@ -413,6 +421,16 @@ func _step_telegraph(delta: float) -> void:
 			player.trigger_screen_shake(10.0)
 			AudioManager.play_sfx("boss_spawn")
 			_attack_timer = 1.5
+		"reverse_controls":
+			GameState.controls_reversed = true
+			speed *= 0.5
+			AudioManager.play_sfx("explosion")
+			_attack_timer = 1.6
+			get_tree().create_timer(4.0).timeout.connect(func() -> void:
+				GameState.controls_reversed = false
+				if not is_dead:
+					speed *= 2.0
+			)
 		"corrupt_blink":
 			var proj_svg := _get_boss_proj_svg()
 			for _b in range(3):

@@ -185,6 +185,8 @@ func _update_timers(delta: float) -> void:
 
 func _handle_movement(delta: float) -> void:
 	var input_vec := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if GameState.controls_reversed:
+		input_vec = -input_vec
 	if input_vec.length_squared() > 0.01:
 		facing_dir = input_vec.normalized()
 		if sprite and absf(input_vec.x) > 0.05:

@@ -19,6 +19,7 @@ var is_run_active: bool = false
 var simulation_no_autospawn: bool = false
 var secret_boss_id: String = ""
 var is_hacker_fight: bool = false
+var controls_reversed: bool = false
 var dev_unlocked: bool = false
 var run_elapsed: float = 0.0
 var run_kills: int = 0
@@ -37,6 +38,7 @@ func start_new_run(character_id: String = "", stage_id: String = "") -> void:
 	if stage_id != "":
 		selected_stage_id = stage_id
 	is_run_active = true
+	controls_reversed = false
 	run_elapsed = 0.0
 	run_kills = 0
 	run_shards_earned = 0
