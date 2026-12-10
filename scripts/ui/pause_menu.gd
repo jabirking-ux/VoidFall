@@ -75,6 +75,7 @@ func _refresh_build_row() -> void:
 		var lvl := int(entry.get("level", 1))
 		var cfg: Dictionary = DataRegistry.evolutions.get(item_id, DataRegistry.weapons.get(item_id, DataRegistry.passives.get(item_id, {})))
 		var slot := PanelContainer.new()
+		UITheme.apply_liquid_glass(slot, Color(0.10, 0.08, 0.18, 0.58), Color(0.65, 0.55, 0.95, 0.45), 6)
 		slot.custom_minimum_size = Vector2(18, 18)
 		slot.mouse_filter = Control.MOUSE_FILTER_PASS
 		slot.tooltip_text = "%s (LV %d)\n%s" % [str(cfg.get("name", item_id)), lvl, str(cfg.get("description", ""))]
