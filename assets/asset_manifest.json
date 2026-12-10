@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 305,
+  "total_assets": 308,
   "categories": [
     "bosses",
     "characters",
@@ -1842,6 +1842,33 @@
         "details",
         "highlights"
       ]
+    },
+    {
+      "id": "hack_sym_01",
+      "path": "assets/svg/effects/hack_sym_01.svg",
+      "category": "effects",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
+    },
+    {
+      "id": "hack_sym_code",
+      "path": "assets/svg/effects/hack_sym_code.svg",
+      "category": "effects",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
+    },
+    {
+      "id": "hack_sym_skull",
+      "path": "assets/svg/effects/hack_sym_skull.svg",
+      "category": "effects",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
     },
     {
       "id": "health_orb",

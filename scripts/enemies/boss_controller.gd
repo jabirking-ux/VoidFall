@@ -78,6 +78,7 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 	GameState.boss_hp_changed.emit(hp, max_hp)
 	if boss_id == "h4ck3r":
 		_spawn_ally_prince()
+		_spawn_hacker_aura()
 
 
 var _hacker_regen_timer: float = 2.0
@@ -94,6 +95,7 @@ func _physics_process(delta: float) -> void:
 			GameState.boss_hp_changed.emit(hp, max_hp)
 	if boss_id == "h4ck3r":
 		_step_allies(delta)
+		_step_hacker_aura(delta)
 
 	_update_visuals(delta)
 
@@ -732,6 +734,38 @@ func _trigger_ban_hammer_sequence() -> void:
 			_ally_king = null
 		)
 	)
+
+
+var _hacker_aura_nodes: Array[Sprite2D] = []
+var _hacker_aura_angle: float = 0.0
+
+
+func _spawn_hacker_aura() -> void:
+	var paths := [
+		"res://assets/svg/effects/hack_sym_01.svg",
+		"res://assets/svg/effects/hack_sym_code.svg",
+		"res://assets/svg/effects/hack_sym_skull.svg",
+	]
+	for i in range(6):
+		var p: String = paths[i % paths.size()]
+		if ResourceLoader.exists(p):
+			var sp := Sprite2D.new()
+			sp.texture = load(p)
+			sp.scale = Vector2(0.85, 0.85)
+			sp.modulate = Color(1.0, 1.0, 1.0, 0.85)
+			sp.z_index = 2
+			add_child(sp)
+			_hacker_aura_nodes.append(sp)
+
+
+func _step_hacker_aura(delta: float) -> void:
+	_hacker_aura_angle += delta * 2.2
+	var cnt := _hacker_aura_nodes.size()
+	for i in range(cnt):
+		var sp := _hacker_aura_nodes[i]
+		if is_instance_valid(sp):
+			var ang := _hacker_aura_angle + (TAU / float(cnt)) * float(i)
+			sp.position = Vector2(cos(ang), sin(ang)) * 34.0
 
 
 func _get_boss_ability_svg() -> String:
