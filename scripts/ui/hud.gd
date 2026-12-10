@@ -161,6 +161,49 @@ func _on_boss_defeated(_boss_name: String) -> void:
 	_boss_panel.visible = false
 	if _boss_indicator:
 		_boss_indicator.visible = false
+	if ":" in _boss_name:
+		_add_chat_line(_boss_name)
+
+
+var _chat_box: VBoxContainer = null
+var _chat_panel: PanelContainer = null
+
+
+func _add_chat_line(msg: String) -> void:
+	if _chat_panel == null:
+		_chat_panel = PanelContainer.new()
+		_chat_panel.anchor_left = 0.0
+		_chat_panel.anchor_right = 0.0
+		_chat_panel.anchor_top = 1.0
+		_chat_panel.anchor_bottom = 1.0
+		_chat_panel.offset_left = 10.0
+		_chat_panel.offset_right = 270.0
+		_chat_panel.offset_top = -95.0
+		_chat_panel.offset_bottom = -12.0
+		_chat_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UITheme.apply_liquid_glass(_chat_panel, Color(0.08, 0.06, 0.16, 0.65), Color(0.45, 0.80, 1.0, 0.50), 6)
+		add_child(_chat_panel)
+		_chat_box = VBoxContainer.new()
+		_chat_box.add_theme_constant_override("separation", 2)
+		_chat_panel.add_child(_chat_box)
+	_chat_panel.visible = true
+	var lbl := Label.new()
+	lbl.text = msg
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
+	var col := Color("#f4c430") if msg.begins_with("THE ") else Color("#4cc9f0")
+	if "BAN HAMMER" in msg:
+		col = Color("#f7254e")
+	lbl.add_theme_color_override("font_color", col)
+	_chat_box.add_child(lbl)
+	if _chat_box.get_child_count() > 4:
+		_chat_box.get_child(0).queue_free()
+	get_tree().create_timer(7.0).timeout.connect(func() -> void:
+		if is_instance_valid(lbl):
+			lbl.queue_free()
+		if _chat_box != null and _chat_box.get_child_count() <= 1 and _chat_panel != null:
+			_chat_panel.visible = false
+	)
 
 
 func _setup_boss_indicator() -> void:
