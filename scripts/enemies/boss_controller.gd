@@ -677,42 +677,45 @@ func _step_allies(delta: float) -> void:
 func _ban_target(target_node: Sprite2D, msg: String) -> void:
 	if target_node == null or not is_instance_valid(target_node):
 		return
+	GameState.boss_defeated.emit(msg)
 	var pos := target_node.position
 	if get_parent() != null:
 		if ResourceLoader.exists("res://assets/svg/effects/ban_hammer.svg"):
 			var hm := Sprite2D.new()
 			hm.texture = load("res://assets/svg/effects/ban_hammer.svg")
-			hm.position = pos + Vector2(0, -32)
-			hm.scale = Vector2(1.8, 1.8)
+			hm.position = pos + Vector2(0, -64)
+			hm.scale = Vector2(2.2, 2.2)
 			hm.z_index = 6
 			get_parent().add_child(hm)
 			var htw := hm.create_tween()
-			htw.tween_property(hm, "position", pos, 0.16).set_ease(Tween.EASE_IN)
-			htw.tween_property(hm, "modulate:a", 0.0, 0.25)
+			htw.tween_property(hm, "position", pos, 0.55).set_ease(Tween.EASE_IN)
+			htw.tween_property(hm, "modulate:a", 0.0, 0.55)
 			htw.chain().tween_callback(hm.queue_free)
 		if ResourceLoader.exists("res://assets/svg/effects/ban_slam.svg"):
 			var sl := Sprite2D.new()
 			sl.texture = load("res://assets/svg/effects/ban_slam.svg")
 			sl.position = pos
-			sl.scale = Vector2(0.8, 0.8)
+			sl.scale = Vector2(0.9, 0.9)
 			sl.z_index = 5
 			get_parent().add_child(sl)
 			var stw := sl.create_tween()
 			stw.set_parallel(true)
-			stw.tween_property(sl, "scale", Vector2(2.6, 2.6), 0.35)
-			stw.tween_property(sl, "modulate:a", 0.0, 0.35)
+			stw.tween_property(sl, "scale", Vector2(3.0, 3.0), 0.70)
+			stw.tween_property(sl, "modulate:a", 0.0, 0.70)
 			stw.chain().tween_callback(sl.queue_free)
-	if player:
-		player.trigger_screen_shake(8.0)
-	AudioManager.play_sfx("explosion")
-	GameState.boss_defeated.emit(msg)
-	target_node.queue_free()
+	get_tree().create_timer(0.55).timeout.connect(func() -> void:
+		if player:
+			player.trigger_screen_shake(9.0)
+		AudioManager.play_sfx("explosion")
+		if is_instance_valid(target_node):
+			target_node.queue_free()
+	)
 
 
 func _trigger_ban_hammer_sequence() -> void:
 	_ban_target(_ally_prince, "H4CK3R: [BAN HAMMER] > /ban The_Prince")
 	_ally_prince = null
-	get_tree().create_timer(1.2).timeout.connect(func() -> void:
+	get_tree().create_timer(2.4).timeout.connect(func() -> void:
 		if is_dead or not GameState.is_run_active or get_parent() == null or player == null:
 			return
 		_ally_king = Sprite2D.new()
@@ -722,7 +725,7 @@ func _trigger_ban_hammer_sequence() -> void:
 		_ally_king.z_index = 4
 		get_parent().add_child(_ally_king)
 		GameState.boss_defeated.emit("THE KING: You dare ban my son?! Face the Crown!")
-		get_tree().create_timer(1.8).timeout.connect(func() -> void:
+		get_tree().create_timer(3.2).timeout.connect(func() -> void:
 			if is_dead or not GameState.is_run_active:
 				return
 			_ban_target(_ally_king, "H4CK3R: [BAN HAMMER] > /ban The_King")
