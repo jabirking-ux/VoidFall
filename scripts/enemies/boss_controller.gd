@@ -598,6 +598,7 @@ func _get_boss_proj_svg() -> String:
 var _ally_prince: Sprite2D = null
 var _ally_king: Sprite2D = null
 var _ally_fire_timer: float = 1.0
+var _hacker_at_prince_timer: float = 1.4
 var _ban_triggered: bool = false
 
 
@@ -622,6 +623,26 @@ func _step_allies(delta: float) -> void:
 		var target_p := position + Vector2(cos(t), sin(t)) * 95.0
 		_ally_prince.position = _ally_prince.position.lerp(target_p, clampf(delta * 3.5, 0.0, 1.0))
 		_ally_prince.flip_h = position.x < _ally_prince.position.x
+		_hacker_at_prince_timer -= delta
+		if _hacker_at_prince_timer <= 0.0 and get_parent() != null and ResourceLoader.exists("res://assets/svg/projectiles/glitch_bolt.svg"):
+			_hacker_at_prince_timer = 1.4
+			var gproj := Sprite2D.new()
+			gproj.texture = load("res://assets/svg/projectiles/glitch_bolt.svg")
+			gproj.position = position
+			gproj.z_index = 5
+			get_parent().add_child(gproj)
+			var gtw := gproj.create_tween()
+			gtw.tween_property(gproj, "position", _ally_prince.position, 0.24)
+			gtw.tween_callback(func() -> void:
+				if is_instance_valid(gproj):
+					gproj.queue_free()
+				if _ally_prince != null and is_instance_valid(_ally_prince):
+					_ally_prince.modulate = Color(1.0, 0.35, 0.35, 1.0)
+					get_tree().create_timer(0.10).timeout.connect(func() -> void:
+						if _ally_prince != null and is_instance_valid(_ally_prince):
+							_ally_prince.modulate = Color.WHITE
+					)
+			)
 	if _ally_king != null and is_instance_valid(_ally_king):
 		var target_k := position + Vector2(cos(t + PI), sin(t + PI)) * 110.0
 		_ally_king.position = _ally_king.position.lerp(target_k, clampf(delta * 3.2, 0.0, 1.0))
