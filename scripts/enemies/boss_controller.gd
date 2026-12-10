@@ -76,6 +76,8 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 	AudioManager.play_sfx("boss_spawn")
 	GameState.boss_spawned.emit(boss_name, max_hp)
 	GameState.boss_hp_changed.emit(hp, max_hp)
+	if boss_id == "h4ck3r":
+		_spawn_ally_prince()
 
 
 var _hacker_regen_timer: float = 2.0
@@ -90,6 +92,8 @@ func _physics_process(delta: float) -> void:
 			_hacker_regen_timer = 2.0
 			hp = minf(max_hp, hp + 0.5)
 			GameState.boss_hp_changed.emit(hp, max_hp)
+	if boss_id == "h4ck3r":
+		_step_allies(delta)
 
 	_update_visuals(delta)
 
@@ -589,6 +593,97 @@ func _get_boss_proj_svg() -> String:
 			return "res://assets/svg/projectiles/glitch_bolt.svg"
 		_:
 			return "res://assets/svg/projectiles/boss_ember_proj.svg"
+
+
+var _ally_prince: Sprite2D = null
+var _ally_king: Sprite2D = null
+var _ally_fire_timer: float = 1.0
+var _ban_triggered: bool = false
+
+
+func _spawn_ally_prince() -> void:
+	if get_parent() == null or player == null:
+		return
+	_ally_prince = Sprite2D.new()
+	if ResourceLoader.exists("res://assets/svg/bosses/the_prince_idle_0.svg"):
+		_ally_prince.texture = load("res://assets/svg/bosses/the_prince_idle_0.svg")
+	_ally_prince.position = player.global_position + Vector2(-42, -20)
+	_ally_prince.z_index = 4
+	get_parent().add_child(_ally_prince)
+	GameState.boss_defeated.emit("THE PRINCE: I'll help you take down this anomaly!")
+
+
+func _step_allies(delta: float) -> void:
+	if not _ban_triggered and phase == 2:
+		_ban_triggered = true
+		_trigger_ban_hammer_sequence()
+	if _ally_prince != null and is_instance_valid(_ally_prince) and player != null:
+		_ally_prince.position = _ally_prince.position.lerp(player.global_position + Vector2(-42, -20), clampf(delta * 4.5, 0.0, 1.0))
+	if _ally_king != null and is_instance_valid(_ally_king) and player != null:
+		_ally_king.position = _ally_king.position.lerp(player.global_position + Vector2(42, -24), clampf(delta * 4.0, 0.0, 1.0))
+	if (_ally_prince != null and is_instance_valid(_ally_prince)) or (_ally_king != null and is_instance_valid(_ally_king)):
+		_ally_fire_timer -= delta
+		if _ally_fire_timer <= 0.0:
+			_ally_fire_timer = 1.1
+			take_damage(45.0)
+			AudioManager.play_sfx("bolt")
+
+
+func _ban_target(target_node: Sprite2D, msg: String) -> void:
+	if target_node == null or not is_instance_valid(target_node):
+		return
+	var pos := target_node.position
+	if get_parent() != null:
+		if ResourceLoader.exists("res://assets/svg/effects/ban_hammer.svg"):
+			var hm := Sprite2D.new()
+			hm.texture = load("res://assets/svg/effects/ban_hammer.svg")
+			hm.position = pos + Vector2(0, -32)
+			hm.scale = Vector2(1.8, 1.8)
+			hm.z_index = 6
+			get_parent().add_child(hm)
+			var htw := hm.create_tween()
+			htw.tween_property(hm, "position", pos, 0.16).set_ease(Tween.EASE_IN)
+			htw.tween_property(hm, "modulate:a", 0.0, 0.25)
+			htw.chain().tween_callback(hm.queue_free)
+		if ResourceLoader.exists("res://assets/svg/effects/ban_slam.svg"):
+			var sl := Sprite2D.new()
+			sl.texture = load("res://assets/svg/effects/ban_slam.svg")
+			sl.position = pos
+			sl.scale = Vector2(0.8, 0.8)
+			sl.z_index = 5
+			get_parent().add_child(sl)
+			var stw := sl.create_tween()
+			stw.set_parallel(true)
+			stw.tween_property(sl, "scale", Vector2(2.6, 2.6), 0.35)
+			stw.tween_property(sl, "modulate:a", 0.0, 0.35)
+			stw.chain().tween_callback(sl.queue_free)
+	if player:
+		player.trigger_screen_shake(8.0)
+	AudioManager.play_sfx("explosion")
+	GameState.boss_defeated.emit(msg)
+	target_node.queue_free()
+
+
+func _trigger_ban_hammer_sequence() -> void:
+	_ban_target(_ally_prince, "H4CK3R: [BAN HAMMER] > /ban The_Prince")
+	_ally_prince = null
+	get_tree().create_timer(1.2).timeout.connect(func() -> void:
+		if is_dead or not GameState.is_run_active or get_parent() == null or player == null:
+			return
+		_ally_king = Sprite2D.new()
+		if ResourceLoader.exists("res://assets/svg/bosses/the_king_idle_0.svg"):
+			_ally_king.texture = load("res://assets/svg/bosses/the_king_idle_0.svg")
+		_ally_king.position = player.global_position + Vector2(42, -24)
+		_ally_king.z_index = 4
+		get_parent().add_child(_ally_king)
+		GameState.boss_defeated.emit("THE KING: You dare ban my son?! Face the Crown!")
+		get_tree().create_timer(1.8).timeout.connect(func() -> void:
+			if is_dead or not GameState.is_run_active:
+				return
+			_ban_target(_ally_king, "H4CK3R: [BAN HAMMER] > /ban The_King")
+			_ally_king = null
+		)
+	)
 
 
 func _get_boss_ability_svg() -> String:

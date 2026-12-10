@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 303,
+  "total_assets": 305,
   "categories": [
     "bosses",
     "characters",
@@ -1743,6 +1743,27 @@
         "highlights",
         "shadow"
       ]
+    },
+    {
+      "id": "ban_hammer",
+      "path": "assets/svg/effects/ban_hammer.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": [
+        "hammer_head",
+        "handle"
+      ]
+    },
+    {
+      "id": "ban_slam",
+      "path": "assets/svg/effects/ban_slam.svg",
+      "category": "effects",
+      "width": 32,
+      "height": 32,
+      "view_box": "0 0 32 32",
+      "groups": []
     },
     {
       "id": "boss_ability_crimson",
