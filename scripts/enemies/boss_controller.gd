@@ -423,7 +423,7 @@ func _step_telegraph(delta: float) -> void:
 			player.trigger_screen_shake(12.0)
 			AudioManager.play_sfx("explosion")
 			if DisplayServer.get_name() != "headless":
-				for _s in range(16):
+				for _s in range(32):
 					if sprite:
 						sprite.modulate = Color(0.2, 1.0, 0.9, 1.0) if _s % 2 == 0 else Color(1.0, 0.15, 0.55, 1.0)
 						sprite.position = Vector2(randf_range(-10.0, 10.0), randf_range(-7.0, 7.0))
@@ -449,7 +449,7 @@ func _step_telegraph(delta: float) -> void:
 			speed *= 0.5
 			AudioManager.play_sfx("explosion")
 			_attack_timer = 1.6
-			get_tree().create_timer(4.0).timeout.connect(func() -> void:
+			get_tree().create_timer(2.2).timeout.connect(func() -> void:
 				GameState.controls_reversed = false
 				if not is_dead:
 					speed *= 2.0
