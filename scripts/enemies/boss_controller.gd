@@ -406,11 +406,13 @@ func _step_telegraph(delta: float) -> void:
 			_attack_timer = 1.65
 		"summon_all_kind":
 			if enemy_manager:
-				for eid in ["mini_prince", "castle_archer", "dread_knight", "void_mite"]:
-					var offset := Vector2.from_angle(randf() * TAU) * 42.0
+				var all_kinds := ["mini_prince", "castle_warrior", "castle_archer", "castle_deflector", "dread_knight", "void_mite", "shadow_stalker", "rift_spitter", "aegis_construct", "cult_acolyte", "volatile_husk"]
+				for _i in range(6):
+					var eid: String = all_kinds[randi() % all_kinds.size()]
+					var offset := Vector2.from_angle(randf() * TAU) * randf_range(38.0, 68.0)
 					enemy_manager.spawn_enemy(eid, position + offset, 1.0, 1.0)
 			AudioManager.play_sfx("boss_spawn")
-			_attack_timer = 2.5
+			_attack_timer = 2.4
 		"lag_spike":
 			var proj_svg := _get_boss_proj_svg()
 			for i in range(12):
