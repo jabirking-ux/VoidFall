@@ -624,8 +624,25 @@ func _step_allies(delta: float) -> void:
 	if (_ally_prince != null and is_instance_valid(_ally_prince)) or (_ally_king != null and is_instance_valid(_ally_king)):
 		_ally_fire_timer -= delta
 		if _ally_fire_timer <= 0.0:
-			_ally_fire_timer = 1.1
-			take_damage(45.0)
+			_ally_fire_timer = 0.85
+			var shooter := _ally_king if (_ally_king != null and is_instance_valid(_ally_king)) else _ally_prince
+			if shooter != null and get_parent() != null and ResourceLoader.exists("res://assets/svg/projectiles/royal_lance.svg"):
+				var proj := Sprite2D.new()
+				proj.texture = load("res://assets/svg/projectiles/royal_lance.svg")
+				proj.position = shooter.position
+				proj.rotation = (position - shooter.position).angle()
+				proj.z_index = 5
+				get_parent().add_child(proj)
+				var ptw := proj.create_tween()
+				ptw.tween_property(proj, "position", position, 0.22)
+				ptw.tween_callback(func() -> void:
+					if is_instance_valid(proj):
+						proj.queue_free()
+					if not is_dead:
+						take_damage(85.0)
+				)
+			else:
+				take_damage(85.0)
 			AudioManager.play_sfx("bolt")
 
 
