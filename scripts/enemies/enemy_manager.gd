@@ -296,8 +296,8 @@ func spawn_boss(boss_id: String, hp_mult: float = 1.0) -> void:
 	if cfg.is_empty():
 		return
 	if boss_id == "h4ck3r" and player != null:
-		player.max_hp *= 2.0
-		player.heal(player.max_hp)
+		player.max_hp = 700.0
+		player.heal(700.0)
 	var boss: BossController = _boss_scene.instantiate()
 	add_child(boss)
 
