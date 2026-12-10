@@ -123,7 +123,7 @@ func _on_sound_test_play() -> void:
 	var code := _sound_test_input.text.strip_edges()
 	if code == "11 11":
 		var cleared: Array = SaveManager.data.get("cleared_stages", [])
-		if not cleared.has("the_kingdom"):
+		if not cleared.has("the_kingdom") and not GameState.dev_unlocked:
 			if _sound_test_status:
 				_sound_test_status.text = "Beat The Kingdom first!"
 			return

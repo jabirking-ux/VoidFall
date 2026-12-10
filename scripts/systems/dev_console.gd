@@ -143,7 +143,7 @@ func _build_ui() -> void:
 	_tools_box.add_child(b_row)
 	_boss_select = OptionButton.new()
 	_boss_select.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for bid in ["void_harbinger", "thorn_warden", "rune_sovereign", "archon_of_ashes", "glacial_monarch", "crimson_seraph", "the_prince", "the_king"]:
+	for bid in ["void_harbinger", "thorn_warden", "rune_sovereign", "archon_of_ashes", "glacial_monarch", "crimson_seraph", "the_prince", "the_king", "h4ck3r"]:
 		_boss_select.add_item(bid)
 	b_row.add_child(_boss_select)
 	var sum_btn := Button.new()
