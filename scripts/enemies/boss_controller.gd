@@ -412,17 +412,17 @@ func _step_telegraph(delta: float) -> void:
 			for i in range(12):
 				var dir := Vector2.from_angle((TAU / 12.0) * float(i))
 				enemy_manager.spawn_enemy_projectile(position, dir * 210.0, damage * 0.80, proj_svg)
-			player.trigger_screen_shake(9.5)
+			player.trigger_screen_shake(12.0)
 			AudioManager.play_sfx("explosion")
 			if DisplayServer.get_name() != "headless":
-				for _s in range(12):
+				for _s in range(16):
 					if sprite:
 						sprite.modulate = Color(0.2, 1.0, 0.9, 1.0) if _s % 2 == 0 else Color(1.0, 0.15, 0.55, 1.0)
-						sprite.position = Vector2(randf_range(-6.0, 6.0), randf_range(-4.0, 4.0))
-					Engine.time_scale = 0.03
-					await get_tree().create_timer(0.11, true, false, true).timeout
+						sprite.position = Vector2(randf_range(-10.0, 10.0), randf_range(-7.0, 7.0))
+					Engine.time_scale = 0.015
+					await get_tree().create_timer(0.14, true, false, true).timeout
 					Engine.time_scale = 1.0
-					await get_tree().create_timer(0.12, true, false, true).timeout
+					await get_tree().create_timer(0.09, true, false, true).timeout
 				if sprite:
 					sprite.modulate = Color.WHITE
 					sprite.position = Vector2.ZERO

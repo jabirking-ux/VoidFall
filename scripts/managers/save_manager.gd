@@ -2,6 +2,7 @@ extends Node
 ## Versioned, corruption-resilient save and meta-progression manager.
 
 const SAVE_PATH := "user://voidfall_save.json"
+const SAVE_KEY := "VOIDFALL_42_ENCRYPTED_SAVE_KEY"
 const BACKUP_PATH := "user://voidfall_save.bak.json"
 const SAVE_VERSION := 1
 
@@ -57,7 +58,9 @@ func load_save() -> void:
 func _try_read_save(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
-	var f := FileAccess.open(path, FileAccess.READ)
+	var f := FileAccess.open_encrypted_with_pass(path, FileAccess.READ, SAVE_KEY)
+	if f == null:
+		f = FileAccess.open(path, FileAccess.READ)
 	if f == null:
 		return {}
 	var txt := f.get_as_text()
@@ -106,7 +109,7 @@ func write_save() -> void:
 					bak.store_string(old_txt)
 					bak.close()
 
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var f := FileAccess.open_encrypted_with_pass(SAVE_PATH, FileAccess.WRITE, SAVE_KEY)
 	if f == null:
 		push_error("SaveManager: Could not write save file.")
 		return
