@@ -372,8 +372,14 @@ func _step_telegraph(delta: float) -> void:
 			AudioManager.play_sfx("boss_spawn")
 			_attack_timer = 2.8 if phase == 1 else 2.2
 		"glitch_teleport":
+			var old_pos := position
 			position = saved["target_pos"]
 			_clamp_pos()
+			if enemy_manager:
+				var clone := enemy_manager.spawn_enemy("mini_prince", old_pos, 1.0, 1.0)
+				if clone != null:
+					clone.hp = 10.0
+					clone.max_hp = 10.0
 			player.trigger_screen_shake(4.5)
 			AudioManager.play_sfx("dash")
 			_attack_timer = 0.75
