@@ -162,7 +162,7 @@ func _start_next_telegraph() -> void:
 		"the_king":
 			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
 		"h4ck3r":
-			patterns = ["glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
+			patterns = ["glitch_teleport", "hack_barrage", "lag_spike", "corrupt_blink", "summon_all_kind", "block"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -257,6 +257,22 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.65,
 				"target_pos": position,
 				"radius": 46.0
+			}
+		"lag_spike":
+			_active_telegraph = {
+				"type": "lag_spike",
+				"timer": 0.45,
+				"max_timer": 0.45,
+				"target_pos": player.global_position,
+				"radius": 52.0
+			}
+		"corrupt_blink":
+			_active_telegraph = {
+				"type": "corrupt_blink",
+				"timer": 0.38,
+				"max_timer": 0.38,
+				"target_pos": player.global_position + Vector2.from_angle(randf() * TAU) * 95.0,
+				"radius": 30.0
 			}
 	queue_redraw()
 
@@ -360,6 +376,25 @@ func _step_telegraph(delta: float) -> void:
 					enemy_manager.spawn_enemy(eid, position + offset, 1.0, 1.0)
 			AudioManager.play_sfx("boss_spawn")
 			_attack_timer = 2.5
+		"lag_spike":
+			GameState.trigger_hitstop(0.035)
+			var proj_svg := _get_boss_proj_svg()
+			for i in range(8):
+				var dir := Vector2.from_angle((TAU / 8.0) * float(i))
+				enemy_manager.spawn_enemy_projectile(position, dir * 200.0, damage * 0.80, proj_svg)
+			player.trigger_screen_shake(6.5)
+			AudioManager.play_sfx("explosion")
+			_attack_timer = 1.4
+		"corrupt_blink":
+			var proj_svg := _get_boss_proj_svg()
+			for _b in range(3):
+				position = player.global_position + Vector2.from_angle(randf() * TAU) * randf_range(75.0, 130.0)
+				_clamp_pos()
+				var aim := (player.global_position - position).normalized()
+				for deg in [-18.0, 0.0, 18.0]:
+					enemy_manager.spawn_enemy_projectile(position, aim.rotated(deg_to_rad(deg)) * 195.0, damage * 0.65, proj_svg)
+			AudioManager.play_sfx("dash")
+			_attack_timer = 1.2
 
 
 func _execute_slam_impact() -> void:
