@@ -162,7 +162,7 @@ func _start_next_telegraph() -> void:
 		"the_king":
 			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
 		"h4ck3r":
-			patterns = ["glitch_teleport", "hack_barrage", "lag_spike", "corrupt_blink", "summon_all_kind", "block"]
+			patterns = ["lag_spike", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -265,6 +265,14 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.45,
 				"target_pos": player.global_position,
 				"radius": 52.0
+			}
+		"packet_loss":
+			_active_telegraph = {
+				"type": "packet_loss",
+				"timer": 0.42,
+				"max_timer": 0.42,
+				"target_pos": position,
+				"radius": 56.0
 			}
 		"corrupt_blink":
 			_active_telegraph = {
@@ -378,22 +386,33 @@ func _step_telegraph(delta: float) -> void:
 			_attack_timer = 2.5
 		"lag_spike":
 			var proj_svg := _get_boss_proj_svg()
-			for i in range(8):
-				var dir := Vector2.from_angle((TAU / 8.0) * float(i))
-				enemy_manager.spawn_enemy_projectile(position, dir * 200.0, damage * 0.80, proj_svg)
-			player.trigger_screen_shake(8.0)
+			for i in range(12):
+				var dir := Vector2.from_angle((TAU / 12.0) * float(i))
+				enemy_manager.spawn_enemy_projectile(position, dir * 210.0, damage * 0.80, proj_svg)
+			player.trigger_screen_shake(9.5)
 			AudioManager.play_sfx("explosion")
 			if DisplayServer.get_name() != "headless":
-				for _s in range(8):
+				for _s in range(12):
 					if sprite:
 						sprite.modulate = Color(0.2, 1.0, 0.9, 1.0) if _s % 2 == 0 else Color(1.0, 0.15, 0.55, 1.0)
-					Engine.time_scale = 0.05
-					await get_tree().create_timer(0.10, true, false, true).timeout
+						sprite.position = Vector2(randf_range(-6.0, 6.0), randf_range(-4.0, 4.0))
+					Engine.time_scale = 0.03
+					await get_tree().create_timer(0.11, true, false, true).timeout
 					Engine.time_scale = 1.0
-					await get_tree().create_timer(0.15, true, false, true).timeout
+					await get_tree().create_timer(0.12, true, false, true).timeout
 				if sprite:
 					sprite.modulate = Color.WHITE
-			_attack_timer = 1.4
+					sprite.position = Vector2.ZERO
+			_attack_timer = 1.35
+		"packet_loss":
+			var proj_svg := _get_boss_proj_svg()
+			for i in range(16):
+				var dir := Vector2.from_angle((TAU / 16.0) * float(i))
+				enemy_manager.spawn_enemy_projectile(position, dir * (165.0 + float(i % 2) * 55.0), damage * 0.70, proj_svg)
+			_summon_boss_troops(2)
+			player.trigger_screen_shake(10.0)
+			AudioManager.play_sfx("boss_spawn")
+			_attack_timer = 1.5
 		"corrupt_blink":
 			var proj_svg := _get_boss_proj_svg()
 			for _b in range(3):
