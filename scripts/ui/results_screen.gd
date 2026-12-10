@@ -10,6 +10,9 @@ extends Control
 
 func _ready() -> void:
 	theme = UITheme.get_theme()
+	var panel := get_node_or_null("CenterContainer/PanelContainer")
+	if panel:
+		UITheme.apply_liquid_glass(panel, Color(0.10, 0.08, 0.18, 0.65), Color(0.95, 0.77, 0.25, 0.55), 8)
 	UITheme.animate_corner_reveal(self)
 	_banner_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_TITLE)
 	_context_label.add_theme_font_size_override("font_size", UITheme.FONT_SIZE_SM)
