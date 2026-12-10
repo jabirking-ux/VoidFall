@@ -376,7 +376,7 @@ func _step_telegraph(delta: float) -> void:
 			position = saved["target_pos"]
 			_clamp_pos()
 			if enemy_manager:
-				var clone := enemy_manager.spawn_enemy("mini_prince", old_pos, 1.0, 1.0)
+				var clone: Node = enemy_manager.spawn_enemy("mini_prince", old_pos, 1.0, 1.0)
 				if clone != null:
 					clone.hp = 10.0
 					clone.max_hp = 10.0
