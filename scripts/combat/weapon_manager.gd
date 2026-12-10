@@ -664,7 +664,11 @@ func spawn_damage_number(pos: Vector2, amount: float, is_crit: bool) -> void:
 			lbl.text = "%d%s" % [int(round(amount)), "!" if is_crit else ""]
 			lbl.modulate = Color(0.957, 0.769, 0.188) if is_crit else Color(0.945, 0.925, 0.973)
 			lbl.position = pos + Vector2(-8, -14)
+			lbl.scale = Vector2(1.45, 1.45) if is_crit else Vector2.ONE
 			lbl.visible = true
+			if is_crit:
+				var ctw := lbl.create_tween()
+				ctw.tween_property(lbl, "scale", Vector2(1.05, 1.05), 0.16).set_ease(Tween.EASE_OUT)
 			return
 
 
