@@ -156,7 +156,7 @@ func _update_timers(delta: float) -> void:
 	if _regen_timer >= regen_interval:
 		_regen_timer -= regen_interval
 		if current_hp > 0.0 and current_hp < max_hp:
-			heal(1.0 if GameState.is_hacker_fight else 0.5)
+			heal(2.0 if GameState.is_hacker_fight else 0.5)
 	if _invuln_timer > 0.0:
 		_invuln_timer = maxf(0.0, _invuln_timer - delta)
 	if _ward_timer > 0.0:
