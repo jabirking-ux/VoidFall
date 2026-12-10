@@ -409,10 +409,12 @@ func _step_telegraph(delta: float) -> void:
 		"summon_all_kind":
 			if enemy_manager:
 				var all_kinds := ["mini_prince", "castle_warrior", "castle_archer", "castle_deflector", "dread_knight", "void_mite", "shadow_stalker", "rift_spitter", "aegis_construct", "cult_acolyte", "volatile_husk"]
-				for _i in range(6):
+				var count := 12 if phase == 2 else 6
+				var spd_mult := 0.70 if phase == 2 else 1.0
+				for _i in range(count):
 					var eid: String = all_kinds[randi() % all_kinds.size()]
 					var offset := Vector2.from_angle(randf() * TAU) * randf_range(38.0, 68.0)
-					enemy_manager.spawn_enemy(eid, position + offset, 1.0, 1.0)
+					enemy_manager.spawn_enemy(eid, position + offset, 1.0, spd_mult)
 			AudioManager.play_sfx("boss_spawn")
 			_attack_timer = 2.4
 		"lag_spike":
@@ -732,6 +734,8 @@ func _trigger_ban_hammer_sequence() -> void:
 				return
 			_ban_target(_ally_king, "H4CK3R: [BAN HAMMER] > /ban The_King")
 			_ally_king = null
+			if player:
+				player.heal(player.max_hp)
 		)
 	)
 
