@@ -380,7 +380,7 @@ func _step_sim_enemies(delta: float) -> void:
 
 		if _active_by_id.has(sim_id):
 			var u: EnemyUnit = _active_by_id[sim_id]
-			if _is_royal_duel_active() and u.archetype_id != "mini_prince":
+			if not GameState.is_hacker_fight and _is_royal_duel_active() and u.archetype_id != "mini_prince":
 				var away := (u.position - ppos)
 				var away_dir := away.normalized() if away.length_squared() > 1.0 else Vector2.RIGHT
 				u.position += away_dir * 160.0 * delta
