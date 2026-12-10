@@ -158,11 +158,12 @@ func _on_boss_hp_changed(current: float, max_hp: float) -> void:
 
 
 func _on_boss_defeated(_boss_name: String) -> void:
+	if ":" in _boss_name:
+		_add_chat_line(_boss_name)
+		return
 	_boss_panel.visible = false
 	if _boss_indicator:
 		_boss_indicator.visible = false
-	if ":" in _boss_name:
-		_add_chat_line(_boss_name)
 
 
 var _chat_box: VBoxContainer = null
