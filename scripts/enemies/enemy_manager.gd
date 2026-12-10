@@ -98,6 +98,9 @@ func _physics_process(delta: float) -> void:
 		_pending_secret_boss = GameState.secret_boss_id
 		GameState.secret_boss_id = ""
 		GameState.is_hacker_fight = (_pending_secret_boss == "h4ck3r")
+		if GameState.is_hacker_fight:
+			for _lvl in range(8):
+				GameState.add_xp(GameState.next_xp_threshold)
 		_secret_spawn_delay = 0.25
 	if _secret_spawn_delay > 0.0:
 		_secret_spawn_delay -= delta
