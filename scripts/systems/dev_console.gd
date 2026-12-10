@@ -151,6 +151,12 @@ func _build_ui() -> void:
 	sum_btn.pressed.connect(_on_summon_boss)
 	b_row.add_child(sum_btn)
 
+	var hack_chk := CheckBox.new()
+	hack_chk.text = "Hacker Unlocked"
+	hack_chk.button_pressed = GameState.dev_unlocked
+	hack_chk.toggled.connect(func(p: bool) -> void: GameState.dev_unlocked = p)
+	_tools_box.add_child(hack_chk)
+
 	# Player cheats
 	var p_row := HBoxContainer.new()
 	_tools_box.add_child(p_row)
@@ -174,6 +180,7 @@ func _build_ui() -> void:
 func _on_password_submitted(txt: String) -> void:
 	if txt.strip_edges() == "1472":
 		_unlocked = true
+		GameState.dev_unlocked = true
 		_pass_box.visible = false
 		_tools_box.visible = true
 	else:

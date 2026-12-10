@@ -33,6 +33,7 @@ func _ready() -> void:
 	_shake_chk.toggled.connect(_on_toggle_changed)
 	_dmg_num_chk.toggled.connect(_on_toggle_changed)
 	_back_btn.pressed.connect(_on_back_pressed)
+	_setup_sound_test(_back_btn.get_parent())
 
 	_master_slider.grab_focus()
 
