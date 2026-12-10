@@ -403,7 +403,7 @@ func _step_telegraph(delta: float) -> void:
 			var proj_svg := _get_boss_proj_svg()
 			for i in range(12):
 				var dir := aim.rotated((TAU / 12.0) * float(i))
-				enemy_manager.spawn_enemy_projectile(position, dir * 185.0, damage * 0.75, proj_svg)
+				enemy_manager.spawn_enemy_projectile(position, dir * 185.0, damage * 0.60, proj_svg)
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.65
 		"summon_all_kind":
@@ -439,7 +439,7 @@ func _step_telegraph(delta: float) -> void:
 			var proj_svg := _get_boss_proj_svg()
 			for i in range(16):
 				var dir := Vector2.from_angle((TAU / 16.0) * float(i))
-				enemy_manager.spawn_enemy_projectile(position, dir * (165.0 + float(i % 2) * 55.0), damage * 0.70, proj_svg)
+				enemy_manager.spawn_enemy_projectile(position, dir * (165.0 + float(i % 2) * 55.0), damage * 0.58, proj_svg)
 			_summon_boss_troops(2)
 			player.trigger_screen_shake(10.0)
 			AudioManager.play_sfx("boss_spawn")
