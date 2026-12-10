@@ -432,13 +432,20 @@ func _step_telegraph(delta: float) -> void:
 				var freeze_dt := 0.22 if is_extreme else 0.12
 				var freeze_scale := 0.005 if is_extreme else 0.02
 				for _s in range(stutters):
+					if is_dead or not is_inside_tree() or not GameState.is_run_active:
+						Engine.time_scale = 1.0
+						return
 					if sprite:
 						sprite.modulate = Color(0.2, 1.0, 0.9, 1.0) if _s % 2 == 0 else Color(1.0, 0.15, 0.55, 1.0)
 						sprite.position = Vector2(randf_range(-10.0, 10.0), randf_range(-7.0, 7.0))
 					Engine.time_scale = freeze_scale
 					await get_tree().create_timer(freeze_dt, true, false, true).timeout
 					Engine.time_scale = 1.0
+					if is_dead or not is_inside_tree() or not GameState.is_run_active:
+						return
 					await get_tree().create_timer(0.08, true, false, true).timeout
+					if is_dead or not is_inside_tree() or not GameState.is_run_active:
+						return
 				if sprite:
 					sprite.modulate = Color.WHITE
 					sprite.position = Vector2.ZERO
@@ -506,6 +513,8 @@ func take_damage(amount: float) -> void:
 
 	if hp <= 0.0:
 		is_dead = true
+		Engine.time_scale = 1.0
+		GameState.controls_reversed = false
 		GameState.boss_defeated.emit(boss_name)
 		if boss_id == "void_harbinger":
 			SaveManager.unlock_achievement("harbinger_down")
@@ -650,10 +659,11 @@ func _step_allies(delta: float) -> void:
 					gproj.queue_free()
 				if _ally_prince != null and is_instance_valid(_ally_prince):
 					_ally_prince.modulate = Color(1.0, 0.35, 0.35, 1.0)
-					get_tree().create_timer(0.10).timeout.connect(func() -> void:
-						if _ally_prince != null and is_instance_valid(_ally_prince):
-							_ally_prince.modulate = Color.WHITE
-					)
+					if is_inside_tree() and get_tree() != null:
+						get_tree().create_timer(0.10).timeout.connect(func() -> void:
+							if _ally_prince != null and is_instance_valid(_ally_prince):
+								_ally_prince.modulate = Color.WHITE
+						)
 			)
 	if _ally_king != null and is_instance_valid(_ally_king):
 		var target_k := position + Vector2(cos(t + PI), sin(t + PI)) * 110.0
@@ -713,20 +723,25 @@ func _ban_target(target_node: Sprite2D, msg: String) -> void:
 			stw.tween_property(sl, "scale", Vector2(3.0, 3.0), 0.70)
 			stw.tween_property(sl, "modulate:a", 0.0, 0.70)
 			stw.chain().tween_callback(sl.queue_free)
-	get_tree().create_timer(0.55).timeout.connect(func() -> void:
-		if player:
-			player.trigger_screen_shake(9.0)
-		AudioManager.play_sfx("explosion")
-		if is_instance_valid(target_node):
-			target_node.queue_free()
-	)
+	if is_inside_tree() and get_tree() != null:
+		get_tree().create_timer(0.55).timeout.connect(func() -> void:
+			if is_instance_valid(player):
+				player.trigger_screen_shake(9.0)
+			AudioManager.play_sfx("explosion")
+			if is_instance_valid(target_node):
+				target_node.queue_free()
+		)
+	elif is_instance_valid(target_node):
+		target_node.queue_free()
 
 
 func _trigger_ban_hammer_sequence() -> void:
 	_ban_target(_ally_prince, "H4CK3R: [BAN HAMMER] > /ban The_Prince")
 	_ally_prince = null
+	if not is_inside_tree() or get_tree() == null:
+		return
 	get_tree().create_timer(2.4).timeout.connect(func() -> void:
-		if is_dead or not GameState.is_run_active or get_parent() == null or player == null:
+		if is_dead or not GameState.is_run_active or get_parent() == null or not is_instance_valid(player):
 			return
 		_ally_king = Sprite2D.new()
 		if ResourceLoader.exists("res://assets/svg/bosses/the_king_idle_0.svg"):
@@ -735,12 +750,14 @@ func _trigger_ban_hammer_sequence() -> void:
 		_ally_king.z_index = 4
 		get_parent().add_child(_ally_king)
 		GameState.boss_defeated.emit("THE KING: You dare ban my son?! Face the Crown!")
+		if not is_inside_tree() or get_tree() == null:
+			return
 		get_tree().create_timer(3.2).timeout.connect(func() -> void:
 			if is_dead or not GameState.is_run_active:
 				return
 			_ban_target(_ally_king, "H4CK3R: [BAN HAMMER] > /ban The_King")
 			_ally_king = null
-			if player:
+			if is_instance_valid(player):
 				player.heal(player.max_hp)
 		)
 	)
@@ -832,3 +849,8 @@ func _draw() -> void:
 				var lp := to_local(p as Vector2)
 				draw_circle(lp, rad * progress, fill_col)
 				draw_arc(lp, rad, 0.0, TAU, 24, border_col, 1.5)
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+	GameState.controls_reversed = false

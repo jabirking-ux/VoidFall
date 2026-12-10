@@ -106,14 +106,22 @@ func _bind_button_feedback(btn: Button) -> void:
 	btn.focus_entered.connect(func() -> void:
 		if DisplayServer.get_name() == "headless":
 			return
+		var prev_tw: Variant = btn.get_meta("_scale_tween", null)
+		if prev_tw is Tween and (prev_tw as Tween).is_valid():
+			(prev_tw as Tween).kill()
 		btn.pivot_offset = btn.size * 0.5
 		var tw := btn.create_tween()
 		tw.tween_property(btn, "scale", Vector2(1.04, 1.04), 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		btn.set_meta("_scale_tween", tw)
 	)
 	btn.focus_exited.connect(func() -> void:
 		if DisplayServer.get_name() == "headless":
 			return
+		var prev_tw: Variant = btn.get_meta("_scale_tween", null)
+		if prev_tw is Tween and (prev_tw as Tween).is_valid():
+			(prev_tw as Tween).kill()
 		btn.pivot_offset = btn.size * 0.5
 		var tw := btn.create_tween()
 		tw.tween_property(btn, "scale", Vector2.ONE, 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		btn.set_meta("_scale_tween", tw)
 	)

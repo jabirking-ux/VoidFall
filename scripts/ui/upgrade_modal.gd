@@ -24,6 +24,7 @@ func _ready() -> void:
 func show_options(options: Array) -> void:
 	_current_options = options.duplicate()
 	for child in _cards_box.get_children():
+		_cards_box.remove_child(child)
 		child.queue_free()
 
 	if _current_options.is_empty():

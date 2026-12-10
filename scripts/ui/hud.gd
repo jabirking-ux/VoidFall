@@ -19,6 +19,7 @@ extends CanvasLayer
 
 var _hp_tween: Tween = null
 var _xp_tween: Tween = null
+var _level_tween: Tween = null
 var _boss_hp_tween: Tween = null
 var _boss_indicator: Polygon2D = null
 var _toast_panel: PanelContainer = null
@@ -140,8 +141,10 @@ func _on_xp_changed(xp: int, next_threshold: int, level: int) -> void:
 func _on_level_up(new_level: int) -> void:
 	_level_label.text = "LV %d" % new_level
 	_level_label.modulate = UITheme.color("gold_bright", Color("#f4c430"))
-	var tw := create_tween()
-	tw.tween_property(_level_label, "modulate", Color.WHITE, 0.4)
+	if _level_tween != null and _level_tween.is_valid():
+		_level_tween.kill()
+	_level_tween = create_tween()
+	_level_tween.tween_property(_level_label, "modulate", Color.WHITE, 0.4)
 
 
 func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
@@ -164,6 +167,7 @@ func _on_boss_defeated(_boss_name: String) -> void:
 	_boss_panel.visible = false
 	if _boss_indicator:
 		_boss_indicator.visible = false
+	_show_toast("BOSS VANQUISHED!", UITheme.color("gold_bright", Color("#f4c430")))
 
 
 var _chat_box: VBoxContainer = null
@@ -198,11 +202,17 @@ func _add_chat_line(msg: String) -> void:
 	lbl.add_theme_color_override("font_color", col)
 	_chat_box.add_child(lbl)
 	if _chat_box.get_child_count() > 4:
-		_chat_box.get_child(0).queue_free()
+		var oldest := _chat_box.get_child(0)
+		_chat_box.remove_child(oldest)
+		oldest.queue_free()
 	get_tree().create_timer(7.0).timeout.connect(func() -> void:
+		if not is_instance_valid(self):
+			return
 		if is_instance_valid(lbl):
+			if is_instance_valid(_chat_box) and lbl.get_parent() == _chat_box:
+				_chat_box.remove_child(lbl)
 			lbl.queue_free()
-		if _chat_box != null and _chat_box.get_child_count() <= 1 and _chat_panel != null:
+		if is_instance_valid(_chat_box) and _chat_box.get_child_count() == 0 and is_instance_valid(_chat_panel):
 			_chat_panel.visible = false
 	)
 
@@ -254,7 +264,6 @@ func _update_boss_indicator() -> void:
 	_boss_indicator.position = center + dir * t
 	_boss_indicator.rotation = dir.angle()
 	_boss_indicator.visible = true
-	_show_toast("BOSS VANQUISHED!", UITheme.color("gold_bright", Color("#f4c430")))
 
 
 func _on_ability_cooldown_changed(remaining: float, total: float) -> void:
@@ -378,4 +387,7 @@ func _show_toast(text: String, accent: Color) -> void:
 	_toast_tween.set_parallel(false)
 	_toast_tween.tween_interval(2.2)
 	_toast_tween.tween_property(_toast_panel, "modulate:a", 0.0, 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_toast_tween.tween_callback(func() -> void: _toast_panel.visible = false)
+	_toast_tween.tween_callback(func() -> void:
+		if is_instance_valid(_toast_panel):
+			_toast_panel.visible = false
+	)

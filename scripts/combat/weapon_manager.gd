@@ -17,6 +17,7 @@ var passives: Dictionary = {} # passive_id -> level
 var _next_proj_id: int = 1
 var _proj_meta: Dictionary = {} # proj_id -> {weapon_id, damage, is_split, sprite}
 var _proj_textures: Dictionary = {}
+var _slash_tex: Texture2D = null
 
 # Active VFX / Summons
 var _melee_arcs: Array[Dictionary] = []
@@ -49,10 +50,13 @@ func _preload_projectile_textures() -> void:
 		"void_turret": ["res://assets/svg/projectiles/void_turret_proj.svg", Color(0.616, 0.306, 0.867)],
 		"orbiting_sigils": ["res://assets/svg/weapons/orbiting_sigils.svg", Color(0.298, 0.788, 0.941)],
 		"abyssal_halo": ["res://assets/svg/weapons/abyssal_halo.svg", Color(1.0, 0.482, 0.0)],
-		"plague_flask": ["res://assets/svg/projectiles/plague_flask_proj.svg", Color(0.392, 0.875, 0.420)]
+		"plague_flask": ["res://assets/svg/projectiles/plague_flask_proj.svg", Color(0.392, 0.875, 0.420)],
+		"void_revolver": ["res://assets/svg/projectiles/crimson_lance_proj.svg", Color(0.757, 0.482, 0.988)],
+		"photon_shotgun": ["res://assets/svg/projectiles/astral_bolt_proj.svg", Color(0.957, 0.875, 0.392)]
 	}
 	for k in defs.keys():
 		_proj_textures[k] = SimBridge.load_texture_or_fallback(defs[k][0], Vector2i(12, 12), defs[k][1])
+	_slash_tex = SimBridge.load_texture_or_fallback("res://assets/svg/effects/void_slash.svg", Vector2i(24, 24), Color(0.616, 0.306, 0.867))
 
 
 func initialize_starting_weapon(char_id: String) -> void:
@@ -131,7 +135,7 @@ func get_upgrade_choices(count: int = 3) -> Array[Dictionary]:
 			continue
 		var evo_id := str(w.config.get("evolution_id", ""))
 		var req_passive := str(w.config.get("evolution_passive", ""))
-		if evo_id != "" and w.level >= w.get_max_level() and passives.has(req_passive):
+		if evo_id != "" and w.level >= w.get_max_level() and (req_passive == "" or passives.has(req_passive)):
 			var evo_cfg: Dictionary = DataRegistry.evolutions.get(evo_id, {})
 			if not evo_cfg.is_empty():
 				pool.append({
@@ -271,8 +275,10 @@ func _fire_weapon(w: WeaponInstance) -> void:
 			_fire_chain(w)
 		"plague_flask", "blight_cataclysm":
 			_fire_plague_flask(w)
-		"void_revolver", "photon_shotgun":
-			_fire_projectile_weapon(w)
+		"void_revolver":
+			_fire_void_revolver(w)
+		"photon_shotgun":
+			_fire_photon_shotgun(w)
 		"frost_nova":
 			_fire_frost_nova(w)
 		"void_turret":
@@ -284,6 +290,8 @@ func _fire_melee(w: WeaponInstance) -> void:
 	var rad := w.get_range(player.area)
 	var is_360 := (w.id == "eclipse_rend")
 	var aim_dir := player.facing_dir.normalized()
+	if aim_dir.length_squared() < 0.001:
+		aim_dir = Vector2.RIGHT
 	if not is_360:
 		var nearest_id := sim_bridge.query_nearest_enemy(player.global_position.x, player.global_position.y, rad * 1.35)
 		if nearest_id != -1 and enemy_manager.has_enemy(nearest_id):
@@ -294,7 +302,7 @@ func _fire_melee(w: WeaponInstance) -> void:
 	var count := 2 if is_360 else 1
 
 	AudioManager.play_sfx("slash")
-	var slash_tex := SimBridge.load_texture_or_fallback("res://assets/svg/effects/void_slash.svg", Vector2i(24, 24), Color(0.616, 0.306, 0.867))
+	var slash_tex := _slash_tex if _slash_tex != null else SimBridge.load_texture_or_fallback("res://assets/svg/effects/void_slash.svg", Vector2i(24, 24), Color(0.616, 0.306, 0.867))
 	for c in range(count):
 		var ang := base_angle + (float(c) * PI if is_360 else 0.0)
 		var sp := Sprite2D.new()
@@ -315,8 +323,8 @@ func _fire_melee(w: WeaponInstance) -> void:
 	for eid in ids:
 		var epos := enemy_manager.get_enemy_pos(int(eid))
 		if not is_360:
-			var dir := (epos - player.global_position).normalized()
-			if dir.dot(aim_dir) < cos(deg_to_rad(75.0)):
+			var to_e := epos - player.global_position
+			if to_e.length_squared() > 0.001 and to_e.normalized().dot(aim_dir) < cos(deg_to_rad(75.0)):
 				continue
 		enemy_manager.damage_enemy(int(eid), dmg, player.crit_chance, player.global_position, 45.0, status)
 
@@ -332,8 +340,12 @@ func _fire_projectile_weapon(w: WeaponInstance) -> void:
 
 	var target_id := sim_bridge.query_nearest_enemy(ppos.x, ppos.y, rng)
 	var base_dir := player.facing_dir.normalized()
+	if base_dir.length_squared() < 0.001:
+		base_dir = Vector2.RIGHT
 	if target_id != -1 and enemy_manager.has_enemy(target_id):
-		base_dir = (enemy_manager.get_enemy_pos(target_id) - ppos).normalized()
+		var to_t := enemy_manager.get_enemy_pos(target_id) - ppos
+		if to_t.length_squared() > 0.001:
+			base_dir = to_t.normalized()
 
 	AudioManager.play_sfx("bolt")
 	var spread := 0.18
@@ -341,6 +353,61 @@ func _fire_projectile_weapon(w: WeaponInstance) -> void:
 		var offset_ang := (float(i) - float(count - 1) * 0.5) * spread
 		var dir := base_dir.rotated(offset_ang)
 		_spawn_player_projectile(w.id, ppos, dir * spd, dmg, pierce, rng / maxf(40.0, spd), homing, false)
+
+
+func _fire_void_revolver(w: WeaponInstance) -> void:
+	var ppos := player.global_position
+	var rng := w.get_range(player.area)
+	var count := w.get_projectile_count()
+	var dmg := w.get_damage(player.might)
+	var spd := maxf(320.0, w.get_speed() * 1.45) * (1.0 + float(passives.get("arcane_lens", 0)) * 0.12)
+	var pierce := maxi(2, w.get_pierce())
+	var homing := w.get_homing()
+
+	var target_id := sim_bridge.query_nearest_enemy(ppos.x, ppos.y, rng)
+	var base_dir := player.facing_dir.normalized()
+	if base_dir.length_squared() < 0.001:
+		base_dir = Vector2.RIGHT
+	if target_id != -1 and enemy_manager.has_enemy(target_id):
+		var to_t := enemy_manager.get_enemy_pos(target_id) - ppos
+		if to_t.length_squared() > 0.001:
+			base_dir = to_t.normalized()
+
+	AudioManager.play_sfx("slash")
+	var spread := 0.05
+	for i in range(count):
+		var offset_ang := (float(i) - float(count - 1) * 0.5) * spread
+		var dir := base_dir.rotated(offset_ang)
+		_spawn_player_projectile(w.id, ppos + dir * 6.0, dir * spd, dmg, pierce, rng / maxf(40.0, spd), homing, false)
+
+
+func _fire_photon_shotgun(w: WeaponInstance) -> void:
+	var ppos := player.global_position
+	var rng := w.get_range(player.area)
+	var pellets := maxi(5, w.get_projectile_count() + 3)
+	var dmg := w.get_damage(player.might) * 0.65
+	var spd := maxf(240.0, w.get_speed()) * (1.0 + float(passives.get("arcane_lens", 0)) * 0.12)
+	var pierce := w.get_pierce()
+
+	var target_id := sim_bridge.query_nearest_enemy(ppos.x, ppos.y, rng)
+	var base_dir := player.facing_dir.normalized()
+	if base_dir.length_squared() < 0.001:
+		base_dir = Vector2.RIGHT
+	if target_id != -1 and enemy_manager.has_enemy(target_id):
+		var to_t := enemy_manager.get_enemy_pos(target_id) - ppos
+		if to_t.length_squared() > 0.001:
+			base_dir = to_t.normalized()
+
+	AudioManager.play_sfx("explosion")
+	if player.has_method("trigger_screen_shake"):
+		player.trigger_screen_shake(0.22, 0.04)
+	var cone := 0.52
+	var step := cone / float(maxi(1, pellets - 1))
+	for i in range(pellets):
+		var offset_ang := -cone * 0.5 + float(i) * step + randf_range(-0.04, 0.04)
+		var dir := base_dir.rotated(offset_ang)
+		var pellet_spd := spd * randf_range(0.90, 1.10)
+		_spawn_player_projectile(w.id, ppos + dir * 4.0, dir * pellet_spd, dmg, pierce, (rng * 0.78) / maxf(40.0, pellet_spd), 0.0, true)
 
 
 func _spawn_player_projectile(weapon_id: String, pos: Vector2, vel: Vector2, dmg: float, pierce: int, lifetime: float, homing: float, is_split: bool) -> void:
@@ -375,6 +442,8 @@ func _step_projectiles(delta: float) -> void:
 		var pid := int(positions[i * 3])
 		if _proj_meta.has(pid):
 			var sp: Sprite2D = _proj_meta[pid]["sprite"]
+			if not is_instance_valid(sp):
+				continue
 			var new_pos := Vector2(positions[i * 3 + 1], positions[i * 3 + 2])
 			var diff := new_pos - sp.position
 			if diff.length_squared() > 0.01:
@@ -389,6 +458,8 @@ func _step_projectiles(delta: float) -> void:
 			continue
 		var meta: Dictionary = _proj_meta[pid]
 		var sp: Sprite2D = meta["sprite"]
+		if not is_instance_valid(sp):
+			continue
 		enemy_manager.damage_enemy(eid, float(meta["damage"]), player.crit_chance, sp.position, 20.0)
 
 		# Starfall Barrage splits into 2 mini-bolts on impact
@@ -402,7 +473,8 @@ func _step_projectiles(delta: float) -> void:
 	for pid in expired:
 		if _proj_meta.has(int(pid)):
 			var sp: Sprite2D = _proj_meta[int(pid)]["sprite"]
-			sp.queue_free()
+			if is_instance_valid(sp):
+				sp.queue_free()
 			_proj_meta.erase(int(pid))
 
 
@@ -495,7 +567,9 @@ func _fire_frost_nova(w: WeaponInstance) -> void:
 func _summon_turret(w: WeaponInstance) -> void:
 	if _turrets.size() >= 3:
 		var oldest: Dictionary = _turrets.pop_front()
-		(oldest["sprite"] as Sprite2D).queue_free()
+		var oldest_sp: Sprite2D = oldest["sprite"]
+		if is_instance_valid(oldest_sp):
+			oldest_sp.queue_free()
 	var sp := Sprite2D.new()
 	sp.texture = _proj_textures.get("void_turret")
 	sp.position = player.global_position
@@ -525,6 +599,8 @@ func _step_orbitals(delta: float) -> void:
 			add_child(sp)
 			sprites.append(sp)
 
+		if sprites.is_empty():
+			continue
 		orb["angle"] = float(orb["angle"]) + w.get_speed() * delta
 		var rad := w.get_range(player.area)
 		var dmg := w.get_damage(player.might)
@@ -553,7 +629,8 @@ func _clear_orbital(weapon_id: String) -> void:
 	if not _orbitals.has(weapon_id):
 		return
 	for sp in _orbitals[weapon_id]["sprites"]:
-		(sp as Sprite2D).queue_free()
+		if is_instance_valid(sp):
+			(sp as Sprite2D).queue_free()
 	_orbitals.erase(weapon_id)
 
 
@@ -585,7 +662,9 @@ func _step_turrets(delta: float) -> void:
 		var t: Dictionary = _turrets[i]
 		t["life"] = float(t["life"]) - delta
 		if float(t["life"]) <= 0.0:
-			(t["sprite"] as Sprite2D).queue_free()
+			var tsp: Sprite2D = t["sprite"]
+			if is_instance_valid(tsp):
+				tsp.queue_free()
 			_turrets.remove_at(i)
 			i -= 1
 			continue
@@ -655,21 +734,30 @@ func spawn_damage_number(pos: Vector2, amount: float, is_crit: bool) -> void:
 	var settings: Dictionary = SaveManager.data.get("settings", {})
 	if not bool(settings.get("damage_numbers", true)):
 		return
+	var target_item: Dictionary = {}
+	var oldest_life := INF
 	for item in _dmg_labels:
 		if not bool(item["active"]):
-			item["active"] = true
-			item["life"] = 0.48
-			item["vel"] = Vector2(randf_range(-10.0, 10.0), -26.0)
-			var lbl: Label = item["label"]
-			lbl.text = "%d%s" % [int(round(amount)), "!" if is_crit else ""]
-			lbl.modulate = Color(0.957, 0.769, 0.188) if is_crit else Color(0.945, 0.925, 0.973)
-			lbl.position = pos + Vector2(-8, -14)
-			lbl.scale = Vector2(1.45, 1.45) if is_crit else Vector2.ONE
-			lbl.visible = true
-			if is_crit:
-				var ctw := lbl.create_tween()
-				ctw.tween_property(lbl, "scale", Vector2(1.05, 1.05), 0.16).set_ease(Tween.EASE_OUT)
-			return
+			target_item = item
+			break
+		if float(item["life"]) < oldest_life:
+			oldest_life = float(item["life"])
+			target_item = item
+	if target_item.is_empty():
+		return
+	target_item["active"] = true
+	target_item["life"] = 0.48
+	target_item["vel"] = Vector2(randf_range(-10.0, 10.0), -26.0)
+	var lbl: Label = target_item["label"]
+	var display_amt := maxi(1, int(round(amount))) if amount > 0.0 else 0
+	lbl.text = "%d%s" % [display_amt, "!" if is_crit else ""]
+	lbl.modulate = Color(0.957, 0.769, 0.188) if is_crit else Color(0.945, 0.925, 0.973)
+	lbl.position = pos + Vector2(-8, -14)
+	lbl.scale = Vector2(1.45, 1.45) if is_crit else Vector2.ONE
+	lbl.visible = true
+	if is_crit:
+		var ctw := lbl.create_tween()
+		ctw.tween_property(lbl, "scale", Vector2(1.05, 1.05), 0.16).set_ease(Tween.EASE_OUT)
 
 
 func _step_damage_labels(delta: float) -> void:
