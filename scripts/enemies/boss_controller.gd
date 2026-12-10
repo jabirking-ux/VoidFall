@@ -377,13 +377,18 @@ func _step_telegraph(delta: float) -> void:
 			AudioManager.play_sfx("boss_spawn")
 			_attack_timer = 2.5
 		"lag_spike":
-			GameState.trigger_hitstop(0.035)
 			var proj_svg := _get_boss_proj_svg()
 			for i in range(8):
 				var dir := Vector2.from_angle((TAU / 8.0) * float(i))
 				enemy_manager.spawn_enemy_projectile(position, dir * 200.0, damage * 0.80, proj_svg)
-			player.trigger_screen_shake(6.5)
+			player.trigger_screen_shake(8.0)
 			AudioManager.play_sfx("explosion")
+			if DisplayServer.get_name() != "headless":
+				for _s in range(3):
+					Engine.time_scale = 0.02
+					await get_tree().create_timer(0.065, true, false, true).timeout
+					Engine.time_scale = 1.0
+					await get_tree().create_timer(0.08, true, false, true).timeout
 			_attack_timer = 1.4
 		"corrupt_blink":
 			var proj_svg := _get_boss_proj_svg()
