@@ -99,15 +99,12 @@ func _migrate_and_validate(raw: Dictionary) -> Dictionary:
 func write_save() -> void:
 	# Write backup of existing valid save before overwriting
 	if FileAccess.file_exists(SAVE_PATH):
-		var old_f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-		if old_f != null:
-			var old_txt := old_f.get_as_text()
-			old_f.close()
-			if JSON.parse_string(old_txt) is Dictionary:
-				var bak := FileAccess.open(BACKUP_PATH, FileAccess.WRITE)
-				if bak != null:
-					bak.store_string(old_txt)
-					bak.close()
+		var old_data := _try_read_save(SAVE_PATH)
+		if not old_data.is_empty():
+			var bak := FileAccess.open_encrypted_with_pass(BACKUP_PATH, FileAccess.WRITE, SAVE_KEY)
+			if bak != null:
+				bak.store_string(JSON.stringify(old_data, "\t"))
+				bak.close()
 
 	var f := FileAccess.open_encrypted_with_pass(SAVE_PATH, FileAccess.WRITE, SAVE_KEY)
 	if f == null:
