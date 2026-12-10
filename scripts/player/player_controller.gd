@@ -152,10 +152,11 @@ func _physics_process(delta: float) -> void:
 
 func _update_timers(delta: float) -> void:
 	_regen_timer += delta
-	if _regen_timer >= 5.0:
-		_regen_timer -= 5.0
+	var regen_interval := 1.0 if GameState.is_hacker_fight else 5.0
+	if _regen_timer >= regen_interval:
+		_regen_timer -= regen_interval
 		if current_hp > 0.0 and current_hp < max_hp:
-			heal(0.5)
+			heal(1.0 if GameState.is_hacker_fight else 0.5)
 	if _invuln_timer > 0.0:
 		_invuln_timer = maxf(0.0, _invuln_timer - delta)
 	if _ward_timer > 0.0:
