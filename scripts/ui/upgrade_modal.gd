@@ -61,7 +61,8 @@ func _create_card_button(opt: Dictionary, index: int) -> Button:
 
 	var btn := Button.new()
 	btn.custom_minimum_size = Vector2(132, 162)
-	btn.add_theme_stylebox_override("normal", UITheme.make_panel_style(bg_col, border_col, 1, 6, 6))
+	btn.add_theme_stylebox_override("normal", UITheme.make_glass_style(Color(bg_col.r, bg_col.g, bg_col.b, 0.68), border_col, 6))
+	UITheme.apply_liquid_glass(btn, Color(bg_col.r, bg_col.g, bg_col.b, 0.68), border_col, 6)
 	btn.add_theme_stylebox_override("hover", UITheme.make_panel_style(hover_bg, border_col, 2, 6, 6))
 	btn.add_theme_stylebox_override("focus", UITheme.make_panel_style(hover_bg, UITheme.color("gold_bright", Color("#f4c430")), 2, 6, 6))
 	btn.pressed.connect(_on_card_pressed.bind(index))
