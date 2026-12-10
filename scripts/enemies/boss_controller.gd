@@ -78,9 +78,18 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 	GameState.boss_hp_changed.emit(hp, max_hp)
 
 
+var _hacker_regen_timer: float = 2.0
+
+
 func _physics_process(delta: float) -> void:
 	if is_dead or not GameState.is_run_active or player == null:
 		return
+	if boss_id == "h4ck3r" and hp > 0.0 and hp < max_hp:
+		_hacker_regen_timer -= delta
+		if _hacker_regen_timer <= 0.0:
+			_hacker_regen_timer = 2.0
+			hp = minf(max_hp, hp + 0.5)
+			GameState.boss_hp_changed.emit(hp, max_hp)
 
 	_update_visuals(delta)
 
