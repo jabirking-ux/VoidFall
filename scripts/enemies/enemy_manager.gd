@@ -93,7 +93,11 @@ func _physics_process(delta: float) -> void:
 	if GameState.secret_boss_id != "":
 		var sb_id := GameState.secret_boss_id
 		GameState.secret_boss_id = ""
-		spawn_boss(sb_id, 1.0)
+		GameState.is_hacker_fight = (sb_id == "h4ck3r")
+		get_tree().create_timer(0.25).timeout.connect(func() -> void:
+			if GameState.is_run_active:
+				spawn_boss(sb_id, 1.0)
+		)
 
 	_step_wave_director(delta)
 	_step_sim_enemies(delta)

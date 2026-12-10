@@ -18,6 +18,7 @@ var selected_stage_id: String = "forgotten_forest"
 var is_run_active: bool = false
 var simulation_no_autospawn: bool = false
 var secret_boss_id: String = ""
+var is_hacker_fight: bool = false
 var dev_unlocked: bool = false
 var run_elapsed: float = 0.0
 var run_kills: int = 0

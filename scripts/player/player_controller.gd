@@ -111,6 +111,8 @@ func recalculate_stats(reset_hp: bool = false) -> void:
 	var iron_lvl := int(_passives.get("iron_core", 0))
 	base_hp += float(iron_lvl) * 12.0
 	max_hp = maxf(10.0, base_hp)
+	if GameState.is_hacker_fight:
+		max_hp *= 2.0
 
 	if reset_hp:
 		current_hp = max_hp
