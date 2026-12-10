@@ -87,17 +87,24 @@ func _preload_enemy_textures() -> void:
 		_textures_cache[eid] = arr
 
 
+var _secret_spawn_delay: float = -1.0
+var _pending_secret_boss: String = ""
+
+
 func _physics_process(delta: float) -> void:
 	if not GameState.is_run_active or sim_bridge == null or player == null:
 		return
 	if GameState.secret_boss_id != "":
-		var sb_id := GameState.secret_boss_id
+		_pending_secret_boss = GameState.secret_boss_id
 		GameState.secret_boss_id = ""
-		GameState.is_hacker_fight = (sb_id == "h4ck3r")
-		get_tree().create_timer(0.25).timeout.connect(func() -> void:
-			if GameState.is_run_active:
-				spawn_boss(sb_id, 1.0)
-		)
+		GameState.is_hacker_fight = (_pending_secret_boss == "h4ck3r")
+		_secret_spawn_delay = 0.25
+	if _secret_spawn_delay > 0.0:
+		_secret_spawn_delay -= delta
+		if _secret_spawn_delay <= 0.0 and _pending_secret_boss != "":
+			var sb := _pending_secret_boss
+			_pending_secret_boss = ""
+			spawn_boss(sb, 1.0)
 
 	_step_wave_director(delta)
 	_step_sim_enemies(delta)
