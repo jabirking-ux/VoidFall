@@ -384,11 +384,15 @@ func _step_telegraph(delta: float) -> void:
 			player.trigger_screen_shake(8.0)
 			AudioManager.play_sfx("explosion")
 			if DisplayServer.get_name() != "headless":
-				for _s in range(3):
-					Engine.time_scale = 0.02
-					await get_tree().create_timer(0.065, true, false, true).timeout
+				for _s in range(8):
+					if sprite:
+						sprite.modulate = Color(0.2, 1.0, 0.9, 1.0) if _s % 2 == 0 else Color(1.0, 0.15, 0.55, 1.0)
+					Engine.time_scale = 0.05
+					await get_tree().create_timer(0.10, true, false, true).timeout
 					Engine.time_scale = 1.0
-					await get_tree().create_timer(0.08, true, false, true).timeout
+					await get_tree().create_timer(0.15, true, false, true).timeout
+				if sprite:
+					sprite.modulate = Color.WHITE
 			_attack_timer = 1.4
 		"corrupt_blink":
 			var proj_svg := _get_boss_proj_svg()

@@ -336,7 +336,7 @@
       "name": "H4ck3r",
       "archetype": "secret_boss",
       "ai_type": 7,
-      "hp": 9500.0,
+      "hp": 19000.0,
       "speed": 82.0,
       "damage": 58.0,
       "armor": 8.0,
