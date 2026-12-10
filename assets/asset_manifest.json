@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "total_assets": 301,
+  "total_assets": 303,
   "categories": [
     "bosses",
     "characters",
@@ -483,6 +483,20 @@
         "legs",
         "shadow",
         "torso"
+      ]
+    },
+    {
+      "id": "h4ck3r_idle_0",
+      "path": "assets/svg/bosses/h4ck3r_idle_0.svg",
+      "category": "bosses",
+      "width": 48,
+      "height": 48,
+      "view_box": "0 0 48 48",
+      "groups": [
+        "cloak",
+        "glitch_aura",
+        "hood_visor",
+        "shadow"
       ]
     },
     {
@@ -4047,6 +4061,15 @@
         "outline",
         "shadow"
       ]
+    },
+    {
+      "id": "glitch_bolt",
+      "path": "assets/svg/projectiles/glitch_bolt.svg",
+      "category": "projectiles",
+      "width": 16,
+      "height": 16,
+      "view_box": "0 0 16 16",
+      "groups": []
     },
     {
       "id": "medieval_arrow",

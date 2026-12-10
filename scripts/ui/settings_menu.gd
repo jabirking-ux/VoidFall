@@ -93,6 +93,50 @@ func _on_toggle_changed(_pressed: bool) -> void:
 	_save_settings()
 
 
+var _sound_test_input: LineEdit = null
+var _sound_test_status: Label = null
+
+
+func _setup_sound_test(parent: Control) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var lbl := Label.new()
+	lbl.text = "Sound Test:"
+	row.add_child(lbl)
+	_sound_test_input = LineEdit.new()
+	_sound_test_input.placeholder_text = "Code..."
+	_sound_test_input.custom_minimum_size = Vector2(90, 0)
+	row.add_child(_sound_test_input)
+	var btn := Button.new()
+	btn.text = "Play"
+	btn.pressed.connect(_on_sound_test_play)
+	row.add_child(btn)
+	_sound_test_status = Label.new()
+	_sound_test_status.text = ""
+	row.add_child(_sound_test_status)
+	parent.add_child(row)
+
+
+func _on_sound_test_play() -> void:
+	if _sound_test_input == null:
+		return
+	var code := _sound_test_input.text.strip_edges()
+	if code == "11 11":
+		var cleared: Array = SaveManager.data.get("cleared_stages", [])
+		if not cleared.has("the_kingdom"):
+			if _sound_test_status:
+				_sound_test_status.text = "Beat The Kingdom first!"
+			return
+		GameState.simulation_no_autospawn = true
+		GameState.secret_boss_id = "h4ck3r"
+		GameState.start_new_run(GameState.selected_character_id, "the_kingdom")
+		SceneRouter.go_to("res://scenes/main/arena_run.tscn")
+	else:
+		AudioManager.play_sfx("ui_click")
+		if _sound_test_status:
+			_sound_test_status.text = "OK"
+
+
 func _on_back_pressed() -> void:
 	UITheme.play_click()
 	_save_settings()

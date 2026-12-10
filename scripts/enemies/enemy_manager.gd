@@ -90,6 +90,10 @@ func _preload_enemy_textures() -> void:
 func _physics_process(delta: float) -> void:
 	if not GameState.is_run_active or sim_bridge == null or player == null:
 		return
+	if GameState.secret_boss_id != "":
+		var sb_id := GameState.secret_boss_id
+		GameState.secret_boss_id = ""
+		spawn_boss(sb_id, 1.0)
 
 	_step_wave_director(delta)
 	_step_sim_enemies(delta)
@@ -102,7 +106,7 @@ var _chest_timer: float = randf_range(60.0, 180.0)
 
 func _is_royal_duel_active() -> bool:
 	for b in _bosses_by_id.values():
-		if not b.is_dead and b.boss_id in ["the_prince", "the_king"]:
+		if not b.is_dead and b.boss_id in ["the_prince", "the_king", "h4ck3r"]:
 			return true
 	return false
 
@@ -324,7 +328,7 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 		)
 		return
 
-	if boss_id == "archon_of_ashes" or boss_id == "the_king":
+	if boss_id == "archon_of_ashes" or boss_id == "the_king" or boss_id == "h4ck3r":
 		var extra := {}
 		if weapon_manager and weapon_manager.has_method("get_summary_data"):
 			extra = weapon_manager.get_summary_data()

@@ -330,6 +330,19 @@
       "radius": 9.0,
       "xp_value": 10,
       "sprite": "res://assets/svg/enemies/mini_prince"
+    },
+    {
+      "id": "h4ck3r",
+      "name": "H4ck3r",
+      "archetype": "secret_boss",
+      "ai_type": 7,
+      "hp": 9500.0,
+      "speed": 82.0,
+      "damage": 58.0,
+      "armor": 8.0,
+      "radius": 22.0,
+      "xp_value": 500,
+      "sprite": "res://assets/svg/bosses/h4ck3r"
     }
   ]
 }

@@ -161,6 +161,8 @@ func _start_next_telegraph() -> void:
 			patterns = ["block", "charge", "royal_attack"]
 		"the_king":
 			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
+		"h4ck3r":
+			patterns = ["glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -231,6 +233,30 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.75,
 				"target_pos": position,
 				"radius": 42.0
+			}
+		"glitch_teleport":
+			_active_telegraph = {
+				"type": "glitch_teleport",
+				"timer": 0.40,
+				"max_timer": 0.40,
+				"target_pos": player.global_position + Vector2.from_angle(randf() * TAU) * 85.0,
+				"radius": 28.0
+			}
+		"hack_barrage":
+			_active_telegraph = {
+				"type": "hack_barrage",
+				"timer": 0.50,
+				"max_timer": 0.50,
+				"target_pos": position,
+				"radius": 46.0
+			}
+		"summon_all_kind":
+			_active_telegraph = {
+				"type": "summon_all_kind",
+				"timer": 0.65,
+				"max_timer": 0.65,
+				"target_pos": position,
+				"radius": 46.0
 			}
 	queue_redraw()
 
@@ -313,6 +339,27 @@ func _step_telegraph(delta: float) -> void:
 			_summon_boss_troops(2)
 			AudioManager.play_sfx("boss_spawn")
 			_attack_timer = 2.8 if phase == 1 else 2.2
+		"glitch_teleport":
+			position = saved["target_pos"]
+			_clamp_pos()
+			player.trigger_screen_shake(4.5)
+			AudioManager.play_sfx("dash")
+			_attack_timer = 0.75
+		"hack_barrage":
+			var aim := (player.global_position - position).normalized()
+			var proj_svg := _get_boss_proj_svg()
+			for i in range(12):
+				var dir := aim.rotated((TAU / 12.0) * float(i))
+				enemy_manager.spawn_enemy_projectile(position, dir * 185.0, damage * 0.75, proj_svg)
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 1.65
+		"summon_all_kind":
+			if enemy_manager:
+				for eid in ["mini_prince", "castle_archer", "dread_knight", "void_mite"]:
+					var offset := Vector2.from_angle(randf() * TAU) * 42.0
+					enemy_manager.spawn_enemy(eid, position + offset, 1.0, 1.0)
+			AudioManager.play_sfx("boss_spawn")
+			_attack_timer = 2.5
 
 
 func _execute_slam_impact() -> void:
@@ -442,6 +489,8 @@ func _get_boss_proj_svg() -> String:
 			return "res://assets/svg/projectiles/boss_blood_scythe.svg"
 		"the_prince", "the_king":
 			return "res://assets/svg/projectiles/royal_lance.svg"
+		"h4ck3r":
+			return "res://assets/svg/projectiles/glitch_bolt.svg"
 		_:
 			return "res://assets/svg/projectiles/boss_ember_proj.svg"
 
