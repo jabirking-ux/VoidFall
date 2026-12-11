@@ -195,7 +195,7 @@ func _handle_movement(delta: float) -> void:
 
 	if _dash_timer > 0.0:
 		_dash_timer = maxf(0.0, _dash_timer - delta)
-		velocity = _dash_dir * move_speed * 3.4
+		velocity = _dash_dir * move_speed * 3.95
 		_dash_wake_timer -= delta
 		if _dash_wake_timer <= 0.0:
 			_dash_wake_timer = 0.06
@@ -219,6 +219,8 @@ func _activate_ability() -> void:
 	if ability_id == "aegis_slam":
 		var steps := floorf(GameState.run_elapsed / 30.0)
 		ability_cd_remaining = maxf(3.5, ability_cd_total * pow(0.94, steps) * cooldown_mult)
+	elif ability_id == "phase_dash":
+		ability_cd_remaining = ability_cd_total * 0.78 * cooldown_mult
 	else:
 		ability_cd_remaining = ability_cd_total * cooldown_mult
 	GameState.ability_cooldown_changed.emit(ability_cd_remaining, ability_cd_total * cooldown_mult)
@@ -227,8 +229,8 @@ func _activate_ability() -> void:
 	match ability_id:
 		"phase_dash":
 			_dash_dir = facing_dir if facing_dir.length_squared() > 0.01 else Vector2.RIGHT
-			_dash_timer = 0.22
-			_invuln_timer = maxf(_invuln_timer, 0.28)
+			_dash_timer = 0.27
+			_invuln_timer = maxf(_invuln_timer, 0.32)
 			_dash_wake_timer = 0.0
 			AudioManager.play_sfx("dash")
 			ability_triggered.emit("phase_dash", global_position, 24.0 * area, 18.0 * might)

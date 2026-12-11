@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		_hacker_regen_timer -= delta
 		if _hacker_regen_timer <= 0.0:
 			_hacker_regen_timer = 2.0
-			var regen_amt := 3.0 if phase >= 3 else (1.5 if phase >= 2 else 0.5)
+			var regen_amt := 4.0 if phase >= 3 else (1.5 if phase >= 2 else 0.5)
 			hp = minf(max_hp, hp + regen_amt)
 			GameState.boss_hp_changed.emit(hp, max_hp)
 	if boss_id == "h4ck3r":
@@ -584,16 +584,16 @@ func _step_telegraph(delta: float) -> void:
 		"kernel_panic":
 			GameState.boss_defeated.emit("H4CK3R: [KERNEL_PANIC] > 0xDEAD_BEEF // DODGE_THIS")
 			var proj_svg := _get_boss_proj_svg()
-			for i in range(24):
-				var dir := Vector2.from_angle((TAU / 24.0) * float(i))
-				enemy_manager.spawn_enemy_projectile(position, dir * 220.0, damage * 0.72, proj_svg)
+			for i in range(32):
+				var dir := Vector2.from_angle((TAU / 32.0) * float(i))
+				enemy_manager.spawn_enemy_projectile(position, dir * 250.0, damage * 0.85, proj_svg)
 			var aim := (player.global_position - position).normalized()
 			_dash_timer = 0.18
 			_dash_vel = aim * 480.0
 			if is_instance_valid(player):
 				player.trigger_screen_shake(12.0)
 			AudioManager.play_sfx("explosion")
-			_attack_timer = 0.85
+			_attack_timer = 0.70
 		"corrupt_blink":
 			var proj_svg := _get_boss_proj_svg()
 			for _b in range(3):
@@ -661,7 +661,7 @@ func _trigger_phase_3_max_hax() -> void:
 		if is_instance_valid(player):
 			player.heal(player.max_hp)
 	speed *= 1.05
-	damage *= 1.25
+	damage *= 1.45
 	GameState.boss_hp_changed.emit(hp, max_hp)
 	GameState.boss_defeated.emit("H4CK3R: [KERNEL_PANIC // PHASE 3] > ALL_HAX_OVERCLOCKED()")
 	AudioManager.play_sfx("boss_spawn")
