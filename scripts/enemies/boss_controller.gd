@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 		_hacker_regen_timer -= delta
 		if _hacker_regen_timer <= 0.0:
 			_hacker_regen_timer = 2.0
-			var regen_amt := 1.5 if phase >= 2 else 0.5
+			var regen_amt := 3.0 if phase >= 3 else (1.5 if phase >= 2 else 0.5)
 			hp = minf(max_hp, hp + regen_amt)
 			GameState.boss_hp_changed.emit(hp, max_hp)
 	if boss_id == "h4ck3r":
@@ -142,7 +142,8 @@ func _physics_process(delta: float) -> void:
 				var side := 1.0 if randf() < 0.5 else -1.0
 				_dash_timer = 0.16
 				_dash_vel = perp * side * 340.0
-		position += move_dir * speed * (1.18 if phase == 2 else 1.0) * delta
+		var p_mult := 1.32 if phase >= 3 else (1.18 if phase == 2 else 1.0)
+		position += move_dir * speed * p_mult * delta
 		_clamp_pos()
 		if sprite:
 			sprite.flip_h = move_dir.x < 0.0
@@ -178,7 +179,10 @@ func _start_next_telegraph() -> void:
 		"the_king":
 			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
 		"h4ck3r":
-			patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
+			if phase >= 3:
+				patterns = ["kernel_panic", "alt_f4_fakeout", "firewall_breach", "corrupt_blink", "glitch_teleport", "reverse_controls", "lag_spike", "spawn_ban_gems", "hack_barrage", "summon_all_kind"]
+			else:
+				patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -337,6 +341,14 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.45,
 				"target_pos": position,
 				"radius": 44.0
+			}
+		"kernel_panic":
+			_active_telegraph = {
+				"type": "kernel_panic",
+				"timer": 0.42,
+				"max_timer": 0.42,
+				"target_pos": position,
+				"radius": 72.0
 			}
 		"corrupt_blink":
 			_active_telegraph = {
@@ -569,6 +581,19 @@ func _step_telegraph(delta: float) -> void:
 					GameState.boss_defeated.emit("H4CK3R: [TRAP_DROP] > spawning_ban_gems()")
 			AudioManager.play_sfx("boss_warn")
 			_attack_timer = 1.30
+		"kernel_panic":
+			GameState.boss_defeated.emit("H4CK3R: [KERNEL_PANIC] > 0xDEAD_BEEF // DODGE_THIS")
+			var proj_svg := _get_boss_proj_svg()
+			for i in range(24):
+				var dir := Vector2.from_angle((TAU / 24.0) * float(i))
+				enemy_manager.spawn_enemy_projectile(position, dir * 220.0, damage * 0.72, proj_svg)
+			var aim := (player.global_position - position).normalized()
+			_dash_timer = 0.18
+			_dash_vel = aim * 480.0
+			if is_instance_valid(player):
+				player.trigger_screen_shake(12.0)
+			AudioManager.play_sfx("explosion")
+			_attack_timer = 0.85
 		"corrupt_blink":
 			var proj_svg := _get_boss_proj_svg()
 			for _b in range(3):
@@ -610,6 +635,8 @@ func take_damage(amount: float) -> void:
 
 	if phase == 1 and hp > 0.0 and hp <= max_hp * 0.5:
 		_trigger_phase_2_evolution()
+	if boss_id == "h4ck3r" and phase == 2 and hp > 0.0 and hp <= max_hp * 0.25:
+		_trigger_phase_3_max_hax()
 
 	if hp <= 0.0:
 		is_dead = true
@@ -624,6 +651,22 @@ func take_damage(amount: float) -> void:
 		var tw := create_tween()
 		tw.tween_property(self, "modulate:a", 0.0, 0.35)
 		tw.tween_callback(queue_free)
+
+
+func _trigger_phase_3_max_hax() -> void:
+	phase = 3
+	speed *= 1.25
+	damage *= 1.25
+	GameState.boss_hp_changed.emit(hp, max_hp)
+	GameState.boss_defeated.emit("H4CK3R: [KERNEL_PANIC // PHASE 3] > ALL_HAX_OVERCLOCKED()")
+	AudioManager.play_sfx("boss_spawn")
+	if player and player.has_method("trigger_screen_shake"):
+		player.trigger_screen_shake(14.0, 0.35)
+	if sprite:
+		var tw := create_tween()
+		tw.tween_property(sprite, "scale", Vector2(1.45, 1.45), 0.16)
+		tw.tween_property(sprite, "scale", Vector2(1.24, 1.24), 0.20)
+		sprite.modulate = Color(1.0, 0.25, 0.35, 1.0)
 
 
 func _trigger_phase_2_evolution() -> void:
@@ -913,7 +956,7 @@ func _update_visuals(delta: float) -> void:
 	if _hit_flash_timer > 0.0:
 		_hit_flash_timer = maxf(0.0, _hit_flash_timer - delta)
 		if _hit_flash_timer <= 0.0 and sprite:
-			sprite.modulate = Color(1.0, 0.65, 0.65, 1.0) if phase == 2 else Color.WHITE
+			sprite.modulate = Color(1.0, 0.25, 0.35, 1.0) if phase >= 3 else (Color(1.0, 0.65, 0.65, 1.0) if phase == 2 else Color.WHITE)
 
 	if sprite and _textures.size() > 1:
 		_anim_timer += delta
