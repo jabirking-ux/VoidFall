@@ -40,6 +40,13 @@ func _load_textures() -> void:
 	for k in defs.keys():
 		var path: String = defs[k][0]
 		var col: Color = defs[k][1]
+		if k == "ban_gem" and FileAccess.file_exists(path):
+			var bytes := FileAccess.get_file_as_bytes(path)
+			if not bytes.is_empty():
+				var img := Image.new()
+				if img.load_svg_from_buffer(bytes, 1.0) == OK:
+					_textures[k] = ImageTexture.create_from_image(img)
+					continue
 		_textures[k] = SimBridge.load_texture_or_fallback(path, Vector2i(10, 10), col)
 
 

@@ -91,7 +91,8 @@ func _physics_process(delta: float) -> void:
 		_hacker_regen_timer -= delta
 		if _hacker_regen_timer <= 0.0:
 			_hacker_regen_timer = 2.0
-			hp = minf(max_hp, hp + 0.5)
+			var regen_amt := 1.5 if phase >= 2 else 0.5
+			hp = minf(max_hp, hp + regen_amt)
 			GameState.boss_hp_changed.emit(hp, max_hp)
 	if boss_id == "h4ck3r":
 		_step_allies(delta)
