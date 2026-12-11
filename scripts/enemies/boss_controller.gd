@@ -655,6 +655,11 @@ func take_damage(amount: float) -> void:
 
 func _trigger_phase_3_max_hax() -> void:
 	phase = 3
+	if _ally_king != null and is_instance_valid(_ally_king):
+		_ban_target(_ally_king, "H4CK3R: [BAN HAMMER] > /ban The_King")
+		_ally_king = null
+		if is_instance_valid(player):
+			player.heal(player.max_hp)
 	speed *= 1.25
 	damage *= 1.25
 	GameState.boss_hp_changed.emit(hp, max_hp)
@@ -893,16 +898,6 @@ func _trigger_ban_hammer_sequence() -> void:
 		_ally_king.z_index = 4
 		get_parent().add_child(_ally_king)
 		GameState.boss_defeated.emit("THE KING: You dare ban my son?! Face the Crown!")
-		if not is_inside_tree() or get_tree() == null:
-			return
-		get_tree().create_timer(3.2).timeout.connect(func() -> void:
-			if is_dead or not GameState.is_run_active:
-				return
-			_ban_target(_ally_king, "H4CK3R: [BAN HAMMER] > /ban The_King")
-			_ally_king = null
-			if is_instance_valid(player):
-				player.heal(player.max_hp)
-		)
 	)
 
 
