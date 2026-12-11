@@ -142,7 +142,7 @@ func _physics_process(delta: float) -> void:
 				var side := 1.0 if randf() < 0.5 else -1.0
 				_dash_timer = 0.16
 				_dash_vel = perp * side * 340.0
-		var p_mult := 1.32 if phase >= 3 else (1.18 if phase == 2 else 1.0)
+		var p_mult := 1.15 if phase >= 3 else (1.18 if phase == 2 else 1.0)
 		position += move_dir * speed * p_mult * delta
 		_clamp_pos()
 		if sprite:
@@ -660,7 +660,7 @@ func _trigger_phase_3_max_hax() -> void:
 		_ally_king = null
 		if is_instance_valid(player):
 			player.heal(player.max_hp)
-	speed *= 1.25
+	speed *= 1.05
 	damage *= 1.25
 	GameState.boss_hp_changed.emit(hp, max_hp)
 	GameState.boss_defeated.emit("H4CK3R: [KERNEL_PANIC // PHASE 3] > ALL_HAX_OVERCLOCKED()")
