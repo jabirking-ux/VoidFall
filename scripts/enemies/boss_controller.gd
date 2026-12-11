@@ -177,7 +177,7 @@ func _start_next_telegraph() -> void:
 		"the_king":
 			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
 		"h4ck3r":
-			patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
+			patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -328,6 +328,14 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.55,
 				"target_pos": position,
 				"radius": 60.0
+			}
+		"spawn_ban_gems":
+			_active_telegraph = {
+				"type": "spawn_ban_gems",
+				"timer": 0.45,
+				"max_timer": 0.45,
+				"target_pos": position,
+				"radius": 44.0
 			}
 		"corrupt_blink":
 			_active_telegraph = {
@@ -544,6 +552,22 @@ func _step_telegraph(delta: float) -> void:
 				player.trigger_screen_shake(11.0)
 			AudioManager.play_sfx("explosion")
 			_attack_timer = 1.55
+		"spawn_ban_gems":
+			var pm: PickupManager = enemy_manager.pickup_manager if enemy_manager else null
+			if pm:
+				var active_gems := pm.count_active_pickups("ban_gem")
+				var target_total := randi_range(3, 4)
+				var to_spawn := maxi(0, target_total - active_gems)
+				for _g in range(to_spawn):
+					var offset := Vector2.from_angle(randf() * TAU) * randf_range(70.0, 175.0)
+					var g_pos := player.global_position + offset
+					g_pos.x = clampf(g_pos.x, 40.0, ARENA_SIZE - 40.0)
+					g_pos.y = clampf(g_pos.y, 40.0, ARENA_SIZE - 40.0)
+					pm.spawn_pickup("ban_gem", g_pos, 1)
+				if to_spawn > 0:
+					GameState.boss_defeated.emit("H4CK3R: [TRAP_DROP] > spawning_ban_gems()")
+			AudioManager.play_sfx("boss_warn")
+			_attack_timer = 1.30
 		"corrupt_blink":
 			var proj_svg := _get_boss_proj_svg()
 			for _b in range(3):

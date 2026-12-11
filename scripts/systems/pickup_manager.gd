@@ -34,7 +34,8 @@ func _load_textures() -> void:
 		"health_orb": ["res://assets/svg/effects/health_orb.svg", Color(0.969, 0.145, 0.306)],
 		"full_heal_boost": ["res://assets/svg/pickups/full_heal_boost.svg", Color(1.0, 0.85, 0.25)],
 		"chest": ["res://assets/svg/pickups/treasure_chest.svg", Color(0.957, 0.769, 0.188)],
-		"void_shard": ["res://assets/svg/effects/void_shard.svg", Color(0.957, 0.769, 0.188)]
+		"void_shard": ["res://assets/svg/effects/void_shard.svg", Color(0.957, 0.769, 0.188)],
+		"ban_gem": ["res://assets/svg/pickups/ban_gem.svg", Color(0.075, 0.220, 0.620)]
 	}
 	for k in defs.keys():
 		var path: String = defs[k][0]
@@ -56,6 +57,14 @@ func spawn_pickup(pickup_type: String, pos: Vector2, value: int = 1) -> void:
 			sp.position = pos
 			sp.visible = true
 			return
+
+
+func count_active_pickups(pickup_type: String) -> int:
+	var count := 0
+	for item in _pool:
+		if bool(item["active"]) and str(item["type"]) == pickup_type:
+			count += 1
+	return count
 
 
 func magnetize_all() -> void:
@@ -128,6 +137,50 @@ func _collect(item: Dictionary) -> void:
 		"void_shard":
 			GameState.run_shards_earned += val
 			AudioManager.play_sfx("xp_pickup")
+		"ban_gem":
+			_trigger_player_ban_screen()
 		_:
 			GameState.add_xp(val)
 			AudioManager.play_sfx("xp_pickup")
+
+
+func _trigger_player_ban_screen() -> void:
+	GameState.boss_defeated.emit("H4CK3R: [BAN HAMMER] > /ban Player — REJOIN REQUIRED!")
+	AudioManager.play_sfx("player_hurt")
+	if player:
+		player.trigger_screen_shake(14.0)
+	GameState.is_run_active = false
+	var tree := get_tree()
+	if tree == null:
+		return
+	tree.paused = true
+
+	var layer := CanvasLayer.new()
+	layer.layer = 120
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	tree.root.add_child(layer)
+
+	var bg := TextureRect.new()
+	bg.texture = SimBridge.load_texture_or_fallback("res://assets/svg/ui/player_banned_screen.svg", Vector2i(1280, 720), Color(0.02, 0.03, 0.10))
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(bg)
+
+	var btn := Button.new()
+	btn.text = "REJOIN / RESTART"
+	btn.custom_minimum_size = Vector2(240, 52)
+	btn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	btn.offset_left = -120
+	btn.offset_right = 120
+	btn.offset_top = -110
+	btn.offset_bottom = -58
+	btn.process_mode = Node.PROCESS_MODE_ALWAYS
+	btn.pressed.connect(func() -> void:
+		layer.queue_free()
+		tree.paused = false
+		tree.reload_current_scene()
+	)
+	layer.add_child(btn)
+	btn.grab_focus()
