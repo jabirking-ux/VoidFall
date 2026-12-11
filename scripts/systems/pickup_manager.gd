@@ -149,7 +149,10 @@ func _trigger_player_ban_screen() -> void:
 	AudioManager.play_sfx("player_hurt")
 	if player:
 		player.trigger_screen_shake(14.0)
-	GameState.is_run_active = false
+	var extra := {}
+	if player and player.weapon_manager and player.weapon_manager.has_method("get_summary_data"):
+		extra = player.weapon_manager.get_summary_data()
+	GameState.finish_run(false, extra)
 	var tree := get_tree()
 	if tree == null:
 		return
@@ -160,8 +163,19 @@ func _trigger_player_ban_screen() -> void:
 	layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	tree.root.add_child(layer)
 
+	var tex: Texture2D = null
+	var svg_path := "res://assets/svg/ui/player_banned_screen.svg"
+	if FileAccess.file_exists(svg_path):
+		var bytes := FileAccess.get_file_as_bytes(svg_path)
+		if not bytes.is_empty():
+			var img := Image.new()
+			if img.load_svg_from_buffer(bytes, 1.0) == OK:
+				tex = ImageTexture.create_from_image(img)
+	if tex == null:
+		tex = SimBridge.load_texture_or_fallback(svg_path, Vector2i(1280, 720), Color(0.02, 0.03, 0.10))
+
 	var bg := TextureRect.new()
-	bg.texture = SimBridge.load_texture_or_fallback("res://assets/svg/ui/player_banned_screen.svg", Vector2i(1280, 720), Color(0.02, 0.03, 0.10))
+	bg.texture = tex
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
