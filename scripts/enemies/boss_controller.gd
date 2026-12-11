@@ -177,7 +177,7 @@ func _start_next_telegraph() -> void:
 		"the_king":
 			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
 		"h4ck3r":
-			patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
+			patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -312,6 +312,22 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.50,
 				"target_pos": player.global_position,
 				"radius": 52.0
+			}
+		"firewall_breach":
+			_active_telegraph = {
+				"type": "firewall_breach",
+				"timer": 0.42,
+				"max_timer": 0.42,
+				"target_pos": player.global_position,
+				"radius": 40.0
+			}
+		"alt_f4_fakeout":
+			_active_telegraph = {
+				"type": "alt_f4_fakeout",
+				"timer": 0.55,
+				"max_timer": 0.55,
+				"target_pos": position,
+				"radius": 60.0
 			}
 		"corrupt_blink":
 			_active_telegraph = {
@@ -508,6 +524,26 @@ func _step_telegraph(delta: float) -> void:
 				enemy_manager.spawn_enemy_projectile(spawn_p, inward * 65.0, damage * 0.65, proj_svg)
 			AudioManager.play_sfx("boss_spawn")
 			_attack_timer = 1.6
+		"firewall_breach":
+			GameState.boss_defeated.emit("H4CK3R: [FIREWALL_BREACH] > bypassing_defenses()")
+			var proj_svg := _get_boss_proj_svg()
+			var aim := (player.global_position - position).normalized()
+			for deg in [0.0, 90.0, 180.0, 270.0]:
+				enemy_manager.spawn_enemy_projectile(position, aim.rotated(deg_to_rad(deg)) * 240.0, damage * 0.70, proj_svg)
+			_dash_timer = 0.20
+			_dash_vel = aim * 460.0
+			AudioManager.play_sfx("dash")
+			_attack_timer = 1.25
+		"alt_f4_fakeout":
+			GameState.boss_defeated.emit("H4CK3R: [ALT+F4] > terminating_player_process...")
+			var proj_svg := _get_boss_proj_svg()
+			for i in range(14):
+				var dir := Vector2.from_angle((TAU / 14.0) * float(i))
+				enemy_manager.spawn_enemy_projectile(position, dir * 190.0, damage * 0.62, proj_svg)
+			if is_instance_valid(player):
+				player.trigger_screen_shake(11.0)
+			AudioManager.play_sfx("explosion")
+			_attack_timer = 1.55
 		"corrupt_blink":
 			var proj_svg := _get_boss_proj_svg()
 			for _b in range(3):
