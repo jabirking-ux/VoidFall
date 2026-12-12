@@ -49,6 +49,7 @@ func _ready() -> void:
 
 	if GameState.selected_stage_id == "endless_majin":
 		get_tree().set_auto_accept_quit(false)
+		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
 		GameState.is_hacker_fight = false
 		if player:
 			player.max_hp = 600.0
