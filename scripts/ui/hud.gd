@@ -158,6 +158,9 @@ func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
 func _on_boss_hp_changed(current: float, max_hp: float) -> void:
 	_boss_hp_bar.max_value = maxf(1.0, max_hp)
 	_boss_hp_tween = _tween_bar(_boss_hp_bar, clampf(current, 0.0, max_hp), 0.12, _boss_hp_tween)
+	if GameState.selected_stage_id == "endless_majin":
+		_boss_name_label.text = "MAJIN SONIC  [HP: ∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞]"
+		_boss_hp_bar.scale.x = randf_range(1.08, 1.38)
 
 
 func _on_boss_defeated(_boss_name: String) -> void:

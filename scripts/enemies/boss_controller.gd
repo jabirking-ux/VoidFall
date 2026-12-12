@@ -1539,7 +1539,10 @@ func _update_visuals(delta: float) -> void:
 	if _hit_flash_timer > 0.0:
 		_hit_flash_timer = maxf(0.0, _hit_flash_timer - delta)
 		if _hit_flash_timer <= 0.0 and sprite:
-			sprite.modulate = Color(1.0, 0.25, 0.35, 1.0) if phase >= 3 else (Color(1.0, 0.65, 0.65, 1.0) if phase == 2 else Color.WHITE)
+			if boss_id == "majin_sonic":
+				sprite.modulate = Color(0.55, 0.78, 1.35, 1.0) if phase >= 2 else Color.WHITE
+			else:
+				sprite.modulate = Color(1.0, 0.25, 0.35, 1.0) if phase >= 3 else (Color(1.0, 0.65, 0.65, 1.0) if phase == 2 else Color.WHITE)
 
 	if sprite and _textures.size() > 1:
 		_anim_timer += delta
