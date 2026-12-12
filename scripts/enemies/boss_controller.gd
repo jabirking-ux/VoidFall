@@ -211,7 +211,7 @@ func _start_next_telegraph() -> void:
 			else:
 				patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		"majin_sonic":
-			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap"]
+			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -389,8 +389,9 @@ func _start_next_telegraph() -> void:
 			}
 		"infinite_clones":
 			var clone_pts: Array[Vector2] = []
-			for i in range(5):
-				var ang := PI * 0.25 + (TAU / 5.0) * float(i)
+			var c_count := 8 if phase == 1 else 10
+			for i in range(c_count):
+				var ang := PI * 0.25 + (TAU / float(c_count)) * float(i)
 				var p := player.global_position + Vector2.from_angle(ang) * 115.0
 				p.x = clampf(p.x, 32.0, ARENA_SIZE - 32.0)
 				p.y = clampf(p.y, 32.0, ARENA_SIZE - 32.0)
@@ -431,6 +432,22 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.40 if phase == 1 else 0.30,
 				"target_pos": opp_pos,
 				"radius": 30.0
+			}
+		"sega_screen_flash":
+			_active_telegraph = {
+				"type": "sega_screen_flash",
+				"timer": 0.50 if phase == 1 else 0.38,
+				"max_timer": 0.50 if phase == 1 else 0.38,
+				"target_pos": player.global_position,
+				"radius": 64.0
+			}
+		"sonic_cd_warp":
+			_active_telegraph = {
+				"type": "sonic_cd_warp",
+				"timer": 0.45 if phase == 1 else 0.34,
+				"max_timer": 0.45 if phase == 1 else 0.34,
+				"target_pos": position,
+				"radius": 48.0
 			}
 	queue_redraw()
 
@@ -771,6 +788,45 @@ func _step_telegraph(delta: float) -> void:
 			})
 			AudioManager.play_sfx("dash")
 			_attack_timer = 1.9 if phase == 1 else 1.45
+		"sega_screen_flash":
+			GameState.boss_defeated.emit("MAJIN SONIC: [ENDLESS_VOID] > NO_ESCAPE()")
+			_show_majin_quote_svg("res://assets/svg/ui/majin_quote_endless_void.svg")
+			var center_p: Vector2 = saved.get("target_pos", player.global_position)
+			if get_parent() != null:
+				var fx := Sprite2D.new()
+				fx.texture = _load_svg_texture("res://assets/svg/effects/majin_sega_flash.svg", 1.0, Color(0.459, 0.369, 0.769))
+				fx.position = center_p
+				fx.scale = Vector2(0.4, 0.4)
+				fx.z_index = 4
+				get_parent().add_child(fx)
+				var ftw := fx.create_tween()
+				ftw.tween_property(fx, "scale", Vector2(2.2, 2.2), 0.35)
+				ftw.parallel().tween_property(fx, "modulate:a", 0.0, 0.35)
+				ftw.tween_callback(fx.queue_free)
+			for i in range(8):
+				var ang := (TAU / 8.0) * float(i)
+				var spawn_p := center_p + Vector2.from_angle(ang) * 140.0
+				var inward_vel := (center_p - spawn_p).normalized() * 175.0
+				enemy_manager.spawn_enemy_projectile(spawn_p, inward_vel, damage * 0.65, "res://assets/svg/projectiles/majin_stare_orb.svg")
+			AudioManager.play_sfx("boss_warn")
+			_attack_timer = 1.75 if phase == 1 else 1.35
+		"sonic_cd_warp":
+			if get_parent() != null:
+				var warp := Sprite2D.new()
+				warp.texture = _load_svg_texture("res://assets/svg/effects/majin_cd_warp.svg", 1.0, Color(0.078, 0.259, 0.922))
+				warp.position = position
+				warp.z_index = 4
+				get_parent().add_child(warp)
+				var wtw := warp.create_tween()
+				wtw.tween_property(warp, "rotation", TAU, 0.55)
+				wtw.parallel().tween_property(warp, "modulate:a", 0.0, 0.55)
+				wtw.tween_callback(warp.queue_free)
+			var aim := (player.global_position - position).normalized()
+			for i in range(6):
+				var spread := deg_to_rad(-35.0 + 14.0 * float(i))
+				enemy_manager.spawn_enemy_projectile(position, aim.rotated(spread) * 215.0, damage * 0.68, "res://assets/svg/projectiles/majin_ring_saw.svg")
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 1.60 if phase == 1 else 1.25
 
 
 func _execute_slam_impact() -> void:
