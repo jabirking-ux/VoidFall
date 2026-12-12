@@ -48,7 +48,7 @@ func _ready() -> void:
 	GameState.level_up_triggered.connect(_on_level_up)
 	GameState.run_ended.connect(_on_run_ended)
 
-	if GameState.selected_stage_id == "endless_majin":
+	if GameState.is_majin_stage():
 		get_tree().set_auto_accept_quit(false)
 		GameState.is_hacker_fight = false
 		if player:
@@ -61,8 +61,8 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and GameState.selected_stage_id == "endless_majin":
-		# Fun is infinite: block closing the window during Endless Act ∞.
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and GameState.is_majin_stage():
+		# Fun is infinite: block closing the window during Endless Majin / Origin X stages.
 		pass
 
 
@@ -189,7 +189,9 @@ func _start_endless_majin_intro() -> void:
 		_endless_music_player = mp
 
 	if enemy_manager and enemy_manager.has_method("spawn_boss"):
-		enemy_manager.spawn_boss("majin_sonic", 1.0)
+		var stage_cfg: Dictionary = DataRegistry.stages.get(GameState.selected_stage_id, {})
+		var boss_id := str(stage_cfg.get("boss_id", "origin_x_majin" if GameState.selected_stage_id == "origin_x" else "majin_sonic"))
+		enemy_manager.spawn_boss(boss_id, 1.0)
 
 	var tw := create_tween()
 	tw.tween_interval(0.95)

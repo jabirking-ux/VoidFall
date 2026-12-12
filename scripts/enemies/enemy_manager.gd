@@ -16,6 +16,7 @@ var weapon_manager: Node = null
 
 var _enemy_scene: PackedScene = preload("res://scenes/enemies/enemy_base.tscn")
 var _boss_scene: PackedScene = preload("res://scenes/enemies/boss_base.tscn")
+var _origin_x_script: Script = preload("res://scripts/enemies/origin_x_controller.gd")
 
 var _pool: Array[EnemyUnit] = []
 var _active_by_id: Dictionary = {} # sim_id -> EnemyUnit
@@ -295,12 +296,17 @@ func spawn_boss(boss_id: String, hp_mult: float = 1.0) -> void:
 		cfg = {"id": "h4ck3r", "name": "H4ck3r", "hp": 19000.0, "speed": 82.0, "damage": 58.0, "armor": 8.0, "radius": 22.0, "xp_value": 500, "sprite": "res://assets/svg/bosses/h4ck3r"}
 	elif cfg.is_empty() and boss_id == "majin_sonic":
 		cfg = {"id": "majin_sonic", "name": "Majin Sonic", "hp": 13500.0, "speed": 78.0, "damage": 36.0, "armor": 5.0, "radius": 22.0, "xp_value": 250, "sprite": "res://assets/svg/enemies/majin_sonic"}
+	elif cfg.is_empty() and boss_id == "origin_x_majin":
+		cfg = {"id": "origin_x_majin", "name": "Origin X Majin", "hp": 16000.0, "speed": 80.0, "damage": 34.0, "armor": 5.0, "radius": 22.0, "xp_value": 350, "sprite": "res://assets/svg/enemies/majin_origin_x"}
 	if cfg.is_empty():
 		return
 	if boss_id == "h4ck3r" and player != null:
 		player.max_hp = 700.0
 		player.heal(700.0)
-	var boss: BossController = _boss_scene.instantiate()
+	var boss_node: Node = _boss_scene.instantiate()
+	if boss_id == "origin_x_majin":
+		boss_node.set_script(_origin_x_script)
+	var boss: BossController = boss_node as BossController
 	add_child(boss)
 
 	var sim_id := _next_sim_id
@@ -353,12 +359,12 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 		)
 		return
 
-	if boss_id == "archon_of_ashes" or boss_id == "the_king" or boss_id == "h4ck3r" or boss_id == "majin_sonic":
+	if boss_id in ["archon_of_ashes", "the_king", "h4ck3r", "majin_sonic", "origin_x_majin"]:
 		var extra := {}
 		if weapon_manager and weapon_manager.has_method("get_summary_data"):
 			extra = weapon_manager.get_summary_data()
 		GameState.finish_run(true, extra)
-	elif GameState.selected_stage_id != "endless_majin" and _bosses_by_id.is_empty() and has_node("/root/AudioManager"):
+	elif not GameState.is_majin_stage() and _bosses_by_id.is_empty() and has_node("/root/AudioManager"):
 		get_node("/root/AudioManager").start_ambient_music(GameState.selected_stage_id)
 
 

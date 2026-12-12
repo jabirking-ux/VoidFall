@@ -29,7 +29,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _toggle() -> void:
-	if not visible and GameState.is_run_active and GameState.selected_stage_id == "endless_majin":
+	if not visible and GameState.is_run_active and GameState.is_majin_stage():
 		return
 	visible = not visible
 	if visible:

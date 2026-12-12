@@ -25,6 +25,7 @@ var _boss_indicator: Polygon2D = null
 var _toast_panel: PanelContainer = null
 var _toast_label: Label = null
 var _toast_tween: Tween = null
+var _majin_bar_scale_x: float = 3.0
 
 
 func _ready() -> void:
@@ -62,6 +63,8 @@ func _process(_delta: float) -> void:
 	_timer_label.text = UITheme.format_time(GameState.run_elapsed)
 	_kills_label.text = "KILLS: %d" % GameState.run_kills
 	_shards_label.text = "SHARDS: %d" % GameState.run_shards_earned
+	if _boss_panel.visible and GameState.is_majin_stage():
+		_boss_hp_bar.scale.x = _majin_bar_scale_x
 	_update_boss_indicator()
 
 
@@ -152,24 +155,27 @@ func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
 	_boss_hp_bar.max_value = maxf(1.0, max_hp)
 	_boss_hp_bar.value = max_hp
 	_boss_panel.visible = true
-	if GameState.selected_stage_id == "endless_majin":
+	if GameState.is_majin_stage():
 		_apply_majin_fake_hp_bar()
 	_show_toast("BOSS APPROACHES: %s" % boss_name.to_upper(), UITheme.color("crimson_glow", Color("#ff8fa3")))
 
 
 func _apply_majin_fake_hp_bar() -> void:
 	# Fun is infinite: the bar always reads 100% and spills off the right edge of the screen.
-	_boss_name_label.text = "MAJIN SONIC  [HP: ∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞]"
+	var label_name := "ORIGIN X MAJIN" if GameState.selected_stage_id == "origin_x" else "MAJIN SONIC"
+	_boss_name_label.text = "%s  [HP: ∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞]" % label_name
 	_boss_panel.clip_contents = false
 	_boss_hp_bar.clip_contents = false
 	_boss_hp_bar.pivot_offset = Vector2.ZERO
 	_boss_hp_bar.max_value = 100.0
 	_boss_hp_bar.value = 100.0
-	_boss_hp_bar.scale.x = randf_range(2.6, 3.4)
+	_majin_bar_scale_x = randf_range(2.6, 3.4)
+	_boss_hp_bar.scale.x = _majin_bar_scale_x
+	_boss_hp_bar.set_deferred("scale", Vector2(_majin_bar_scale_x, 1.0))
 
 
 func _on_boss_hp_changed(current: float, max_hp: float) -> void:
-	if GameState.selected_stage_id == "endless_majin":
+	if GameState.is_majin_stage():
 		# Real HP is intentionally hidden; always show a full, overflowing bar.
 		if _boss_hp_tween and _boss_hp_tween.is_valid():
 			_boss_hp_tween.kill()

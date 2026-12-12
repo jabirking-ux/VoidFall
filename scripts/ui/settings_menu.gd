@@ -118,31 +118,41 @@ func _setup_sound_test(parent: Control) -> void:
 	parent.add_child(row)
 
 
+func _is_kingdom_cleared_or_dev() -> bool:
+	var cleared: Array = SaveManager.data.get("cleared_stages", [])
+	if not cleared.has("the_kingdom") and not GameState.dev_unlocked:
+		if _sound_test_status:
+			_sound_test_status.text = "Beat The Kingdom first!"
+		return false
+	return true
+
+
+func _launch_secret_majin_stage(stage_id: String) -> void:
+	if not _is_kingdom_cleared_or_dev():
+		return
+	GameState.simulation_no_autospawn = true
+	GameState.secret_boss_id = ""
+	GameState.is_hacker_fight = false
+	GameState.start_new_run(GameState.selected_character_id, stage_id)
+	SceneRouter.go_to("res://scenes/main/arena_run.tscn")
+
+
 func _on_sound_test_play() -> void:
 	if _sound_test_input == null:
 		return
 	var code := _sound_test_input.text.strip_edges()
+	var lower_code := code.to_lower()
 	if code == "11 11":
-		var cleared: Array = SaveManager.data.get("cleared_stages", [])
-		if not cleared.has("the_kingdom") and not GameState.dev_unlocked:
-			if _sound_test_status:
-				_sound_test_status.text = "Beat The Kingdom first!"
+		if not _is_kingdom_cleared_or_dev():
 			return
 		GameState.simulation_no_autospawn = true
 		GameState.secret_boss_id = "h4ck3r"
 		GameState.start_new_run(GameState.selected_character_id, "the_kingdom")
 		SceneRouter.go_to("res://scenes/main/arena_run.tscn")
-	elif code == "∞" or code.to_lower() == "fun is infinite":
-		var cleared: Array = SaveManager.data.get("cleared_stages", [])
-		if not cleared.has("the_kingdom") and not GameState.dev_unlocked:
-			if _sound_test_status:
-				_sound_test_status.text = "Beat The Kingdom first!"
-			return
-		GameState.simulation_no_autospawn = true
-		GameState.secret_boss_id = ""
-		GameState.is_hacker_fight = false
-		GameState.start_new_run(GameState.selected_character_id, "endless_majin")
-		SceneRouter.go_to("res://scenes/main/arena_run.tscn")
+	elif code == "∞" or lower_code == "fun is infinite":
+		_launch_secret_majin_stage("endless_majin")
+	elif lower_code == "originx" or lower_code == "origin x":
+		_launch_secret_majin_stage("origin_x")
 	else:
 		AudioManager.play_sfx("ui_click")
 		if _sound_test_status:

@@ -83,6 +83,18 @@
       "ground_tile": "res://assets/svg/environment/majin_ground.svg",
       "obstacle_sprite": "res://assets/svg/environment/majin_pillar.svg",
       "hazard_sprite": "res://assets/svg/environment/majin_rift_hazard.svg"
+    },
+    {
+      "id": "origin_x",
+      "name": "Origin X ∞",
+      "description": "Infinity distorted. Face Origin X Majin.",
+      "biome_palette": "ruins",
+      "boss_id": "origin_x_majin",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/majin_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/majin_pillar.svg",
+      "hazard_sprite": "res://assets/svg/environment/majin_rift_hazard.svg"
     }
   ]
 }

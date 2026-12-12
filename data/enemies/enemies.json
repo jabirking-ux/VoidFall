@@ -356,6 +356,19 @@
       "radius": 22.0,
       "xp_value": 250,
       "sprite": "res://assets/svg/enemies/majin_sonic"
+    },
+    {
+      "id": "origin_x_majin",
+      "name": "Origin X Majin",
+      "archetype": "boss",
+      "ai_type": 0,
+      "hp": 16000.0,
+      "speed": 80.0,
+      "damage": 34.0,
+      "armor": 5.0,
+      "radius": 22.0,
+      "xp_value": 350,
+      "sprite": "res://assets/svg/enemies/majin_origin_x"
     }
   ]
 }

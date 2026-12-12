@@ -32,6 +32,11 @@ var next_xp_threshold: int = 10
 var last_run_summary: Dictionary = {}
 
 
+func is_majin_stage(stage_id: String = "") -> bool:
+	var sid := stage_id if stage_id != "" else selected_stage_id
+	return sid in ["endless_majin", "origin_x"]
+
+
 func start_new_run(character_id: String = "", stage_id: String = "") -> void:
 	if character_id != "":
 		selected_character_id = character_id
