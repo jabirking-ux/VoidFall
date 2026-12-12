@@ -174,15 +174,15 @@ func _step_wave_director(delta: float) -> void:
 func _get_stage_difficulty() -> Vector2:
 	match GameState.selected_stage_id:
 		"forgotten_forest":
-			return Vector2(0.72, 0.82)
+			return Vector2(0.95, 0.94)
 		"ancient_ruins":
-			return Vector2(0.82, 0.88)
+			return Vector2(1.05, 0.98)
 		"volcanic_wasteland":
-			return Vector2(0.92, 0.92)
+			return Vector2(1.12, 1.00)
 		"frozen_ruins":
-			return Vector2(1.00, 0.96)
+			return Vector2(1.16, 1.02)
 		"corrupted_temple":
-			return Vector2(1.02, 0.96)
+			return Vector2(1.20, 1.04)
 		"the_kingdom":
 			return Vector2(1.08, 0.99)
 		_:
