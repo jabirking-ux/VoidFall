@@ -110,15 +110,20 @@ func _start_endless_majin_intro() -> void:
 		stream = AudioStreamMP3.load_from_file(music_path)
 	if stream:
 		if stream is AudioStreamMP3:
-			(stream as AudioStreamMP3).loop = true
+			(stream as AudioStreamMP3).loop = false
 		var mp := AudioStreamPlayer.new()
 		mp.name = "EndlessMusicPlayer"
 		mp.process_mode = Node.PROCESS_MODE_PAUSABLE
 		mp.stream = stream
+		mp.pitch_scale = 0.95
 		var settings: Dictionary = SaveManager.data.get("settings", {})
 		var master_vol := float(settings.get("master_volume", 0.85))
 		var music_vol := float(settings.get("music_volume", 0.65))
 		mp.volume_db = linear_to_db(maxf(0.0001, master_vol * music_vol * 0.95))
+		mp.finished.connect(func() -> void:
+			if is_instance_valid(mp):
+				mp.play(2.0)
+		)
 		add_child(mp)
 		mp.play()
 		_endless_music_player = mp
