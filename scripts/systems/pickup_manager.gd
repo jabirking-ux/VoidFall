@@ -189,6 +189,37 @@ func _trigger_player_ban_screen() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.add_child(bg)
 
+	var vbox := VBoxContainer.new()
+	vbox.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	vbox.offset_left = -360
+	vbox.offset_right = 360
+	vbox.offset_top = -30
+	vbox.offset_bottom = 110
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override("separation", 8)
+	layer.add_child(vbox)
+
+	var title_lbl := Label.new()
+	title_lbl.text = "BANNED"
+	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_lbl.add_theme_font_size_override("font_size", 52)
+	title_lbl.add_theme_color_override("font_color", Color(1.0, 0.145, 0.306))
+	vbox.add_child(title_lbl)
+
+	var cmd_lbl := Label.new()
+	cmd_lbl.text = "H4CK3R: /ban Player --reason=\"TRAP_GEM_COLLECTED\""
+	cmd_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cmd_lbl.add_theme_font_size_override("font_size", 18)
+	cmd_lbl.add_theme_color_override("font_color", Color(0.361, 0.541, 1.0))
+	vbox.add_child(cmd_lbl)
+
+	var sub_lbl := Label.new()
+	sub_lbl.text = "CONNECTION TERMINATED. YOU MUST REJOIN."
+	sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub_lbl.add_theme_font_size_override("font_size", 16)
+	sub_lbl.add_theme_color_override("font_color", Color(0.624, 0.722, 1.0))
+	vbox.add_child(sub_lbl)
+
 	var btn := Button.new()
 	btn.text = "REJOIN / RESTART"
 	btn.custom_minimum_size = Vector2(240, 52)
