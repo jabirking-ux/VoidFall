@@ -221,7 +221,7 @@ func _trigger_player_ban_screen() -> void:
 	vbox.add_child(sub_lbl)
 
 	var btn := Button.new()
-	btn.text = "REJOIN / RESTART"
+	btn.text = "QUIT GAME"
 	btn.custom_minimum_size = Vector2(240, 52)
 	btn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	btn.offset_left = -120
@@ -230,9 +230,7 @@ func _trigger_player_ban_screen() -> void:
 	btn.offset_bottom = -58
 	btn.process_mode = Node.PROCESS_MODE_ALWAYS
 	btn.pressed.connect(func() -> void:
-		layer.queue_free()
-		tree.paused = false
-		tree.reload_current_scene()
+		tree.quit()
 	)
 	layer.add_child(btn)
 	btn.grab_focus()

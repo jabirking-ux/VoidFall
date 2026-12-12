@@ -40,6 +40,26 @@ func _ready() -> void:
 	_settings_btn.pressed.connect(_on_settings_pressed)
 	_quit_btn.pressed.connect(_on_quit_pressed)
 
+	var save_btn := Button.new()
+	save_btn.text = "Save Data (.json)"
+	save_btn.custom_minimum_size = _settings_btn.custom_minimum_size
+	var btn_parent := _settings_btn.get_parent()
+	if btn_parent:
+		btn_parent.add_child(save_btn)
+		btn_parent.move_child(save_btn, _settings_btn.get_index() + 1)
+	save_btn.pressed.connect(func() -> void:
+		SaveManager.save_data()
+		var f := FileAccess.open("user://voidfall_save.json", FileAccess.WRITE)
+		if f:
+			f.store_string(JSON.stringify(SaveManager.data, "\t"))
+			f.close()
+		save_btn.text = "Saved! (voidfall_save.json)"
+		get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			if is_instance_valid(save_btn):
+				save_btn.text = "Save Data (.json)"
+		)
+	)
+
 	if OS.has_feature("web"):
 		_quit_btn.visible = false
 
