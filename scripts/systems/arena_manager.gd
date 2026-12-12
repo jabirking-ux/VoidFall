@@ -119,6 +119,9 @@ func _start_endless_majin_intro() -> void:
 				mp.queue_free()
 		, CONNECT_ONE_SHOT)
 
+	if enemy_manager and enemy_manager.has_method("spawn_boss"):
+		enemy_manager.spawn_boss("majin_sonic", 1.0)
+
 	var tw := create_tween()
 	tw.tween_interval(0.95)
 	tw.tween_property(card, "position:x", 1400.0, 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
@@ -126,8 +129,6 @@ func _start_endless_majin_intro() -> void:
 	tw.tween_callback(func() -> void:
 		if is_instance_valid(layer):
 			layer.queue_free()
-		if enemy_manager and enemy_manager.has_method("spawn_boss"):
-			enemy_manager.spawn_boss("majin_sonic", 1.0)
 	)
 
 
