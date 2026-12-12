@@ -63,6 +63,55 @@ func _wire_systems() -> void:
 	weapon_manager.player = player
 	weapon_manager.enemy_manager = enemy_manager
 
+	if GameState.selected_stage_id == "endless_majin":
+		_start_endless_majin_intro()
+
+
+func _start_endless_majin_intro() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 90
+	add_child(layer)
+
+	var tex: Texture2D = null
+	var svg_path := "res://assets/svg/ui/endless_act_card.svg"
+	if FileAccess.file_exists(svg_path):
+		var bytes := FileAccess.get_file_as_bytes(svg_path)
+		if not bytes.is_empty():
+			var img := Image.new()
+			if img.load_svg_from_buffer(bytes, 1.0) == OK:
+				tex = ImageTexture.create_from_image(img)
+
+	var card := TextureRect.new()
+	card.texture = tex
+	card.custom_minimum_size = Vector2(460, 200)
+	card.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	card.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	card.offset_left = -230
+	card.offset_right = 230
+	card.offset_top = -100
+	card.offset_bottom = 100
+	layer.add_child(card)
+
+	var tw := create_tween()
+	tw.tween_interval(0.95)
+	tw.tween_property(card, "position:x", 1400.0, 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(layer):
+			layer.queue_free()
+		if enemy_manager and enemy_manager.has_method("spawn_boss"):
+			enemy_manager.spawn_boss("majin_sonic", 1.0)
+		var music_path := "res://assets/audio/music/endless_majin.mp3"
+		if ResourceLoader.exists(music_path):
+			var stream := load(music_path) as AudioStream
+			if stream:
+				var mp := AudioStreamPlayer.new()
+				mp.stream = stream
+				mp.volume_db = -5.5
+				add_child(mp)
+				mp.play()
+	)
+
 
 func _build_arena() -> void:
 	var stage_id := GameState.selected_stage_id

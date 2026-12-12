@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" shape-rendering="crispEdges">
+  <!-- Periwinkle-purple tilted oval with blue rim -->
+  <ellipse cx="425" cy="146" rx="185" ry="118" transform="rotate(-18 425 146)" fill="#1442eb"/>
+  <ellipse cx="420" cy="140" rx="182" ry="114" transform="rotate(-18 420 140)" fill="#9286e8"/>
+
+  <!-- White pixel-block "ENDLESS" with black drop shadow -->
+  <g transform="translate(22, 34) scale(7)">
+    <!-- E -->
+    <path d="M1 1h5v2H3v2h2v2H3v2h3v2H1z" fill="#000000" transform="translate(0.5,0.5)"/>
+    <path d="M1 1h5v2H3v2h2v2H3v2h3v2H1z" fill="#ffffff"/>
+    <!-- N -->
+    <path d="M8 1h2v2h1v2h1V1h2v10h-2V8h-1V6h-1v5H8z" fill="#000000" transform="translate(0.5,0.5)"/>
+    <path d="M8 1h2v2h1v2h1V1h2v10h-2V8h-1V6h-1v5H8z" fill="#ffffff"/>
+    <!-- D -->
+    <path d="M16 1h4v1h1v8h-1v1h-4zm2 2v6h1V3z" fill="#000000" transform="translate(0.5,0.5)"/>
+    <path d="M16 1h4v1h1v8h-1v1h-4zm2 2v6h1V3z" fill="#ffffff"/>
+    <!-- L -->
+    <path d="M23 1h2v8h3v2h-5z" fill="#000000" transform="translate(0.5,0.5)"/>
+    <path d="M23 1h2v8h3v2h-5z" fill="#ffffff"/>
+    <!-- E -->
+    <path d="M30 1h5v2h-3v2h2v2h-2v2h3v2h-5z" fill="#000000" transform="translate(0.5,0.5)"/>
+    <path d="M30 1h5v2h-3v2h2v2h-2v2h3v2h-5z" fill="#ffffff"/>
+    <!-- S -->
+    <path d="M37 1h5v2h-3v2h3v6h-5v-2h3V7h-3z" fill="#000000" transform="translate(0.5,0.5)"/>
+    <path d="M37 1h5v2h-3v2h3v6h-5v-2h3V7h-3z" fill="#ffffff"/>
+    <!-- S -->
+    <path d="M44 1h5v2h-3v2h3v6h-5v-2h3V7h-3z" fill="#000000" transform="translate(0.5,0.5)"/>
+    <path d="M44 1h5v2h-3v2h3v6h-5v-2h3V7h-3z" fill="#ffffff"/>
+  </g>
+
+  <!-- Light-blue pixel "ACT" -->
+  <g transform="translate(310, 178) scale(5)">
+    <!-- A -->
+    <path d="M1 2h3v1h1v7H3V7H2v3H0V3h1zm1 2v2h1V4z" fill="#1442eb" transform="translate(0.4,0.4)"/>
+    <path d="M1 2h3v1h1v7H3V7H2v3H0V3h1zm1 2v2h1V4z" fill="#c7ecff"/>
+    <!-- C -->
+    <path d="M7 2h4v2H9v4h2v2H7z" fill="#1442eb" transform="translate(0.4,0.4)"/>
+    <path d="M7 2h4v2H9v4h2v2H7z" fill="#c7ecff"/>
+    <!-- T -->
+    <path d="M13 2h5v2h-1.5v6h-2V4H13z" fill="#1442eb" transform="translate(0.4,0.4)"/>
+    <path d="M13 2h5v2h-1.5v6h-2V4H13z" fill="#c7ecff"/>
+  </g>
+
+  <!-- Yellow pixel infinity symbol -->
+  <g transform="translate(450, 146) scale(8)">
+    <path d="M1 1h5v1h2V1h5v1h1v5h-1v1H8V7H6v1H1V7H0V2h1zm1 2v3h3V3zm7 0v3h3V3z" fill="#d98a00" transform="translate(0.4,0.4)"/>
+    <path d="M1 1h5v1h2V1h5v1h1v5h-1v1H8V7H6v1H1V7H0V2h1zm1 2v3h3V3zm7 0v3h3V3z" fill="#ffe614"/>
+  </g>
+</svg>
