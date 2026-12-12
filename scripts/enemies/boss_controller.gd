@@ -44,6 +44,9 @@ var _majin_quote_layers: Array[CanvasLayer] = []
 var _majin_note_beats_left: int = 0
 var _majin_note_beat_idx: int = 0
 var _majin_note_beat_timer: float = 0.0
+var _majin_transforming: bool = false
+var _majin_transform_timer: float = 0.0
+var _majin_origin_aura: Sprite2D = null
 
 
 func _load_svg_texture(path: String, svg_scale: float = 0.5, fallback_col: Color = Color(0.459, 0.369, 0.769)) -> Texture2D:
@@ -80,6 +83,11 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 	xp_value = int(cfg.get("xp_value", 50))
 	phase = 1
 	is_dead = false
+	_majin_transforming = false
+	_majin_transform_timer = 0.0
+	if _majin_origin_aura != null and is_instance_valid(_majin_origin_aura):
+		_majin_origin_aura.queue_free()
+	_majin_origin_aura = null
 
 	var sprite_base := str(cfg.get("sprite", "res://assets/svg/bosses/" + boss_id))
 	if ResourceLoader.exists("res://assets/svg/bosses/" + boss_id + "_idle_0.svg"):
@@ -94,8 +102,11 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 		var base_path := sprite_base + ".svg"
 		_textures.append(_load_svg_texture(base_path, 0.5, fallback_col))
 
-	if sprite and not _textures.is_empty():
-		sprite.texture = _textures[0]
+	if sprite:
+		sprite.modulate = Color.WHITE
+		sprite.scale = Vector2.ONE
+		if not _textures.is_empty():
+			sprite.texture = _textures[0]
 	if boss_id != "majin_sonic" and Engine.is_editor_hint() == false and has_node("/root/AudioManager"):
 		get_node("/root/AudioManager").start_ambient_music("boss")
 
@@ -127,11 +138,17 @@ func _physics_process(delta: float) -> void:
 
 	_update_visuals(delta)
 
+	if _majin_transforming:
+		_majin_transform_timer = maxf(0.0, _majin_transform_timer - delta)
+		if _majin_transform_timer <= 0.0:
+			_majin_transforming = false
+		return
+
 	if _block_timer > 0.0:
 		_block_timer = maxf(0.0, _block_timer - delta)
 		queue_redraw()
 
-	if phase == 2:
+	if phase == 2 and boss_id != "majin_sonic":
 		_troop_timer -= delta
 		if _troop_timer <= 0.0:
 			_troop_timer = 20.0
@@ -736,9 +753,12 @@ func _step_telegraph(delta: float) -> void:
 			AudioManager.play_sfx("dash")
 			_attack_timer = 1.2
 		"infinite_clones":
-			GameState.boss_defeated.emit("MAJIN SONIC: FUN IS INFINITE!")
-			_show_majin_quote_svg("res://assets/svg/ui/majin_quote_fun_is_infinite.svg")
-			var clone_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			GameState.boss_defeated.emit("ORIGIN X MAJIN: FUN IS ETERNAL!" if phase >= 2 else "MAJIN SONIC: FUN IS INFINITE!")
+			_show_majin_quote_svg("res://assets/svg/ui/majin_quote_origin_x.svg" if phase >= 2 else "res://assets/svg/ui/majin_quote_fun_is_infinite.svg")
+			var clone_svg := "res://assets/svg/enemies/majin_origin_x_walk_0.svg" if phase >= 2 else "res://assets/svg/enemies/majin_sonic_walk_0.svg"
+			var clone_tex := _load_svg_texture(clone_svg, 0.5, Color(0.459, 0.369, 0.769))
+			var clone_mod := Color(0.85, 0.95, 1.0, 0.85) if phase >= 2 else Color(0.65, 0.52, 1.0, 0.80)
+			var clone_ring_col := Color(0.30, 0.85, 1.0, 0.90) if phase >= 2 else Color(0.58, 0.44, 0.98, 0.85)
 			var pts: Array = saved.get("points", [])
 			for p in pts:
 				var c_pos := p as Vector2
@@ -748,7 +768,7 @@ func _step_telegraph(delta: float) -> void:
 					sp.texture = clone_tex
 					sp.position = c_pos
 					sp.scale = Vector2(0.92, 0.92)
-					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.modulate = clone_mod
 					sp.z_index = 4
 					get_parent().add_child(sp)
 				_majin_clones.append({
@@ -764,7 +784,7 @@ func _step_telegraph(delta: float) -> void:
 					"max_radius": 28.0,
 					"life": 0.25,
 					"max_life": 0.25,
-					"color": Color(0.58, 0.44, 0.98, 0.85)
+					"color": clone_ring_col
 				})
 			AudioManager.play_sfx("boss_spawn")
 			_attack_timer = 2.3 if phase == 1 else 1.75
@@ -793,7 +813,7 @@ func _step_telegraph(delta: float) -> void:
 			if sprite and is_inside_tree():
 				var stw := sprite.create_tween()
 				sprite.scale = Vector2(1.32, 1.32)
-				stw.tween_property(sprite, "scale", Vector2.ONE, 0.26).set_ease(Tween.EASE_OUT)
+				stw.tween_property(sprite, "scale", _get_majin_base_scale(), 0.26).set_ease(Tween.EASE_OUT)
 			AudioManager.play_sfx("explosion")
 			_attack_timer = 2.2 if phase == 1 else 1.65
 		"double_vision_swap":
@@ -802,14 +822,15 @@ func _step_telegraph(delta: float) -> void:
 			_clamp_pos()
 			if sprite and is_instance_valid(player):
 				sprite.flip_h = (player.global_position.x - position.x) < 0.0
-			var grin_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_idle_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			var grin_svg := "res://assets/svg/enemies/majin_origin_x_idle_0.svg" if phase >= 2 else "res://assets/svg/enemies/majin_sonic_idle_0.svg"
+			var grin_tex := _load_svg_texture(grin_svg, 0.5, Color(0.459, 0.369, 0.769))
 			var after_sp: Sprite2D = null
 			if get_parent() != null:
 				after_sp = Sprite2D.new()
 				after_sp.texture = grin_tex
 				after_sp.position = old_pos
 				after_sp.flip_h = sprite.flip_h if sprite else false
-				after_sp.modulate = Color(0.55, 0.42, 1.0, 0.88)
+				after_sp.modulate = Color(0.75, 0.92, 1.0, 0.90) if phase >= 2 else Color(0.55, 0.42, 1.0, 0.88)
 				after_sp.z_index = 4
 				get_parent().add_child(after_sp)
 			_majin_afterimages.append({
@@ -824,14 +845,14 @@ func _step_telegraph(delta: float) -> void:
 				"max_radius": 36.0,
 				"life": 0.26,
 				"max_life": 0.26,
-				"color": Color(0.58, 0.44, 0.98, 0.85)
+				"color": Color(0.30, 0.85, 1.0, 0.90) if phase >= 2 else Color(0.58, 0.44, 0.98, 0.85)
 			})
 			AudioManager.play_sfx("dash")
 			_attack_timer = 1.9 if phase == 1 else 1.45
 		"sega_screen_flash":
-			GameState.boss_defeated.emit("MAJIN SONIC: [ENDLESS_VOID] > NO_ESCAPE()")
+			GameState.boss_defeated.emit("ORIGIN X MAJIN: [ENDLESS_VOID] > NO_ESCAPE()" if phase >= 2 else "MAJIN SONIC: [ENDLESS_VOID] > NO_ESCAPE()")
 			_show_majin_quote_svg("res://assets/svg/ui/majin_quote_endless_void.svg")
-			var center_p: Vector2 = saved.get("target_pos", player.global_position)
+			var center_p: Vector2 = saved.get("target_pos", player.global_position if is_instance_valid(player) else position)
 			if get_parent() != null:
 				var fx := Sprite2D.new()
 				fx.texture = _load_svg_texture("res://assets/svg/effects/majin_sega_flash.svg", 1.0, Color(0.459, 0.369, 0.769))
@@ -839,15 +860,17 @@ func _step_telegraph(delta: float) -> void:
 				fx.scale = Vector2(0.4, 0.4)
 				fx.z_index = 4
 				get_parent().add_child(fx)
-				var ftw := fx.create_tween()
-				ftw.tween_property(fx, "scale", Vector2(2.2, 2.2), 0.35)
-				ftw.parallel().tween_property(fx, "modulate:a", 0.0, 0.35)
-				ftw.tween_callback(fx.queue_free)
-			for i in range(8):
-				var ang := (TAU / 8.0) * float(i)
-				var spawn_p := center_p + Vector2.from_angle(ang) * 140.0
-				var inward_vel := (center_p - spawn_p).normalized() * 175.0
-				enemy_manager.spawn_enemy_projectile(spawn_p, inward_vel, damage * 0.65, "res://assets/svg/projectiles/majin_stare_orb.svg")
+				if is_inside_tree():
+					var ftw := fx.create_tween()
+					ftw.tween_property(fx, "scale", Vector2(2.2, 2.2), 0.35)
+					ftw.parallel().tween_property(fx, "modulate:a", 0.0, 0.35)
+					ftw.tween_callback(fx.queue_free)
+			if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+				for i in range(8):
+					var ang := (TAU / 8.0) * float(i)
+					var spawn_p := center_p + Vector2.from_angle(ang) * 140.0
+					var inward_vel := (center_p - spawn_p).normalized() * 175.0
+					enemy_manager.spawn_enemy_projectile(spawn_p, inward_vel, damage * 0.65, "res://assets/svg/projectiles/majin_stare_orb.svg")
 			AudioManager.play_sfx("boss_warn")
 			_attack_timer = 1.75 if phase == 1 else 1.35
 		"sonic_cd_warp":
@@ -857,39 +880,44 @@ func _step_telegraph(delta: float) -> void:
 				warp.position = position
 				warp.z_index = 4
 				get_parent().add_child(warp)
-				var wtw := warp.create_tween()
-				wtw.tween_property(warp, "rotation", TAU, 0.55)
-				wtw.parallel().tween_property(warp, "modulate:a", 0.0, 0.55)
-				wtw.tween_callback(warp.queue_free)
-			var aim := (player.global_position - position).normalized()
-			for i in range(6):
-				var spread := deg_to_rad(-35.0 + 14.0 * float(i))
-				enemy_manager.spawn_enemy_projectile(position, aim.rotated(spread) * 215.0, damage * 0.68, "res://assets/svg/projectiles/majin_ring_saw.svg")
+				if is_inside_tree():
+					var wtw := warp.create_tween()
+					wtw.tween_property(warp, "rotation", TAU, 0.55)
+					wtw.parallel().tween_property(warp, "modulate:a", 0.0, 0.55)
+					wtw.tween_callback(warp.queue_free)
+			if is_instance_valid(player) and enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+				var aim := (player.global_position - position).normalized()
+				for i in range(6):
+					var spread := deg_to_rad(-35.0 + 14.0 * float(i))
+					enemy_manager.spawn_enemy_projectile(position, aim.rotated(spread) * 215.0, damage * 0.68, "res://assets/svg/projectiles/majin_ring_saw.svg")
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.60 if phase == 1 else 1.25
 		"spin_roll":
-			var roll_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_roll.svg", 0.5, Color(0.016, 0.051, 0.549))
+			var roll_svg := "res://assets/svg/enemies/majin_origin_x_roll.svg" if phase >= 2 else "res://assets/svg/enemies/majin_sonic_roll.svg"
+			var roll_tex := _load_svg_texture(roll_svg, 0.5, Color(0.016, 0.051, 0.549))
 			if sprite and roll_tex:
 				sprite.texture = roll_tex
-				var rtw := sprite.create_tween()
-				rtw.tween_property(sprite, "rotation", TAU * 3.0, 0.45)
-				rtw.tween_callback(func() -> void:
-					if is_instance_valid(sprite):
-						sprite.rotation = 0.0
-						if not _textures.is_empty():
-							sprite.texture = _textures[0]
-				)
-			var aim := (player.global_position - position).normalized()
+				if is_inside_tree():
+					var rtw := sprite.create_tween()
+					rtw.tween_property(sprite, "rotation", TAU * 3.0, 0.45)
+					rtw.tween_callback(func() -> void:
+						if is_instance_valid(sprite):
+							sprite.rotation = 0.0
+							if not _textures.is_empty():
+								sprite.texture = _textures[0]
+					)
+			var aim := (player.global_position - position).normalized() if is_instance_valid(player) else Vector2.RIGHT
 			_dash_timer = 0.45
 			_dash_vel = aim * (410.0 if phase == 1 else 470.0)
-			var roll_clone_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			var roll_clone_svg := "res://assets/svg/enemies/majin_origin_x_walk_0.svg" if phase >= 2 else "res://assets/svg/enemies/majin_sonic_walk_0.svg"
+			var roll_clone_tex := _load_svg_texture(roll_clone_svg, 0.5, Color(0.459, 0.369, 0.769))
 			var rc_sp: Sprite2D = null
 			if get_parent() != null:
 				rc_sp = Sprite2D.new()
 				rc_sp.texture = roll_clone_tex
 				rc_sp.position = position
 				rc_sp.scale = Vector2(0.92, 0.92)
-				rc_sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+				rc_sp.modulate = Color(0.85, 0.95, 1.0, 0.85) if phase >= 2 else Color(0.65, 0.52, 1.0, 0.80)
 				rc_sp.z_index = 4
 				get_parent().add_child(rc_sp)
 			_majin_clones.append({
@@ -903,25 +931,31 @@ func _step_telegraph(delta: float) -> void:
 			_attack_timer = 1.50 if phase == 1 else 1.15
 		"encore_laser_cross":
 			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_encore_cross.svg", position, 0.7, 2.4, 0.40)
-			for deg in [45.0, 135.0, 225.0, 315.0]:
-				var dir := Vector2.from_angle(deg_to_rad(deg))
-				for k in range(3):
-					enemy_manager.spawn_enemy_projectile(position, dir * (170.0 + 40.0 * float(k)), damage * 0.65, "res://assets/svg/projectiles/majin_note_bolt.svg")
+			var cross_degs: Array[float] = [0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0] if phase >= 2 else [45.0, 135.0, 225.0, 315.0]
+			if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+				for deg: float in cross_degs:
+					var dir := Vector2.from_angle(deg_to_rad(deg))
+					for k in range(3):
+						enemy_manager.spawn_enemy_projectile(position, dir * (170.0 + 40.0 * float(k)), damage * 0.65, "res://assets/svg/projectiles/majin_note_bolt.svg")
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.45 if phase == 1 else 1.10
 		"eternal_laugh_ring":
-			var ring_pos: Vector2 = saved.get("target_pos", player.global_position)
+			var ring_pos: Vector2 = saved.get("target_pos", player.global_position if is_instance_valid(player) else position)
 			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_laugh_ring.svg", ring_pos, 0.5, 2.2, 0.42)
-			for i in range(12):
-				var dir := Vector2.from_angle((TAU / 12.0) * float(i))
-				enemy_manager.spawn_enemy_projectile(position, dir * (165.0 if i % 2 == 0 else 210.0), damage * 0.62, "res://assets/svg/projectiles/majin_ring_saw.svg")
+			if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+				for i in range(12):
+					var dir := Vector2.from_angle((TAU / 12.0) * float(i))
+					enemy_manager.spawn_enemy_projectile(position, dir * (165.0 if i % 2 == 0 else 210.0), damage * 0.62, "res://assets/svg/projectiles/majin_ring_saw.svg")
 			AudioManager.play_sfx("boss_warn")
 			_attack_timer = 1.55 if phase == 1 else 1.15
 		"clone_ambush_ring":
-			var center_amb: Vector2 = saved.get("target_pos", player.global_position)
-			var amb_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
-			for i in range(6):
-				var c_pos := center_amb + Vector2.from_angle((TAU / 6.0) * float(i)) * 95.0
+			var center_amb: Vector2 = saved.get("target_pos", player.global_position if is_instance_valid(player) else position)
+			var amb_svg := "res://assets/svg/enemies/majin_origin_x_walk_0.svg" if phase >= 2 else "res://assets/svg/enemies/majin_sonic_walk_0.svg"
+			var amb_tex := _load_svg_texture(amb_svg, 0.5, Color(0.459, 0.369, 0.769))
+			var amb_mod := Color(0.85, 0.95, 1.0, 0.85) if phase >= 2 else Color(0.65, 0.52, 1.0, 0.80)
+			var amb_count := 8 if phase >= 2 else 6
+			for i in range(amb_count):
+				var c_pos := center_amb + Vector2.from_angle((TAU / float(amb_count)) * float(i)) * 95.0
 				c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
 				c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
 				var sp: Sprite2D = null
@@ -930,7 +964,7 @@ func _step_telegraph(delta: float) -> void:
 					sp.texture = amb_tex
 					sp.position = c_pos
 					sp.scale = Vector2(0.92, 0.92)
-					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.modulate = amb_mod
 					sp.z_index = 4
 					get_parent().add_child(sp)
 				_majin_clones.append({
@@ -943,9 +977,12 @@ func _step_telegraph(delta: float) -> void:
 			AudioManager.play_sfx("boss_warn")
 			_attack_timer = 1.65 if phase == 1 else 1.25
 		"clone_choir_barrage":
-			var choir_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_idle_0.svg", 0.5, Color(0.459, 0.369, 0.769))
-			for i in range(3):
-				var c_pos := position + Vector2.from_angle((TAU / 3.0) * float(i)) * 55.0
+			var choir_svg := "res://assets/svg/enemies/majin_origin_x_walk_0.svg" if phase >= 2 else "res://assets/svg/enemies/majin_sonic_idle_0.svg"
+			var choir_tex := _load_svg_texture(choir_svg, 0.5, Color(0.459, 0.369, 0.769))
+			var choir_mod := Color(0.85, 0.95, 1.0, 0.85) if phase >= 2 else Color(0.65, 0.52, 1.0, 0.80)
+			var choir_count := 4 if phase >= 2 else 3
+			for i in range(choir_count):
+				var c_pos := position + Vector2.from_angle((TAU / float(choir_count)) * float(i)) * 55.0
 				c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
 				c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
 				var sp: Sprite2D = null
@@ -954,7 +991,7 @@ func _step_telegraph(delta: float) -> void:
 					sp.texture = choir_tex
 					sp.position = c_pos
 					sp.scale = Vector2(0.92, 0.92)
-					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.modulate = choir_mod
 					sp.z_index = 4
 					get_parent().add_child(sp)
 				_majin_clones.append({
@@ -964,8 +1001,9 @@ func _step_telegraph(delta: float) -> void:
 					"speed": 110.0,
 					"sprite": sp
 				})
-				var c_aim := (player.global_position - c_pos).normalized()
-				enemy_manager.spawn_enemy_projectile(c_pos, c_aim * 205.0, damage * 0.65, "res://assets/svg/projectiles/majin_note_bolt.svg")
+				if is_instance_valid(player) and enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+					var c_aim := (player.global_position - c_pos).normalized()
+					enemy_manager.spawn_enemy_projectile(c_pos, c_aim * 205.0, damage * 0.65, "res://assets/svg/projectiles/majin_note_bolt.svg")
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.45 if phase == 1 else 1.10
 
@@ -1040,6 +1078,9 @@ func _trigger_phase_3_max_hax() -> void:
 
 
 func _trigger_phase_2_evolution() -> void:
+	if boss_id == "majin_sonic":
+		_trigger_origin_x_transformation()
+		return
 	phase = 2
 	speed *= 1.15
 	damage *= 1.10
@@ -1064,8 +1105,6 @@ func _trigger_phase_2_evolution() -> void:
 			ring_col = Color(0.298, 0.788, 0.941, 0.95)
 		"crimson_seraph":
 			ring_col = Color(0.969, 0.145, 0.306, 0.95)
-		"majin_sonic":
-			ring_col = Color(0.459, 0.369, 0.769, 0.95)
 
 	if DisplayServer.get_name() != "headless":
 		var sp := Sprite2D.new()
@@ -1090,7 +1129,199 @@ func _trigger_phase_2_evolution() -> void:
 	_summon_boss_troops(6)
 
 
+func _get_majin_base_scale() -> Vector2:
+	return Vector2(1.12, 1.12) if (boss_id == "majin_sonic" and phase >= 2) else Vector2.ONE
+
+
+func _load_origin_x_textures() -> Array[Texture2D]:
+	var origin_textures: Array[Texture2D] = []
+	var fallback_col := Color(0.08, 0.14, 0.36)
+	for suffix: String in ["_idle_0.svg", "_walk_0.svg", "_walk_1.svg", "_walk_2.svg", "_walk_3.svg"]:
+		var path: String = "res://assets/svg/enemies/majin_origin_x" + suffix
+		if FileAccess.file_exists(path) or ResourceLoader.exists(path):
+			origin_textures.append(_load_svg_texture(path, 0.5, fallback_col))
+	return origin_textures
+
+
+func _spawn_origin_x_aura() -> void:
+	if _majin_origin_aura != null and is_instance_valid(_majin_origin_aura):
+		return
+	var aura_tex := _load_svg_texture("res://assets/svg/effects/majin_origin_aura.svg", 0.72, Color(0.18, 0.42, 0.96))
+	if aura_tex == null:
+		return
+	_majin_origin_aura = Sprite2D.new()
+	_majin_origin_aura.texture = aura_tex
+	_majin_origin_aura.z_index = -1
+	_majin_origin_aura.modulate = Color(1.0, 1.0, 1.0, 0.88)
+	add_child(_majin_origin_aura)
+
+
+func _complete_origin_x_reveal() -> void:
+	if is_dead:
+		return
+	if sprite:
+		sprite.position = Vector2.ZERO
+		if not _textures.is_empty():
+			sprite.texture = _textures[0]
+		sprite.modulate = Color.WHITE
+		if is_inside_tree() and DisplayServer.get_name() != "headless":
+			sprite.scale = Vector2(1.48, 1.48)
+			var reveal_tw := sprite.create_tween()
+			reveal_tw.tween_property(sprite, "scale", _get_majin_base_scale(), 0.26).set_ease(Tween.EASE_OUT)
+		else:
+			sprite.scale = _get_majin_base_scale()
+
+	_spawn_origin_x_aura()
+
+	_majin_rings.append({
+		"pos": position,
+		"radius": 10.0,
+		"max_radius": 120.0,
+		"life": 0.45,
+		"max_life": 0.45,
+		"color": Color(0.92, 0.98, 1.0, 0.98)
+	})
+	_majin_rings.append({
+		"pos": position,
+		"radius": 8.0,
+		"max_radius": 165.0,
+		"life": 0.52,
+		"max_life": 0.52,
+		"color": Color(0.24, 0.68, 1.0, 0.92)
+	})
+	_majin_rings.append({
+		"pos": position,
+		"radius": 6.0,
+		"max_radius": 205.0,
+		"life": 0.60,
+		"max_life": 0.60,
+		"color": Color(0.10, 0.22, 0.85, 0.85)
+	})
+
+	if get_parent() != null:
+		var flash_sp := Sprite2D.new()
+		flash_sp.texture = _load_svg_texture("res://assets/svg/effects/majin_origin_flash.svg", 1.0, Color(0.75, 0.92, 1.0))
+		flash_sp.position = position
+		flash_sp.scale = Vector2(0.45, 0.45)
+		flash_sp.modulate = Color(1.0, 1.0, 1.0, 0.98)
+		flash_sp.z_index = 8
+		get_parent().add_child(flash_sp)
+		_majin_fx_sprites.append(flash_sp)
+		if is_inside_tree():
+			var ftw := flash_sp.create_tween()
+			ftw.set_parallel(true)
+			ftw.tween_property(flash_sp, "scale", Vector2(4.4, 4.4), 0.42).set_ease(Tween.EASE_OUT)
+			ftw.tween_property(flash_sp, "modulate:a", 0.0, 0.42)
+			ftw.chain().tween_callback(func() -> void:
+				_majin_fx_sprites.erase(flash_sp)
+				if is_instance_valid(flash_sp):
+					flash_sp.queue_free()
+			)
+
+	if is_instance_valid(player) and player.has_method("trigger_screen_shake"):
+		player.trigger_screen_shake(14.0, 0.35)
+	AudioManager.play_sfx("explosion")
+
+	if enemy_manager and enemy_manager.has_method("spawn_enemy_projectile"):
+		var burst_count := 12
+		for i in range(burst_count):
+			var ang := (TAU / float(burst_count)) * float(i)
+			var proj_svg := "res://assets/svg/projectiles/majin_stare_orb.svg" if i % 2 == 0 else "res://assets/svg/projectiles/majin_ring_saw.svg"
+			enemy_manager.spawn_enemy_projectile(position, Vector2.from_angle(ang) * 185.0, damage * 0.78, proj_svg)
+
+
+func _trigger_origin_x_transformation() -> void:
+	phase = 2
+	boss_name = "Origin X Majin"
+	speed *= 1.18
+	damage *= 1.15
+	hp = maxf(hp, max_hp * 0.60)
+	_hit_flash_timer = 0.0
+	_active_telegraph.clear()
+	_dash_timer = 0.0
+	_majin_note_beats_left = 0
+	queue_redraw()
+	GameState.boss_hp_changed.emit(hp, max_hp)
+	GameState.boss_defeated.emit("ORIGIN X MAJIN: BEYOND INFINITY...")
+	AudioManager.play_sfx("boss_spawn")
+
+	var origin_texs := _load_origin_x_textures()
+	if not origin_texs.is_empty():
+		_textures = origin_texs
+		_anim_frame = 0
+		_anim_timer = 0.0
+
+	if sprite:
+		sprite.modulate = Color.WHITE
+
+	if is_inside_tree():
+		_show_majin_quote_svg("res://assets/svg/ui/majin_quote_origin_x.svg")
+
+	if is_instance_valid(player) and player.has_method("trigger_screen_shake"):
+		player.trigger_screen_shake(10.0, 0.70)
+
+	if not is_inside_tree() or DisplayServer.get_name() == "headless":
+		_majin_transforming = false
+		_majin_transform_timer = 0.0
+		_complete_origin_x_reveal()
+		return
+
+	_majin_transforming = true
+	_majin_transform_timer = 0.85
+
+	if get_parent() != null:
+		var charge_sp := Sprite2D.new()
+		charge_sp.texture = _load_svg_texture("res://assets/svg/effects/majin_origin_charge.svg", 1.0, Color(0.15, 0.35, 0.95))
+		charge_sp.position = position
+		charge_sp.scale = Vector2(3.1, 3.1)
+		charge_sp.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		charge_sp.z_index = 6
+		get_parent().add_child(charge_sp)
+		_majin_fx_sprites.append(charge_sp)
+		var ctw := charge_sp.create_tween()
+		ctw.tween_property(charge_sp, "modulate:a", 0.95, 0.14)
+		ctw.parallel().tween_property(charge_sp, "scale", Vector2(0.45, 0.45), 0.56).set_ease(Tween.EASE_IN)
+		ctw.parallel().tween_property(charge_sp, "rotation", TAU * 1.5, 0.56)
+		ctw.tween_property(charge_sp, "modulate:a", 0.0, 0.10)
+		ctw.tween_callback(func() -> void:
+			_majin_fx_sprites.erase(charge_sp)
+			if is_instance_valid(charge_sp):
+				charge_sp.queue_free()
+		)
+
+	_majin_rings.append({
+		"pos": position,
+		"radius": 6.0,
+		"max_radius": 78.0,
+		"life": 0.34,
+		"max_life": 0.34,
+		"color": Color(0.14, 0.34, 0.96, 0.90)
+	})
+
+	var seq := create_tween()
+	seq.tween_interval(0.22)
+	seq.tween_callback(func() -> void:
+		if is_dead:
+			return
+		_majin_rings.append({
+			"pos": position,
+			"radius": 6.0,
+			"max_radius": 96.0,
+			"life": 0.34,
+			"max_life": 0.34,
+			"color": Color(0.65, 0.90, 1.0, 0.92)
+		})
+	)
+	seq.tween_interval(0.34)
+	seq.tween_callback(func() -> void:
+		_complete_origin_x_reveal()
+		_attack_timer = 0.55
+	)
+
+
 func _summon_boss_troops(count: int) -> void:
+	if boss_id == "majin_sonic":
+		return
 	if not enemy_manager or not enemy_manager.has_method("spawn_enemy"):
 		return
 	var troop_id := "ember_imp"
@@ -1107,8 +1338,6 @@ func _summon_boss_troops(count: int) -> void:
 			troop_id = "ember_imp"
 		"the_king":
 			troop_id = "mini_prince"
-		"majin_sonic":
-			troop_id = "shadow_stalker"
 	for i in range(count):
 		var ang := (TAU / float(count)) * float(i)
 		var offset := Vector2.from_angle(ang) * 38.0
@@ -1322,6 +1551,13 @@ func _get_boss_ability_svg() -> String:
 
 func _step_majin_effects(delta: float) -> void:
 	var needs_redraw := not _majin_rings.is_empty() or not _majin_afterimages.is_empty()
+	if _majin_transforming and sprite:
+		sprite.position = Vector2(randf_range(-2.5, 2.5), randf_range(-2.5, 2.5))
+		needs_redraw = true
+	if _majin_origin_aura != null and is_instance_valid(_majin_origin_aura):
+		_majin_origin_aura.rotation += delta * 1.85
+		var pulse := 1.0 + 0.08 * sin(float(Time.get_ticks_msec()) * 0.008)
+		_majin_origin_aura.scale = Vector2(pulse, pulse)
 	if _majin_note_beats_left > 0:
 		_majin_note_beat_timer -= delta
 		if _majin_note_beat_timer <= 0.0:
@@ -1362,7 +1598,7 @@ func _step_majin_clones(delta: float) -> void:
 				"max_radius": 38.0,
 				"life": 0.24,
 				"max_life": 0.24,
-				"color": Color(0.62, 0.48, 1.0, 0.90)
+				"color": Color(0.35, 0.88, 1.0, 0.92) if phase >= 2 else Color(0.62, 0.48, 1.0, 0.90)
 			})
 			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_clone_pop.svg", c_pos, 0.75, 1.85, 0.25)
 			if sp is Sprite2D and is_instance_valid(sp):
@@ -1384,7 +1620,7 @@ func _step_majin_afterimages(delta: float) -> void:
 		if sp is Sprite2D and is_instance_valid(sp):
 			var pulse := 1.0 + prog * 0.28
 			sp.scale = Vector2(pulse, pulse)
-			sp.modulate = Color(0.55 + prog * 0.40, 0.42 + prog * 0.35, 1.0, 0.85)
+			sp.modulate = Color(0.55 + prog * 0.45, 0.82 + prog * 0.18, 1.0, 0.88) if phase >= 2 else Color(0.55 + prog * 0.40, 0.42 + prog * 0.35, 1.0, 0.85)
 		if t <= 0.0:
 			if player.global_position.distance_to(a_pos) <= 56.0:
 				player.take_damage(damage * 0.85)
@@ -1514,6 +1750,11 @@ func _show_majin_quote_svg(svg_path: String) -> void:
 
 func _cleanup_majin_fx() -> void:
 	_majin_note_beats_left = 0
+	_majin_transforming = false
+	_majin_transform_timer = 0.0
+	if _majin_origin_aura != null and is_instance_valid(_majin_origin_aura):
+		_majin_origin_aura.queue_free()
+	_majin_origin_aura = null
 	for c in _majin_clones:
 		var sp: Variant = c.get("sprite", null)
 		if sp is Sprite2D and is_instance_valid(sp):
@@ -1540,10 +1781,14 @@ func _update_visuals(delta: float) -> void:
 		_hit_flash_timer = maxf(0.0, _hit_flash_timer - delta)
 		if _hit_flash_timer <= 0.0 and sprite:
 			if boss_id == "majin_sonic":
-				sprite.modulate = Color(0.55, 0.78, 1.35, 1.0) if phase >= 2 else Color.WHITE
+				sprite.modulate = Color.WHITE
 			else:
 				sprite.modulate = Color(1.0, 0.25, 0.35, 1.0) if phase >= 3 else (Color(1.0, 0.65, 0.65, 1.0) if phase == 2 else Color.WHITE)
 
+	if _majin_transforming:
+		return
+	if boss_id == "majin_sonic" and _dash_timer > 0.0:
+		return
 	if sprite and _textures.size() > 1:
 		_anim_timer += delta
 		if _anim_timer >= 0.25:
@@ -1563,16 +1808,18 @@ func _draw() -> void:
 	for a in _majin_afterimages:
 		var prog := 1.0 - clampf(float(a["timer"]) / float(a["max_timer"]), 0.0, 1.0)
 		var lp := to_local(a["pos"] as Vector2)
-		draw_circle(lp, 56.0 * prog, Color(0.55, 0.42, 1.0, 0.14 + prog * 0.18))
-		draw_arc(lp, 56.0, 0.0, TAU, 28, Color(0.70, 0.55, 1.0, 0.85), 1.8)
+		var ai_fill := Color(0.24, 0.65, 1.0, 0.14 + prog * 0.18) if (boss_id == "majin_sonic" and phase >= 2) else Color(0.55, 0.42, 1.0, 0.14 + prog * 0.18)
+		var ai_ring := Color(0.45, 0.90, 1.0, 0.90) if (boss_id == "majin_sonic" and phase >= 2) else Color(0.70, 0.55, 1.0, 0.85)
+		draw_circle(lp, 56.0 * prog, ai_fill)
+		draw_arc(lp, 56.0, 0.0, TAU, 28, ai_ring, 1.8)
 	if _active_telegraph.is_empty():
 		return
 	var t_type: String = _active_telegraph["type"]
 	var progress := 1.0 - clampf(float(_active_telegraph["timer"]) / float(_active_telegraph["max_timer"]), 0.0, 1.0)
 	var fill_col := Color(0.969, 0.145, 0.306, 0.18 + progress * 0.28)
 	var border_col := Color(0.969, 0.145, 0.306, 0.85)
-	var majin_fill := Color(0.459, 0.369, 0.769, 0.18 + progress * 0.28)
-	var majin_border := Color(0.68, 0.54, 1.0, 0.90)
+	var majin_fill := Color(0.12, 0.32, 0.92, 0.22 + progress * 0.28) if (boss_id == "majin_sonic" and phase >= 2) else Color(0.459, 0.369, 0.769, 0.18 + progress * 0.28)
+	var majin_border := Color(0.45, 0.90, 1.0, 0.95) if (boss_id == "majin_sonic" and phase >= 2) else Color(0.68, 0.54, 1.0, 0.90)
 
 	match t_type:
 		"dash_slam", "charge":
