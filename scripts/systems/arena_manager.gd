@@ -49,9 +49,9 @@ func _ready() -> void:
 	if GameState.selected_stage_id == "endless_majin":
 		GameState.is_hacker_fight = false
 		if player:
-			player.max_hp = 500.0
-			player.current_hp = 500.0
-			GameState.hp_changed.emit(500.0, 500.0)
+			player.max_hp = 600.0
+			player.current_hp = 600.0
+			GameState.hp_changed.emit(600.0, 600.0)
 		_start_endless_majin_intro()
 	else:
 		AudioManager.start_ambient_music()
@@ -113,7 +113,7 @@ func _start_endless_majin_intro() -> void:
 			(stream as AudioStreamMP3).loop = true
 		var mp := AudioStreamPlayer.new()
 		mp.name = "EndlessMusicPlayer"
-		mp.process_mode = Node.PROCESS_MODE_ALWAYS
+		mp.process_mode = Node.PROCESS_MODE_PAUSABLE
 		mp.stream = stream
 		var settings: Dictionary = SaveManager.data.get("settings", {})
 		var master_vol := float(settings.get("master_volume", 0.85))

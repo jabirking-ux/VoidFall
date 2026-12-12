@@ -1252,6 +1252,8 @@ func _step_majin_clones(delta: float) -> void:
 			if sp is Sprite2D and is_instance_valid(sp):
 				sp.queue_free()
 			AudioManager.play_sfx("hit")
+			if is_instance_valid(player):
+				player.heal(2.0)
 			_majin_clones.remove_at(i)
 
 

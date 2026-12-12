@@ -29,6 +29,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _toggle() -> void:
+	if not visible and GameState.is_run_active and GameState.selected_stage_id == "endless_majin":
+		return
 	visible = not visible
 	if visible:
 		get_tree().paused = true
@@ -38,6 +40,44 @@ func _toggle() -> void:
 			_pass_input.grab_focus()
 	else:
 		get_tree().paused = false
+
+
+func _play_majin_dev_break() -> void:
+	var tree := get_tree()
+	if tree == null:
+		return
+	var frames: Array[Texture2D] = []
+	for i in range(4):
+		var path := "res://assets/svg/ui/dev_break_frame_%d.svg" % i
+		if FileAccess.file_exists(path):
+			var bytes := FileAccess.get_file_as_bytes(path)
+			if not bytes.is_empty():
+				var img := Image.new()
+				if img.load_svg_from_buffer(bytes, 1.0) == OK:
+					frames.append(ImageTexture.create_from_image(img))
+	if frames.is_empty():
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 110
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	tree.root.add_child(layer)
+	var rect := TextureRect.new()
+	rect.texture = frames[0]
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rect.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(rect)
+	var tw := layer.create_tween()
+	for i in range(1, frames.size()):
+		tw.tween_interval(0.35)
+		var f_tex := frames[i]
+		tw.tween_callback(func() -> void:
+			if is_instance_valid(rect):
+				rect.texture = f_tex
+		)
+	tw.tween_interval(0.45)
+	tw.tween_callback(layer.queue_free)
 
 
 func _build_ui() -> void:
