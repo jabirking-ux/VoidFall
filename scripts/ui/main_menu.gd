@@ -60,6 +60,35 @@ func _ready() -> void:
 		)
 	)
 
+	var load_btn := Button.new()
+	load_btn.text = "Load Data (.json)"
+	load_btn.custom_minimum_size = _settings_btn.custom_minimum_size
+	if btn_parent:
+		btn_parent.add_child(load_btn)
+		btn_parent.move_child(load_btn, save_btn.get_index() + 1)
+	load_btn.pressed.connect(func() -> void:
+		if not FileAccess.file_exists("user://voidfall_save.json"):
+			load_btn.text = "No .json found!"
+		else:
+			var f := FileAccess.open("user://voidfall_save.json", FileAccess.READ)
+			var parsed: Variant = JSON.parse_string(f.get_as_text()) if f else null
+			if f:
+				f.close()
+			if parsed is Dictionary:
+				for k in (parsed as Dictionary).keys():
+					SaveManager.data[k] = (parsed as Dictionary)[k]
+				SaveManager.save_data()
+				SaveManager.save_updated.emit()
+				_refresh_shards()
+				load_btn.text = "Loaded! (voidfall_save.json)"
+			else:
+				load_btn.text = "Invalid .json!"
+		get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			if is_instance_valid(load_btn):
+				load_btn.text = "Load Data (.json)"
+		)
+	)
+
 	if OS.has_feature("web"):
 		_quit_btn.visible = false
 
