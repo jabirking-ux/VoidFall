@@ -25,6 +25,7 @@ var _upgrade_modal: Node = null
 var _pause_menu: Node = null
 var _results_screen: Node = null
 var _pending_endless_intro: bool = false
+var _pending_bonus_levels: int = 0
 var _endless_music_player: AudioStreamPlayer = null
 
 
@@ -55,8 +56,8 @@ func _ready() -> void:
 			player.current_hp = 600.0
 			GameState.hp_changed.emit(600.0, 600.0)
 		_pending_endless_intro = true
-		for _lvl in range(3):
-			GameState.add_xp(GameState.next_xp_threshold)
+		_pending_bonus_levels = 2
+		GameState.add_xp(GameState.next_xp_threshold)
 
 
 func _notification(what: int) -> void:
@@ -66,7 +67,10 @@ func _notification(what: int) -> void:
 
 
 func _process(_delta: float) -> void:
-	if _pending_endless_intro and not get_tree().paused:
+	if _pending_bonus_levels > 0 and not get_tree().paused:
+		_pending_bonus_levels -= 1
+		GameState.add_xp(GameState.next_xp_threshold)
+	elif _pending_endless_intro and not get_tree().paused:
 		_pending_endless_intro = false
 		_start_endless_majin_intro()
 	if _endless_music_player != null and is_instance_valid(_endless_music_player) and _endless_music_player.playing and _endless_music_player.stream != null:
