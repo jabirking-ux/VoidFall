@@ -211,7 +211,7 @@ func _start_next_telegraph() -> void:
 			else:
 				patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		"majin_sonic":
-			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp"]
+			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp", "spin_roll"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -448,6 +448,14 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.45 if phase == 1 else 0.34,
 				"target_pos": position,
 				"radius": 48.0
+			}
+		"spin_roll":
+			_active_telegraph = {
+				"type": "spin_roll",
+				"timer": 0.42 if phase == 1 else 0.32,
+				"max_timer": 0.42 if phase == 1 else 0.32,
+				"target_pos": player.global_position,
+				"radius": 38.0
 			}
 	queue_redraw()
 
@@ -827,6 +835,23 @@ func _step_telegraph(delta: float) -> void:
 				enemy_manager.spawn_enemy_projectile(position, aim.rotated(spread) * 215.0, damage * 0.68, "res://assets/svg/projectiles/majin_ring_saw.svg")
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.60 if phase == 1 else 1.25
+		"spin_roll":
+			var roll_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_roll.svg", 0.5, Color(0.016, 0.051, 0.549))
+			if sprite and roll_tex:
+				sprite.texture = roll_tex
+				var rtw := sprite.create_tween()
+				rtw.tween_property(sprite, "rotation", TAU * 3.0, 0.45)
+				rtw.tween_callback(func() -> void:
+					if is_instance_valid(sprite):
+						sprite.rotation = 0.0
+						if not _textures.is_empty():
+							sprite.texture = _textures[0]
+				)
+			var aim := (player.global_position - position).normalized()
+			_dash_timer = 0.45
+			_dash_vel = aim * (410.0 if phase == 1 else 470.0)
+			AudioManager.play_sfx("dash")
+			_attack_timer = 1.50 if phase == 1 else 1.15
 
 
 func _execute_slam_impact() -> void:

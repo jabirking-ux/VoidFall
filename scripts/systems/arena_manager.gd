@@ -130,7 +130,12 @@ func _start_endless_majin_intro() -> void:
 	tw.tween_interval(0.95)
 	tw.tween_property(card, "position:x", 1400.0, 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	tw.parallel().tween_property(dim, "color:a", 0.0, 0.45)
-	tw.tween_callback(layer.queue_free)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(layer):
+			layer.queue_free()
+		for _lvl in range(3):
+			GameState.add_xp(GameState.xp_to_next_level)
+	)
 
 
 func _build_arena() -> void:
