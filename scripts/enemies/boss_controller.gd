@@ -211,7 +211,7 @@ func _start_next_telegraph() -> void:
 			else:
 				patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		"majin_sonic":
-			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp", "spin_roll"]
+			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp", "spin_roll", "encore_laser_cross", "eternal_laugh_ring"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -456,6 +456,22 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.42 if phase == 1 else 0.32,
 				"target_pos": player.global_position,
 				"radius": 38.0
+			}
+		"encore_laser_cross":
+			_active_telegraph = {
+				"type": "encore_laser_cross",
+				"timer": 0.45 if phase == 1 else 0.35,
+				"max_timer": 0.45 if phase == 1 else 0.35,
+				"target_pos": position,
+				"radius": 52.0
+			}
+		"eternal_laugh_ring":
+			_active_telegraph = {
+				"type": "eternal_laugh_ring",
+				"timer": 0.40 if phase == 1 else 0.30,
+				"max_timer": 0.40 if phase == 1 else 0.30,
+				"target_pos": player.global_position,
+				"radius": 56.0
 			}
 	queue_redraw()
 
@@ -852,6 +868,22 @@ func _step_telegraph(delta: float) -> void:
 			_dash_vel = aim * (410.0 if phase == 1 else 470.0)
 			AudioManager.play_sfx("dash")
 			_attack_timer = 1.50 if phase == 1 else 1.15
+		"encore_laser_cross":
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_encore_cross.svg", position, 0.7, 2.4, 0.40)
+			for deg in [45.0, 135.0, 225.0, 315.0]:
+				var dir := Vector2.from_angle(deg_to_rad(deg))
+				for k in range(3):
+					enemy_manager.spawn_enemy_projectile(position, dir * (170.0 + 40.0 * float(k)), damage * 0.65, "res://assets/svg/projectiles/majin_note_bolt.svg")
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 1.45 if phase == 1 else 1.10
+		"eternal_laugh_ring":
+			var ring_pos: Vector2 = saved.get("target_pos", player.global_position)
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_laugh_ring.svg", ring_pos, 0.5, 2.2, 0.42)
+			for i in range(12):
+				var dir := Vector2.from_angle((TAU / 12.0) * float(i))
+				enemy_manager.spawn_enemy_projectile(position, dir * (165.0 if i % 2 == 0 else 210.0), damage * 0.62, "res://assets/svg/projectiles/majin_ring_saw.svg")
+			AudioManager.play_sfx("boss_warn")
+			_attack_timer = 1.55 if phase == 1 else 1.15
 
 
 func _execute_slam_impact() -> void:
