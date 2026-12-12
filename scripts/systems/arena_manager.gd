@@ -74,6 +74,12 @@ func _start_endless_majin_intro() -> void:
 	layer.layer = 90
 	add_child(layer)
 
+	var dim := ColorRect.new()
+	dim.color = Color(0.02, 0.02, 0.06, 0.90)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(dim)
+
 	var tex: Texture2D = null
 	var svg_path := "res://assets/svg/ui/endless_act_card.svg"
 	if FileAccess.file_exists(svg_path):
@@ -98,6 +104,7 @@ func _start_endless_majin_intro() -> void:
 	var tw := create_tween()
 	tw.tween_interval(0.95)
 	tw.tween_property(card, "position:x", 1400.0, 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+	tw.parallel().tween_property(dim, "color:a", 0.0, 0.45)
 	tw.tween_callback(func() -> void:
 		if is_instance_valid(layer):
 			layer.queue_free()
