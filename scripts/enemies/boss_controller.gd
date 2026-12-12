@@ -679,6 +679,7 @@ func _step_telegraph(delta: float) -> void:
 			_attack_timer = 1.2
 		"infinite_clones":
 			GameState.boss_defeated.emit("MAJIN SONIC: FUN IS INFINITE!")
+			_show_majin_quote_svg("res://assets/svg/ui/majin_quote_fun_is_infinite.svg")
 			var clone_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
 			var pts: Array = saved.get("points", [])
 			for p in pts:
@@ -711,6 +712,7 @@ func _step_telegraph(delta: float) -> void:
 			_attack_timer = 2.3 if phase == 1 else 1.75
 		"musical_note_barrage":
 			GameState.boss_defeated.emit("MAJIN SONIC: [ENDLESS_CHART] > ♪ ♫ ♪")
+			_show_majin_quote_svg("res://assets/svg/ui/majin_quote_endless_chart.svg")
 			_fire_majin_note_beat(0)
 			_majin_note_beats_left = 3
 			_majin_note_beat_idx = 1
@@ -718,6 +720,7 @@ func _step_telegraph(delta: float) -> void:
 			_attack_timer = 2.3 if phase == 1 else 1.75
 		"fun_is_infinite_stare":
 			GameState.boss_defeated.emit("MAJIN SONIC: ∞ SEGA ENTERPRISES ∞")
+			_show_majin_quote_svg("res://assets/svg/ui/majin_quote_sega_enterprises.svg")
 			if is_instance_valid(player):
 				player.trigger_screen_shake(9.5, 0.30)
 				if player.global_position.distance_to(position) <= 68.0:
@@ -1274,6 +1277,34 @@ func _spawn_majin_effect_sprite(svg_path: String, pos: Vector2, start_scale: flo
 			if is_instance_valid(sp):
 				sp.queue_free()
 		)
+
+
+func _show_majin_quote_svg(svg_path: String) -> void:
+	if not is_inside_tree() or get_tree() == null:
+		return
+	var tex := _load_svg_texture(svg_path, 1.0, Color(0.459, 0.369, 0.769))
+	if tex == null:
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 85
+	get_tree().root.add_child(layer)
+	var rect := TextureRect.new()
+	rect.texture = tex
+	rect.custom_minimum_size = Vector2(380, 50)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rect.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	rect.offset_left = -190
+	rect.offset_right = 190
+	rect.offset_top = 64
+	rect.offset_bottom = 114
+	rect.modulate.a = 0.0
+	layer.add_child(rect)
+	var tw := layer.create_tween()
+	tw.tween_property(rect, "modulate:a", 1.0, 0.14)
+	tw.tween_interval(1.1)
+	tw.tween_property(rect, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(layer.queue_free)
 
 
 func _cleanup_majin_fx() -> void:
