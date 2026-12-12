@@ -132,6 +132,16 @@ func _on_sound_test_play() -> void:
 		GameState.secret_boss_id = "h4ck3r"
 		GameState.start_new_run(GameState.selected_character_id, "the_kingdom")
 		SceneRouter.go_to("res://scenes/main/arena_run.tscn")
+	elif code == "∞":
+		var cleared: Array = SaveManager.data.get("cleared_stages", [])
+		if not cleared.has("the_kingdom") and not GameState.dev_unlocked:
+			if _sound_test_status:
+				_sound_test_status.text = "Beat The Kingdom first!"
+			return
+		GameState.simulation_no_autospawn = true
+		GameState.secret_boss_id = ""
+		GameState.start_new_run(GameState.selected_character_id, "endless_majin")
+		SceneRouter.go_to("res://scenes/main/arena_run.tscn")
 	else:
 		AudioManager.play_sfx("ui_click")
 		if _sound_test_status:

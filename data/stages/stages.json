@@ -79,7 +79,7 @@
       "biome_palette": "ruins",
       "boss_id": "majin_sonic",
       "duration_sec": 600.0,
-      "unlocked_by_default": true,
+      "unlocked_by_default": false,
       "ground_tile": "res://assets/svg/environment/ruins_ground.svg",
       "obstacle_sprite": "res://assets/svg/environment/ruins_pillar.svg",
       "hazard_sprite": "res://assets/svg/environment/void_rift_hazard.svg"
