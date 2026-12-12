@@ -48,6 +48,7 @@ func _ready() -> void:
 	GameState.run_ended.connect(_on_run_ended)
 
 	if GameState.selected_stage_id == "endless_majin":
+		get_tree().set_auto_accept_quit(false)
 		GameState.is_hacker_fight = false
 		if player:
 			player.max_hp = 600.0
@@ -56,6 +57,12 @@ func _ready() -> void:
 		_pending_endless_intro = true
 		for _lvl in range(3):
 			GameState.add_xp(GameState.next_xp_threshold)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and GameState.selected_stage_id == "endless_majin":
+		# Fun is infinite: block closing the window during Endless Act ∞.
+		pass
 
 
 func _process(_delta: float) -> void:

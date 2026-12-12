@@ -22,6 +22,9 @@ func _ready() -> void:
 
 	_retry_btn.pressed.connect(_on_retry_pressed)
 	_menu_btn.pressed.connect(_on_menu_pressed)
+	if GameState.selected_stage_id == "endless_majin":
+		_menu_btn.visible = false
+		_menu_btn.disabled = true
 	_retry_btn.focus_neighbor_right = _retry_btn.get_path_to(_menu_btn)
 	_menu_btn.focus_neighbor_left = _menu_btn.get_path_to(_retry_btn)
 	for btn in [_retry_btn, _menu_btn]:
