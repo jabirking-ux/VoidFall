@@ -33,6 +33,12 @@ static func load_texture_or_fallback(path: String, fallback_size: Vector2i = Vec
 		var res: Resource = ResourceLoader.load(path)
 		if res is Texture2D:
 			return res
+	if path != "" and path.ends_with(".svg") and FileAccess.file_exists(path):
+		var bytes := FileAccess.get_file_as_bytes(path)
+		if not bytes.is_empty():
+			var svg_img := Image.new()
+			if svg_img.load_svg_from_buffer(bytes, 1.0) == OK:
+				return ImageTexture.create_from_image(svg_img)
 	var img := Image.create(maxi(1, fallback_size.x), maxi(1, fallback_size.y), false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var w := img.get_width()
