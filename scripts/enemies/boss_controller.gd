@@ -211,7 +211,7 @@ func _start_next_telegraph() -> void:
 			else:
 				patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		"majin_sonic":
-			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp", "spin_roll", "encore_laser_cross", "eternal_laugh_ring"]
+			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp", "spin_roll", "encore_laser_cross", "eternal_laugh_ring", "clone_ambush_ring", "clone_choir_barrage"]
 		_:
 			if phase == 2:
 				patterns.append("void_pillars")
@@ -472,6 +472,22 @@ func _start_next_telegraph() -> void:
 				"max_timer": 0.40 if phase == 1 else 0.30,
 				"target_pos": player.global_position,
 				"radius": 56.0
+			}
+		"clone_ambush_ring":
+			_active_telegraph = {
+				"type": "clone_ambush_ring",
+				"timer": 0.44 if phase == 1 else 0.34,
+				"max_timer": 0.44 if phase == 1 else 0.34,
+				"target_pos": player.global_position,
+				"radius": 60.0
+			}
+		"clone_choir_barrage":
+			_active_telegraph = {
+				"type": "clone_choir_barrage",
+				"timer": 0.42 if phase == 1 else 0.32,
+				"max_timer": 0.42 if phase == 1 else 0.32,
+				"target_pos": position,
+				"radius": 46.0
 			}
 	queue_redraw()
 
@@ -866,6 +882,23 @@ func _step_telegraph(delta: float) -> void:
 			var aim := (player.global_position - position).normalized()
 			_dash_timer = 0.45
 			_dash_vel = aim * (410.0 if phase == 1 else 470.0)
+			var roll_clone_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			var rc_sp: Sprite2D = null
+			if get_parent() != null:
+				rc_sp = Sprite2D.new()
+				rc_sp.texture = roll_clone_tex
+				rc_sp.position = position
+				rc_sp.scale = Vector2(0.92, 0.92)
+				rc_sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+				rc_sp.z_index = 4
+				get_parent().add_child(rc_sp)
+			_majin_clones.append({
+				"pos": position,
+				"life": 1.35,
+				"max_life": 1.35,
+				"speed": 125.0 if phase == 1 else 148.0,
+				"sprite": rc_sp
+			})
 			AudioManager.play_sfx("dash")
 			_attack_timer = 1.50 if phase == 1 else 1.15
 		"encore_laser_cross":
@@ -884,6 +917,57 @@ func _step_telegraph(delta: float) -> void:
 				enemy_manager.spawn_enemy_projectile(position, dir * (165.0 if i % 2 == 0 else 210.0), damage * 0.62, "res://assets/svg/projectiles/majin_ring_saw.svg")
 			AudioManager.play_sfx("boss_warn")
 			_attack_timer = 1.55 if phase == 1 else 1.15
+		"clone_ambush_ring":
+			var center_amb: Vector2 = saved.get("target_pos", player.global_position)
+			var amb_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			for i in range(6):
+				var c_pos := center_amb + Vector2.from_angle((TAU / 6.0) * float(i)) * 95.0
+				c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
+				c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
+				var sp: Sprite2D = null
+				if get_parent() != null:
+					sp = Sprite2D.new()
+					sp.texture = amb_tex
+					sp.position = c_pos
+					sp.scale = Vector2(0.92, 0.92)
+					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.z_index = 4
+					get_parent().add_child(sp)
+				_majin_clones.append({
+					"pos": c_pos,
+					"life": 1.25,
+					"max_life": 1.25,
+					"speed": 145.0 if phase == 1 else 170.0,
+					"sprite": sp
+				})
+			AudioManager.play_sfx("boss_warn")
+			_attack_timer = 1.65 if phase == 1 else 1.25
+		"clone_choir_barrage":
+			var choir_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_idle_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			for i in range(3):
+				var c_pos := position + Vector2.from_angle((TAU / 3.0) * float(i)) * 55.0
+				c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
+				c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
+				var sp: Sprite2D = null
+				if get_parent() != null:
+					sp = Sprite2D.new()
+					sp.texture = choir_tex
+					sp.position = c_pos
+					sp.scale = Vector2(0.92, 0.92)
+					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.z_index = 4
+					get_parent().add_child(sp)
+				_majin_clones.append({
+					"pos": c_pos,
+					"life": 1.10,
+					"max_life": 1.10,
+					"speed": 110.0,
+					"sprite": sp
+				})
+				var c_aim := (player.global_position - c_pos).normalized()
+				enemy_manager.spawn_enemy_projectile(c_pos, c_aim * 205.0, damage * 0.65, "res://assets/svg/projectiles/majin_note_bolt.svg")
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 1.45 if phase == 1 else 1.10
 
 
 func _execute_slam_impact() -> void:
