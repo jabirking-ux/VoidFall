@@ -101,6 +101,26 @@ func _start_endless_majin_intro() -> void:
 	card.offset_bottom = 100
 	layer.add_child(card)
 
+	var music_path := "res://assets/audio/music/endless_majin.mp3"
+	var stream: AudioStream = null
+	if FileAccess.file_exists(music_path):
+		stream = AudioStreamMP3.load_from_file(music_path)
+	if stream == null and ResourceLoader.exists(music_path):
+		stream = load(music_path) as AudioStream
+	if stream:
+		if stream is AudioStreamMP3:
+			(stream as AudioStreamMP3).loop = true
+		var mp := AudioStreamPlayer.new()
+		mp.stream = stream
+		mp.volume_db = -5.5
+		add_child(mp)
+		mp.play()
+		GameState.run_finished.connect(func(_summary: Dictionary) -> void:
+			if is_instance_valid(mp):
+				mp.stop()
+				mp.queue_free()
+		, CONNECT_ONE_SHOT)
+
 	var tw := create_tween()
 	tw.tween_interval(0.95)
 	tw.tween_property(card, "position:x", 1400.0, 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
@@ -110,25 +130,6 @@ func _start_endless_majin_intro() -> void:
 			layer.queue_free()
 		if enemy_manager and enemy_manager.has_method("spawn_boss"):
 			enemy_manager.spawn_boss("majin_sonic", 1.0)
-		var music_path := "res://assets/audio/music/endless_majin.mp3"
-		var stream: AudioStream = null
-		if FileAccess.file_exists(music_path):
-			stream = AudioStreamMP3.load_from_file(music_path)
-		if stream == null and ResourceLoader.exists(music_path):
-			stream = load(music_path) as AudioStream
-		if stream:
-			if stream is AudioStreamMP3:
-				(stream as AudioStreamMP3).loop = true
-			var mp := AudioStreamPlayer.new()
-			mp.stream = stream
-			mp.volume_db = -5.5
-			add_child(mp)
-			mp.play()
-			GameState.run_finished.connect(func(_summary: Dictionary) -> void:
-				if is_instance_valid(mp):
-					mp.stop()
-					mp.queue_free()
-			, CONNECT_ONE_SHOT)
 	)
 
 
