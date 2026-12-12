@@ -139,7 +139,7 @@ func _start_endless_majin_intro() -> void:
 		if is_instance_valid(layer):
 			layer.queue_free()
 		for _lvl in range(3):
-			GameState.add_xp(GameState.xp_to_next_level)
+			GameState.add_xp(GameState.next_xp_threshold)
 	)
 
 
