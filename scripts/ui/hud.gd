@@ -152,15 +152,31 @@ func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
 	_boss_hp_bar.max_value = maxf(1.0, max_hp)
 	_boss_hp_bar.value = max_hp
 	_boss_panel.visible = true
+	if GameState.selected_stage_id == "endless_majin":
+		_apply_majin_fake_hp_bar()
 	_show_toast("BOSS APPROACHES: %s" % boss_name.to_upper(), UITheme.color("crimson_glow", Color("#ff8fa3")))
 
 
+func _apply_majin_fake_hp_bar() -> void:
+	# Fun is infinite: the bar always reads 100% and spills off the right edge of the screen.
+	_boss_name_label.text = "MAJIN SONIC  [HP: ∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞]"
+	_boss_panel.clip_contents = false
+	_boss_hp_bar.clip_contents = false
+	_boss_hp_bar.pivot_offset = Vector2.ZERO
+	_boss_hp_bar.max_value = 100.0
+	_boss_hp_bar.value = 100.0
+	_boss_hp_bar.scale.x = randf_range(2.6, 3.4)
+
+
 func _on_boss_hp_changed(current: float, max_hp: float) -> void:
+	if GameState.selected_stage_id == "endless_majin":
+		# Real HP is intentionally hidden; always show a full, overflowing bar.
+		if _boss_hp_tween and _boss_hp_tween.is_valid():
+			_boss_hp_tween.kill()
+		_apply_majin_fake_hp_bar()
+		return
 	_boss_hp_bar.max_value = maxf(1.0, max_hp)
 	_boss_hp_tween = _tween_bar(_boss_hp_bar, clampf(current, 0.0, max_hp), 0.12, _boss_hp_tween)
-	if GameState.selected_stage_id == "endless_majin":
-		_boss_name_label.text = "MAJIN SONIC  [HP: ∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞]"
-		_boss_hp_bar.scale.x = randf_range(1.08, 1.38)
 
 
 func _on_boss_defeated(_boss_name: String) -> void:
