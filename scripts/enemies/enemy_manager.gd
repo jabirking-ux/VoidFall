@@ -293,6 +293,8 @@ func spawn_boss(boss_id: String, hp_mult: float = 1.0) -> void:
 	var cfg: Dictionary = DataRegistry.enemies.get(boss_id, {})
 	if cfg.is_empty() and boss_id == "h4ck3r":
 		cfg = {"id": "h4ck3r", "name": "H4ck3r", "hp": 19000.0, "speed": 82.0, "damage": 58.0, "armor": 8.0, "radius": 22.0, "xp_value": 500, "sprite": "res://assets/svg/bosses/h4ck3r"}
+	elif cfg.is_empty() and boss_id == "majin_sonic":
+		cfg = {"id": "majin_sonic", "name": "Majin Sonic", "hp": 13500.0, "speed": 78.0, "damage": 36.0, "armor": 5.0, "radius": 22.0, "xp_value": 250, "sprite": "res://assets/svg/enemies/majin_sonic"}
 	if cfg.is_empty():
 		return
 	if boss_id == "h4ck3r" and player != null:
