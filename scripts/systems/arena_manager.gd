@@ -24,6 +24,7 @@ var _hud: Node = null
 var _upgrade_modal: Node = null
 var _pause_menu: Node = null
 var _results_screen: Node = null
+var _pending_endless_intro: bool = false
 var _endless_music_player: AudioStreamPlayer = null
 
 
@@ -52,6 +53,14 @@ func _ready() -> void:
 			player.max_hp = 600.0
 			player.current_hp = 600.0
 			GameState.hp_changed.emit(600.0, 600.0)
+		_pending_endless_intro = true
+		for _lvl in range(3):
+			GameState.add_xp(GameState.next_xp_threshold)
+
+
+func _process(_delta: float) -> void:
+	if _pending_endless_intro and not get_tree().paused:
+		_pending_endless_intro = false
 		_start_endless_majin_intro()
 	else:
 		AudioManager.start_ambient_music()
@@ -135,12 +144,7 @@ func _start_endless_majin_intro() -> void:
 	tw.tween_interval(0.95)
 	tw.tween_property(card, "position:x", 1400.0, 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	tw.parallel().tween_property(dim, "color:a", 0.0, 0.45)
-	tw.tween_callback(func() -> void:
-		if is_instance_valid(layer):
-			layer.queue_free()
-		for _lvl in range(3):
-			GameState.add_xp(GameState.next_xp_threshold)
-	)
+	tw.tween_callback(layer.queue_free)
 
 
 func _build_arena() -> void:
