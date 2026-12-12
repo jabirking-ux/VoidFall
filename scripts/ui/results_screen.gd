@@ -87,6 +87,35 @@ func _on_retry_pressed() -> void:
 
 func _on_menu_pressed() -> void:
 	UITheme.play_click()
+	if GameState.selected_stage_id == "the_kingdom" and bool(GameState.last_run_summary.get("victory", false)):
+		var overlay := ColorRect.new()
+		overlay.color = Color(0.02, 0.02, 0.07, 0.0)
+		overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+		add_child(overlay)
+
+		for offset in [Vector2(-4, -3), Vector2(4, 3), Vector2(-3, 4), Vector2(3, -4), Vector2.ZERO]:
+			var inf := Label.new()
+			inf.text = "∞"
+			inf.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+			inf.offset_left = -120 + offset.x
+			inf.offset_right = 120 + offset.x
+			inf.offset_top = -90 + offset.y
+			inf.offset_bottom = 90 + offset.y
+			inf.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			inf.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			inf.add_theme_font_size_override("font_size", 140)
+			var is_center: bool = (offset == Vector2.ZERO)
+			inf.add_theme_color_override("font_color", Color(0.57, 0.53, 0.91, 0.32 if is_center else 0.14))
+			overlay.add_child(inf)
+
+		var tw := create_tween()
+		tw.tween_property(overlay, "color:a", 0.96, 0.45)
+		tw.tween_interval(1.1)
+		tw.tween_callback(func() -> void:
+			SceneRouter.go_to("res://scenes/main/main_menu.tscn")
+		)
+		return
 	SceneRouter.go_to("res://scenes/main/main_menu.tscn")
 
 
