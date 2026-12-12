@@ -68,6 +68,8 @@ func _wire_systems() -> void:
 
 
 func _start_endless_majin_intro() -> void:
+	if AudioManager and AudioManager.has_method("stop_music"):
+		AudioManager.stop_music()
 	var layer := CanvasLayer.new()
 	layer.layer = 90
 	add_child(layer)
@@ -102,14 +104,19 @@ func _start_endless_majin_intro() -> void:
 		if enemy_manager and enemy_manager.has_method("spawn_boss"):
 			enemy_manager.spawn_boss("majin_sonic", 1.0)
 		var music_path := "res://assets/audio/music/endless_majin.mp3"
-		if ResourceLoader.exists(music_path):
-			var stream := load(music_path) as AudioStream
-			if stream:
-				var mp := AudioStreamPlayer.new()
-				mp.stream = stream
-				mp.volume_db = -5.5
-				add_child(mp)
-				mp.play()
+		var stream: AudioStream = null
+		if FileAccess.file_exists(music_path):
+			stream = AudioStreamMP3.load_from_file(music_path)
+		if stream == null and ResourceLoader.exists(music_path):
+			stream = load(music_path) as AudioStream
+		if stream:
+			if stream is AudioStreamMP3:
+				(stream as AudioStreamMP3).loop = true
+			var mp := AudioStreamPlayer.new()
+			mp.stream = stream
+			mp.volume_db = -5.5
+			add_child(mp)
+			mp.play()
 	)
 
 

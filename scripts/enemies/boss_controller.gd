@@ -63,14 +63,29 @@ func setup(id: int, cfg: Dictionary, spawn_pos: Vector2, p_player: PlayerControl
 	_textures.clear()
 	for suffix in ["_idle_0.svg", "_walk_0.svg", "_walk_1.svg", "_walk_2.svg", "_walk_3.svg", "_walk_4.svg", "_walk_5.svg", "_walk_6.svg", "_walk_7.svg", "_attack_0.svg"]:
 		var path: String = sprite_base + str(suffix)
+		if FileAccess.file_exists(path):
+			var bytes := FileAccess.get_file_as_bytes(path)
+			if not bytes.is_empty():
+				var img := Image.new()
+				if img.load_svg_from_buffer(bytes, 0.5) == OK:
+					_textures.append(ImageTexture.create_from_image(img))
+					continue
 		if ResourceLoader.exists(path):
 			_textures.append(SimBridge.load_texture_or_fallback(path, Vector2i(48, 48), fallback_col))
 	if _textures.is_empty():
-		_textures.append(SimBridge.load_texture_or_fallback(sprite_base + ".svg", Vector2i(48, 48), fallback_col))
+		var base_path := sprite_base + ".svg"
+		if FileAccess.file_exists(base_path):
+			var bytes := FileAccess.get_file_as_bytes(base_path)
+			if not bytes.is_empty():
+				var img := Image.new()
+				if img.load_svg_from_buffer(bytes, 0.5) == OK:
+					_textures.append(ImageTexture.create_from_image(img))
+		if _textures.is_empty():
+			_textures.append(SimBridge.load_texture_or_fallback(base_path, Vector2i(48, 48), fallback_col))
 
 	if sprite and not _textures.is_empty():
 		sprite.texture = _textures[0]
-	if Engine.is_editor_hint() == false and has_node("/root/AudioManager"):
+	if boss_id != "majin_sonic" and Engine.is_editor_hint() == false and has_node("/root/AudioManager"):
 		get_node("/root/AudioManager").start_ambient_music("boss")
 
 	AudioManager.play_sfx("boss_spawn")
