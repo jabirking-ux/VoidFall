@@ -50,6 +50,7 @@ func _ready() -> void:
 	if GameState.selected_stage_id == "endless_majin":
 		get_tree().set_auto_accept_quit(false)
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
+		_add_endless_window_controls()
 		GameState.is_hacker_fight = false
 		if player:
 			player.max_hp = 600.0
@@ -72,10 +73,46 @@ func _process(_delta: float) -> void:
 		_start_endless_majin_intro()
 	if _endless_music_player != null and is_instance_valid(_endless_music_player) and _endless_music_player.playing and _endless_music_player.stream != null:
 		var len_sec := _endless_music_player.stream.get_length()
-		if len_sec > 3.0 and _endless_music_player.get_playback_position() >= len_sec - 1.0:
+		if len_sec > 5.0 and _endless_music_player.get_playback_position() >= len_sec - 3.0:
 			_endless_music_player.play(2.0)
+
+
+func _add_endless_window_controls() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 95
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+
+	var hbox := HBoxContainer.new()
+	hbox.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	hbox.offset_left = -76
+	hbox.offset_right = -8
+	hbox.offset_top = 8
+	hbox.offset_bottom = 36
+	hbox.add_theme_constant_override("separation", 4)
+	layer.add_child(hbox)
+
+	var min_btn := Button.new()
+	min_btn.text = "_"
+	min_btn.custom_minimum_size = Vector2(30, 26)
+	min_btn.pressed.connect(func() -> void:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MINIMIZED)
+	)
+	hbox.add_child(min_btn)
+
+	var fs_btn := Button.new()
+	fs_btn.text = "□"
+	fs_btn.custom_minimum_size = Vector2(30, 26)
+	fs_btn.pressed.connect(_on_endless_fullscreen_pressed)
+	hbox.add_child(fs_btn)
+
+
+func _on_endless_fullscreen_pressed() -> void:
+	var mode := DisplayServer.window_get_mode()
+	if mode == DisplayServer.WINDOW_MODE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	else:
-		AudioManager.start_ambient_music()
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
 func _wire_systems() -> void:
