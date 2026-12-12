@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Back & top sweeping cobalt-blue quills -->
+  <path d="M56 12 C42 8, 28 6, 22 7 C29 15, 34 22, 35 28 C25 26, 17 24, 13 24 C20 31, 25 36, 28 40 C19 42, 13 45, 11 47 C21 51, 31 53, 40 53 L66 44 C66 28, 62 17, 56 12 Z" fill="#040d8c" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M16 26 C23 28, 30 32, 34 36 L27 38 C22 34, 18 30, 16 26 Z" fill="#000547"/>
+  <path d="M25 9 C36 10, 48 15, 57 22 C52 17, 42 12, 25 9 Z" fill="#1227d6" opacity="0.7"/>
+
+  <!-- Left arm bent on hip -->
+  <path d="M40 58 C24 54, 13 60, 14 72" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round"/>
+  <path d="M40 58 C24 54, 13 60, 14 72" fill="none" stroke="#755ec4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M9 71 C13 67, 21 67, 24 72 C25 76, 20 82, 14 82 C9 82, 7 75, 9 71 Z" fill="#755ec4" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M15 77 C21 75, 29 77, 32 83 C34 89, 27 95, 20 94 C14 93, 12 83, 15 77 Z" fill="#6952b8" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Right arm raised pointing (no mic) -->
+  <path d="M62 67 C73 69, 82 68, 86 62" fill="none" stroke="#000000" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M62 67 C73 69, 82 68, 86 62" fill="none" stroke="#755ec4" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M78 60 C83 56, 91 57, 94 63 C95 68, 89 72, 83 70 C79 68, 76 64, 78 60 Z" fill="#755ec4" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M84 55 C87 49, 95 44, 100 41 C103 39, 106 42, 103 46 C99 50, 95 53, 93 56 C98 55, 102 58, 100 63 C97 67, 89 67, 85 62 C82 59, 82 57, 84 55 Z" fill="#755ec4" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Torso & lavender belly -->
+  <path d="M44 52 C38 62, 36 74, 41 82 C46 84, 52 78, 54 66 Z" fill="#040d8c" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="44" cy="70" rx="5.5" ry="10" transform="rotate(8 44 70)" fill="#755ec4" stroke="#000000" stroke-width="2"/>
+
+  <!-- Legs -->
+  <path d="M39 81 C37 91, 37 99, 39 106" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round"/>
+  <path d="M39 81 C37 91, 37 99, 39 106" fill="none" stroke="#040d8c" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M48 77 C54 84, 56 93, 55 101" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round"/>
+  <path d="M48 77 C54 84, 56 93, 55 101" fill="none" stroke="#040d8c" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Sock cuffs & shoes -->
+  <path d="M33 103 C37 100, 44 100, 47 104 C48 108, 42 111, 36 110 C32 109, 31 105, 33 103 Z" fill="#846fd4" stroke="#000000" stroke-width="2.2"/>
+  <path d="M34 110 L49 110 C55 112, 60 116, 62 119 L33 119 Z" fill="#040d8c" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M42 110 L48 110 L52 119 L46 119 Z" fill="#846fd4" stroke="#000000" stroke-width="1.5"/>
+
+  <path d="M49 97 C53 94, 60 95, 62 99 C63 103, 57 106, 51 105 C48 103, 47 99, 49 97 Z" fill="#846fd4" stroke="#000000" stroke-width="2.2"/>
+  <path d="M50 105 L63 106 C68 108, 72 111, 74 114 L49 114 Z" fill="#040d8c" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M56 105 L61 106 L65 114 L59 114 Z" fill="#846fd4" stroke="#000000" stroke-width="1.5"/>
+
+  <!-- Iconic Majin Face Mask -->
+  <path d="M45 36 C45 30, 54 27, 59 31 C61 33, 62 33, 64 31 C69 27, 75 33, 74 42 C74 46, 75 50, 74 54 C71 62, 66 71, 61 73 C56 75, 51 73, 49 67 C46 59, 44 50, 45 36 Z" fill="#755ec4" stroke="#000000" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M48 45 C51 43, 55 43, 58 46 L59 36 L63 45 C66 43, 70 44, 72 47" fill="none" stroke="#47338c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M49 42 C50 35, 56 34, 58 41 Z" fill="#000000"/>
+  <path d="M64 42 C65 35, 70 36, 71 43 Z" fill="#000000"/>
+  <path d="M59 38 L64 47 L58 48 Z" fill="#5842a6" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M49 49 C53 47, 56 50, 60 50 C64 50, 68 47, 71 50 C69 60, 65 69, 60 70 C55 70, 51 60, 49 49 Z" fill="#000000"/>
+  <path d="M52 52 C56 53, 63 53, 67 52 L65 59 C61 60, 57 60, 54 59 Z" fill="#755ec4"/>
+  <path d="M54 60 C58 61, 61 61, 64 60 L62 67 C59 68, 57 68, 55 67 Z" fill="#6952b8"/>
+</svg>
