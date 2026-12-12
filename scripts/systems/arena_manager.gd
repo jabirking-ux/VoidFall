@@ -124,6 +124,11 @@ func _start_endless_majin_intro() -> void:
 			mp.volume_db = -5.5
 			add_child(mp)
 			mp.play()
+			GameState.run_finished.connect(func(_summary: Dictionary) -> void:
+				if is_instance_valid(mp):
+					mp.stop()
+					mp.queue_free()
+			, CONNECT_ONE_SHOT)
 	)
 
 

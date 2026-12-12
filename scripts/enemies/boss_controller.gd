@@ -1290,14 +1290,14 @@ func _show_majin_quote_svg(svg_path: String) -> void:
 	get_tree().root.add_child(layer)
 	var rect := TextureRect.new()
 	rect.texture = tex
-	rect.custom_minimum_size = Vector2(380, 50)
+	rect.custom_minimum_size = Vector2(240, 32)
 	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	rect.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	rect.offset_left = -190
-	rect.offset_right = 190
-	rect.offset_top = 64
-	rect.offset_bottom = 114
+	rect.offset_left = -120
+	rect.offset_right = 120
+	rect.offset_top = 68
+	rect.offset_bottom = 100
 	rect.modulate.a = 0.0
 	layer.add_child(rect)
 	var tw := layer.create_tween()
