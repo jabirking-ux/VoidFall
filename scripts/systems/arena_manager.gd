@@ -46,6 +46,14 @@ func _ready() -> void:
 	GameState.run_ended.connect(_on_run_ended)
 	AudioManager.start_ambient_music()
 
+	if GameState.selected_stage_id == "endless_majin":
+		if player:
+			player.max_hp = 500.0
+			player.current_hp = 500.0
+			GameState.player_max_hp = 500.0
+			GameState.hp_changed.emit(500.0, 500.0)
+		_start_endless_majin_intro()
+
 
 func _wire_systems() -> void:
 	player.enemy_manager = enemy_manager
@@ -63,14 +71,6 @@ func _wire_systems() -> void:
 	weapon_manager.player = player
 	weapon_manager.enemy_manager = enemy_manager
 
-	if GameState.selected_stage_id == "endless_majin":
-		if player:
-			player.max_hp = 500.0
-			player.current_hp = 500.0
-			GameState.player_max_hp = 500.0
-			GameState.hp_changed.emit(500.0, 500.0)
-		_start_endless_majin_intro()
-
 
 func _start_endless_majin_intro() -> void:
 	if AudioManager and AudioManager.has_method("stop_music"):
@@ -85,14 +85,7 @@ func _start_endless_majin_intro() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	layer.add_child(dim)
 
-	var tex: Texture2D = null
-	var svg_path := "res://assets/svg/ui/endless_act_card.svg"
-	if FileAccess.file_exists(svg_path):
-		var bytes := FileAccess.get_file_as_bytes(svg_path)
-		if not bytes.is_empty():
-			var img := Image.new()
-			if img.load_svg_from_buffer(bytes, 1.0) == OK:
-				tex = ImageTexture.create_from_image(img)
+	var tex := SimBridge.load_texture_or_fallback("res://assets/svg/ui/endless_act_card.svg", Vector2i(640, 280), Color(0.57, 0.53, 0.91))
 
 	var card := TextureRect.new()
 	card.texture = tex
