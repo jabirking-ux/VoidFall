@@ -388,8 +388,8 @@ func _start_next_telegraph() -> void:
 			}
 		"infinite_clones":
 			var clone_pts: Array[Vector2] = []
-			for i in range(4):
-				var ang := PI * 0.25 + (TAU / 4.0) * float(i)
+			for i in range(6):
+				var ang := PI * 0.25 + (TAU / 6.0) * float(i)
 				var p := player.global_position + Vector2.from_angle(ang) * 115.0
 				p.x = clampf(p.x, 32.0, ARENA_SIZE - 32.0)
 				p.y = clampf(p.y, 32.0, ARENA_SIZE - 32.0)
@@ -697,7 +697,7 @@ func _step_telegraph(delta: float) -> void:
 					"pos": c_pos,
 					"life": 1.45 if phase == 1 else 1.25,
 					"max_life": 1.45 if phase == 1 else 1.25,
-					"speed": 115.0 if phase == 1 else 138.0,
+					"speed": 140.0 if phase == 1 else 165.0,
 					"sprite": sp
 				})
 				_majin_rings.append({

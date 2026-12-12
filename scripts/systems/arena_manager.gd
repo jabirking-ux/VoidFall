@@ -64,6 +64,11 @@ func _wire_systems() -> void:
 	weapon_manager.enemy_manager = enemy_manager
 
 	if GameState.selected_stage_id == "endless_majin":
+		if player:
+			player.max_hp = 500.0
+			player.current_hp = 500.0
+			GameState.player_max_hp = 500.0
+			GameState.hp_changed.emit(500.0, 500.0)
 		_start_endless_majin_intro()
 
 
