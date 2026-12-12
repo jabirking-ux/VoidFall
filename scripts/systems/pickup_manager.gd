@@ -191,43 +191,43 @@ func _trigger_player_ban_screen() -> void:
 
 	var vbox := VBoxContainer.new()
 	vbox.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	vbox.offset_left = -360
-	vbox.offset_right = 360
-	vbox.offset_top = -30
-	vbox.offset_bottom = 110
+	vbox.offset_left = -260
+	vbox.offset_right = 260
+	vbox.offset_top = -65
+	vbox.offset_bottom = 35
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	vbox.add_theme_constant_override("separation", 8)
+	vbox.add_theme_constant_override("separation", 4)
 	layer.add_child(vbox)
 
 	var title_lbl := Label.new()
 	title_lbl.text = "BANNED"
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_lbl.add_theme_font_size_override("font_size", 52)
+	title_lbl.add_theme_font_size_override("font_size", 38)
 	title_lbl.add_theme_color_override("font_color", Color(1.0, 0.145, 0.306))
 	vbox.add_child(title_lbl)
 
 	var cmd_lbl := Label.new()
 	cmd_lbl.text = "H4CK3R: /ban Player --reason=\"TRAP_GEM_COLLECTED\""
 	cmd_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cmd_lbl.add_theme_font_size_override("font_size", 18)
+	cmd_lbl.add_theme_font_size_override("font_size", 12)
 	cmd_lbl.add_theme_color_override("font_color", Color(0.361, 0.541, 1.0))
 	vbox.add_child(cmd_lbl)
 
 	var sub_lbl := Label.new()
 	sub_lbl.text = "CONNECTION TERMINATED. YOU MUST REJOIN."
 	sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub_lbl.add_theme_font_size_override("font_size", 16)
+	sub_lbl.add_theme_font_size_override("font_size", 12)
 	sub_lbl.add_theme_color_override("font_color", Color(0.624, 0.722, 1.0))
 	vbox.add_child(sub_lbl)
 
 	var btn := Button.new()
 	btn.text = "QUIT GAME"
-	btn.custom_minimum_size = Vector2(240, 52)
+	btn.custom_minimum_size = Vector2(200, 38)
 	btn.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	btn.offset_left = -120
-	btn.offset_right = 120
-	btn.offset_top = -110
-	btn.offset_bottom = -58
+	btn.offset_left = -100
+	btn.offset_right = 100
+	btn.offset_top = -54
+	btn.offset_bottom = -16
 	btn.process_mode = Node.PROCESS_MODE_ALWAYS
 	btn.pressed.connect(func() -> void:
 		tree.quit()
