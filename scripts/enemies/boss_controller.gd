@@ -40,6 +40,7 @@ var _majin_clones: Array[Dictionary] = []
 var _majin_afterimages: Array[Dictionary] = []
 var _majin_rings: Array[Dictionary] = []
 var _majin_fx_sprites: Array[Sprite2D] = []
+var _majin_quote_layers: Array[CanvasLayer] = []
 var _majin_note_beats_left: int = 0
 var _majin_note_beat_idx: int = 0
 var _majin_note_beat_timer: float = 0.0
@@ -1288,6 +1289,7 @@ func _show_majin_quote_svg(svg_path: String) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 85
 	get_tree().root.add_child(layer)
+	_majin_quote_layers.append(layer)
 	var rect := TextureRect.new()
 	rect.texture = tex
 	rect.custom_minimum_size = Vector2(240, 32)
@@ -1304,7 +1306,11 @@ func _show_majin_quote_svg(svg_path: String) -> void:
 	tw.tween_property(rect, "modulate:a", 1.0, 0.14)
 	tw.tween_interval(1.1)
 	tw.tween_property(rect, "modulate:a", 0.0, 0.25)
-	tw.tween_callback(layer.queue_free)
+	tw.tween_callback(func() -> void:
+		_majin_quote_layers.erase(layer)
+		if is_instance_valid(layer):
+			layer.queue_free()
+	)
 
 
 func _cleanup_majin_fx() -> void:
@@ -1323,6 +1329,10 @@ func _cleanup_majin_fx() -> void:
 		if is_instance_valid(fx):
 			fx.queue_free()
 	_majin_fx_sprites.clear()
+	for ql in _majin_quote_layers:
+		if is_instance_valid(ql):
+			ql.queue_free()
+	_majin_quote_layers.clear()
 	_majin_rings.clear()
 
 

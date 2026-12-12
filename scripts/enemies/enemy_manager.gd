@@ -353,12 +353,12 @@ func _on_boss_killed(boss_id: String, pos: Vector2, xp_val: int, sim_id: int) ->
 		)
 		return
 
-	if boss_id == "archon_of_ashes" or boss_id == "the_king" or boss_id == "h4ck3r":
+	if boss_id == "archon_of_ashes" or boss_id == "the_king" or boss_id == "h4ck3r" or boss_id == "majin_sonic":
 		var extra := {}
 		if weapon_manager and weapon_manager.has_method("get_summary_data"):
 			extra = weapon_manager.get_summary_data()
 		GameState.finish_run(true, extra)
-	elif _bosses_by_id.is_empty() and has_node("/root/AudioManager"):
+	elif GameState.selected_stage_id != "endless_majin" and _bosses_by_id.is_empty() and has_node("/root/AudioManager"):
 		get_node("/root/AudioManager").start_ambient_music(GameState.selected_stage_id)
 
 

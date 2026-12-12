@@ -140,6 +140,7 @@ func _on_sound_test_play() -> void:
 			return
 		GameState.simulation_no_autospawn = true
 		GameState.secret_boss_id = ""
+		GameState.is_hacker_fight = false
 		GameState.start_new_run(GameState.selected_character_id, "endless_majin")
 		SceneRouter.go_to("res://scenes/main/arena_run.tscn")
 	else:

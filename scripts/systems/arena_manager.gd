@@ -24,6 +24,7 @@ var _hud: Node = null
 var _upgrade_modal: Node = null
 var _pause_menu: Node = null
 var _results_screen: Node = null
+var _endless_music_player: AudioStreamPlayer = null
 
 
 func _ready() -> void:
@@ -44,15 +45,16 @@ func _ready() -> void:
 
 	GameState.level_up_triggered.connect(_on_level_up)
 	GameState.run_ended.connect(_on_run_ended)
-	AudioManager.start_ambient_music()
 
 	if GameState.selected_stage_id == "endless_majin":
+		GameState.is_hacker_fight = false
 		if player:
 			player.max_hp = 500.0
 			player.current_hp = 500.0
-			GameState.player_max_hp = 500.0
 			GameState.hp_changed.emit(500.0, 500.0)
 		_start_endless_majin_intro()
+	else:
+		AudioManager.start_ambient_music()
 
 
 func _wire_systems() -> void:
@@ -76,6 +78,7 @@ func _start_endless_majin_intro() -> void:
 	if AudioManager and AudioManager.has_method("stop_music"):
 		AudioManager.stop_music()
 	var layer := CanvasLayer.new()
+	layer.name = "EndlessIntroLayer"
 	layer.layer = 90
 	add_child(layer)
 
@@ -101,23 +104,24 @@ func _start_endless_majin_intro() -> void:
 
 	var music_path := "res://assets/audio/music/endless_majin.mp3"
 	var stream: AudioStream = null
-	if FileAccess.file_exists(music_path):
-		stream = AudioStreamMP3.load_from_file(music_path)
-	if stream == null and ResourceLoader.exists(music_path):
+	if ResourceLoader.exists(music_path):
 		stream = load(music_path) as AudioStream
+	if stream == null and FileAccess.file_exists(music_path):
+		stream = AudioStreamMP3.load_from_file(music_path)
 	if stream:
 		if stream is AudioStreamMP3:
 			(stream as AudioStreamMP3).loop = true
 		var mp := AudioStreamPlayer.new()
+		mp.name = "EndlessMusicPlayer"
+		mp.process_mode = Node.PROCESS_MODE_ALWAYS
 		mp.stream = stream
-		mp.volume_db = -5.5
+		var settings: Dictionary = SaveManager.data.get("settings", {})
+		var master_vol := float(settings.get("master_volume", 0.85))
+		var music_vol := float(settings.get("music_volume", 0.65))
+		mp.volume_db = linear_to_db(maxf(0.0001, master_vol * music_vol * 0.95))
 		add_child(mp)
 		mp.play()
-		GameState.run_finished.connect(func(_summary: Dictionary) -> void:
-			if is_instance_valid(mp):
-				mp.stop()
-				mp.queue_free()
-		, CONNECT_ONE_SHOT)
+		_endless_music_player = mp
 
 	if enemy_manager and enemy_manager.has_method("spawn_boss"):
 		enemy_manager.spawn_boss("majin_sonic", 1.0)
@@ -126,10 +130,7 @@ func _start_endless_majin_intro() -> void:
 	tw.tween_interval(0.95)
 	tw.tween_property(card, "position:x", 1400.0, 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	tw.parallel().tween_property(dim, "color:a", 0.0, 0.45)
-	tw.tween_callback(func() -> void:
-		if is_instance_valid(layer):
-			layer.queue_free()
-	)
+	tw.tween_callback(layer.queue_free)
 
 
 func _build_arena() -> void:
@@ -411,6 +412,10 @@ func _on_upgrade_selected(choice: Dictionary) -> void:
 
 
 func _on_run_ended(victory: bool, summary: Dictionary) -> void:
+	if _endless_music_player != null and is_instance_valid(_endless_music_player):
+		_endless_music_player.stop()
+		_endless_music_player.queue_free()
+	_endless_music_player = null
 	if _results_screen:
 		if _results_screen.has_method("show_results"):
 			_results_screen.show_results(victory, summary)
