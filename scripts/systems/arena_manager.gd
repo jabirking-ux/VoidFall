@@ -479,6 +479,8 @@ func _on_upgrade_selected(choice: Dictionary) -> void:
 
 
 func _on_run_ended(victory: bool, summary: Dictionary) -> void:
+	if victory and GameState.is_majin_stage() and get_tree() != null:
+		get_tree().set_auto_accept_quit(true)
 	if _endless_music_player != null and is_instance_valid(_endless_music_player):
 		_endless_music_player.stop()
 		_endless_music_player.queue_free()
