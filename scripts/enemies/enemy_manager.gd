@@ -32,6 +32,14 @@ var _enemy_projs: Array[Dictionary] = []
 var _enemy_proj_tex: Texture2D
 
 
+func clear_texture_cache() -> void:
+	_textures_cache.clear()
+
+
+func _exit_tree() -> void:
+	clear_texture_cache()
+
+
 func _ready() -> void:
 	_preload_enemy_textures()
 	_enemy_proj_tex = SimBridge.load_texture_or_fallback(

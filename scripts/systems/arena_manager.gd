@@ -162,15 +162,22 @@ func _start_endless_majin_intro() -> void:
 	card.offset_bottom = 100
 	layer.add_child(card)
 
+	var ogg_path := "res://assets/audio/music/endless_majin.ogg"
 	var music_path := "res://assets/audio/music/endless_majin.mp3"
 	var stream: AudioStream = null
-	if ResourceLoader.exists(music_path):
+	if ResourceLoader.exists(ogg_path):
+		stream = load(ogg_path) as AudioStream
+	if stream == null and FileAccess.file_exists(ogg_path):
+		stream = AudioStreamOggVorbis.load_from_file(ogg_path)
+	if stream == null and ResourceLoader.exists(music_path):
 		stream = load(music_path) as AudioStream
 	if stream == null and FileAccess.file_exists(music_path):
 		stream = AudioStreamMP3.load_from_file(music_path)
 	if stream:
 		if stream is AudioStreamMP3:
 			(stream as AudioStreamMP3).loop = false
+		elif stream is AudioStreamOggVorbis:
+			(stream as AudioStreamOggVorbis).loop = false
 		var mp := AudioStreamPlayer.new()
 		mp.name = "EndlessMusicPlayer"
 		mp.process_mode = Node.PROCESS_MODE_PAUSABLE
