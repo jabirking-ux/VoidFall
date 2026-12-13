@@ -52,9 +52,9 @@ func _ready() -> void:
 		get_tree().set_auto_accept_quit(false)
 		GameState.is_hacker_fight = false
 		if player:
-			player.max_hp = 300.0
-			player.current_hp = 300.0
-			GameState.hp_changed.emit(300.0, 300.0)
+			player.max_hp = 600.0
+			player.current_hp = 600.0
+			GameState.hp_changed.emit(600.0, 600.0)
 		_pending_endless_intro = true
 		_pending_bonus_levels = 2
 		GameState.add_xp(GameState.next_xp_threshold)
