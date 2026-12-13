@@ -339,6 +339,47 @@ impl VoidfallSim {
             1.0
         }
     }
+
+    #[func]
+    fn compute_spiral_velocities(
+        &self,
+        count: i32,
+        base_speed: f32,
+        alt_speed: f32,
+        angle_offset: f32,
+    ) -> PackedFloat32Array {
+        let mut out = PackedFloat32Array::new();
+        let n = count.max(1) as usize;
+        for i in 0..n {
+            let ang = angle_offset + std::f32::consts::TAU * (i as f32) / (n as f32);
+            let spd = if i % 2 == 0 { base_speed } else { alt_speed };
+            out.push(ang.cos() * spd);
+            out.push(ang.sin() * spd);
+        }
+        out
+    }
+
+    #[func]
+    fn compute_xp_for_level(&self, level: i32) -> i32 {
+        let lv = level.max(1) as f32;
+        (10.0 + lv * 6.0 + lv * lv * 1.4).round() as i32
+    }
+
+    #[func]
+    fn compute_crit_damage(
+        &mut self,
+        raw_damage: f32,
+        armor: f32,
+        crit_chance: f32,
+        crit_mult: f32,
+    ) -> PackedFloat32Array {
+        let mut out = PackedFloat32Array::new();
+        let is_crit = self.next_unit_f32() < crit_chance;
+        let dmg = (raw_damage - armor).max(1.0) * if is_crit { crit_mult } else { 1.0 };
+        out.push(dmg);
+        out.push(if is_crit { 1.0 } else { 0.0 });
+        out
+    }
 }
 
 fn props_to_godot_array(props: &[ArenaProp]) -> Array<VarDictionary> {
