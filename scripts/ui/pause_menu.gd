@@ -124,9 +124,10 @@ func _bind_button_feedback(btn: Button) -> void:
 	btn.focus_entered.connect(func() -> void:
 		if DisplayServer.get_name() == "headless":
 			return
-		var prev_tw: Variant = btn.get_meta("_scale_tween", null)
-		if prev_tw is Tween and (prev_tw as Tween).is_valid():
-			(prev_tw as Tween).kill()
+		if btn.has_meta("_scale_tween"):
+			var prev_tw: Variant = btn.get_meta("_scale_tween", null)
+			if prev_tw is Tween and (prev_tw as Tween).is_valid():
+				(prev_tw as Tween).kill()
 		btn.pivot_offset = btn.size * 0.5
 		var tw := btn.create_tween()
 		tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -136,9 +137,10 @@ func _bind_button_feedback(btn: Button) -> void:
 	btn.focus_exited.connect(func() -> void:
 		if DisplayServer.get_name() == "headless":
 			return
-		var prev_tw: Variant = btn.get_meta("_scale_tween", null)
-		if prev_tw is Tween and (prev_tw as Tween).is_valid():
-			(prev_tw as Tween).kill()
+		if btn.has_meta("_scale_tween"):
+			var prev_tw: Variant = btn.get_meta("_scale_tween", null)
+			if prev_tw is Tween and (prev_tw as Tween).is_valid():
+				(prev_tw as Tween).kill()
 		btn.pivot_offset = btn.size * 0.5
 		var tw := btn.create_tween()
 		tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)

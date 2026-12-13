@@ -113,6 +113,8 @@ func recalculate_stats(reset_hp: bool = false) -> void:
 	max_hp = maxf(10.0, base_hp)
 	if GameState.is_hacker_fight:
 		max_hp = 700.0
+	elif GameState.is_majin_stage():
+		max_hp = maxf(max_hp, 600.0)
 
 	if reset_hp:
 		current_hp = max_hp
