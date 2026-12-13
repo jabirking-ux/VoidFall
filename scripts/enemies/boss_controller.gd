@@ -338,7 +338,7 @@ func get_attack_patterns() -> Array[String]:
 			else:
 				patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		"majin_sonic":
-			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp", "spin_roll", "encore_laser_cross", "eternal_laugh_ring", "clone_ambush_ring", "clone_choir_barrage"]
+			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp", "spin_roll", "encore_laser_cross", "eternal_laugh_ring", "clone_ambush_ring", "clone_choir_barrage", "mazin_mirror_wall", "endless_encore_swarm", "sega_cd_time_warp"]
 			if phase >= 2:
 				patterns.append_array(["double_clone_ambush", "rhythm_note_spiral", "sega_flash_double_ring"])
 		_:
@@ -626,6 +626,30 @@ func _start_telegraph_for_pattern(pattern: String) -> void:
 				"max_timer": 0.42 if phase == 1 else 0.32,
 				"target_pos": position,
 				"radius": 46.0
+			}
+		"mazin_mirror_wall":
+			_active_telegraph = {
+				"type": "mazin_mirror_wall",
+				"timer": 0.44 if phase == 1 else 0.34,
+				"max_timer": 0.44 if phase == 1 else 0.34,
+				"target_pos": player.global_position,
+				"radius": 52.0
+			}
+		"endless_encore_swarm":
+			_active_telegraph = {
+				"type": "endless_encore_swarm",
+				"timer": 0.46 if phase == 1 else 0.34,
+				"max_timer": 0.46 if phase == 1 else 0.34,
+				"target_pos": player.global_position,
+				"radius": 62.0
+			}
+		"sega_cd_time_warp":
+			_active_telegraph = {
+				"type": "sega_cd_time_warp",
+				"timer": 0.45 if phase == 1 else 0.34,
+				"max_timer": 0.45 if phase == 1 else 0.34,
+				"target_pos": position,
+				"radius": 56.0
 			}
 		"double_clone_ambush":
 			var dbl_pts: Array[Vector2] = []
@@ -1059,6 +1083,69 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 						enemy_manager.spawn_enemy_projectile(position, dir * (170.0 + 40.0 * float(k)), damage * 0.65, "res://assets/svg/projectiles/majin_note_bolt.svg")
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.45 if phase == 1 else 1.10
+		"mazin_mirror_wall":
+			var to_p := (player.global_position - position).normalized()
+			var perp := Vector2(-to_p.y, to_p.x)
+			var wall_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			for i in range(-2, 3):
+				var c_pos := position + to_p * 48.0 + perp * (float(i) * 34.0)
+				c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
+				c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
+				var sp: Sprite2D = null
+				if get_parent() != null:
+					sp = Sprite2D.new()
+					sp.texture = wall_tex
+					sp.position = c_pos
+					sp.scale = Vector2(0.92, 0.92)
+					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.z_index = 4
+					get_parent().add_child(sp)
+				_majin_clones.append({
+					"pos": c_pos,
+					"life": 1.30,
+					"max_life": 1.30,
+					"speed": 135.0 if phase == 1 else 158.0,
+					"sprite": sp
+				})
+				enemy_manager.spawn_enemy_projectile(c_pos, to_p * 200.0, damage * 0.62, "res://assets/svg/projectiles/majin_note_bolt.svg")
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 1.55 if phase == 1 else 1.20
+		"endless_encore_swarm":
+			var center_sw: Vector2 = saved.get("target_pos", player.global_position)
+			var sw_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			for i in range(7):
+				var ang := (TAU / 7.0) * float(i) + 0.3
+				var c_pos := center_sw + Vector2.from_angle(ang) * 125.0
+				c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
+				c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
+				var sp: Sprite2D = null
+				if get_parent() != null:
+					sp = Sprite2D.new()
+					sp.texture = sw_tex
+					sp.position = c_pos
+					sp.scale = Vector2(0.92, 0.92)
+					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.z_index = 4
+					get_parent().add_child(sp)
+				_majin_clones.append({
+					"pos": c_pos,
+					"life": 1.40,
+					"max_life": 1.40,
+					"speed": 130.0 if phase == 1 else 155.0,
+					"sprite": sp
+				})
+			AudioManager.play_sfx("boss_warn")
+			_attack_timer = 1.65 if phase == 1 else 1.25
+		"sega_cd_time_warp":
+			GameState.boss_defeated.emit("MAJIN SONIC: [TIME_STONE] > WARP_LOOP()")
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_cd_warp.svg", position, 0.6, 2.3, 0.45)
+			for i in range(10):
+				var dir1 := Vector2.from_angle((TAU / 10.0) * float(i))
+				var dir2 := Vector2.from_angle((TAU / 10.0) * float(i) + 0.31)
+				enemy_manager.spawn_enemy_projectile(position, dir1 * 185.0, damage * 0.65, "res://assets/svg/projectiles/majin_ring_saw.svg")
+				enemy_manager.spawn_enemy_projectile(position, dir2 * 145.0, damage * 0.60, "res://assets/svg/projectiles/majin_stare_orb.svg")
+			AudioManager.play_sfx("explosion")
+			_attack_timer = 1.60 if phase == 1 else 1.20
 		"eternal_laugh_ring":
 			var ring_pos: Vector2 = saved.get("target_pos", player.global_position if is_instance_valid(player) else position)
 			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_laugh_ring.svg", ring_pos, 0.5, 2.2, 0.42)
@@ -1095,6 +1182,69 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 					enemy_manager.spawn_enemy_projectile(c_pos, c_aim * 205.0, damage * 0.65, "res://assets/svg/projectiles/majin_note_bolt.svg")
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.45 if phase == 1 else 1.10
+		"mazin_mirror_wall":
+			var to_p := (player.global_position - position).normalized()
+			var perp := Vector2(-to_p.y, to_p.x)
+			var wall_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			for i in range(-2, 3):
+				var c_pos := position + to_p * 48.0 + perp * (float(i) * 34.0)
+				c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
+				c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
+				var sp: Sprite2D = null
+				if get_parent() != null:
+					sp = Sprite2D.new()
+					sp.texture = wall_tex
+					sp.position = c_pos
+					sp.scale = Vector2(0.92, 0.92)
+					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.z_index = 4
+					get_parent().add_child(sp)
+				_majin_clones.append({
+					"pos": c_pos,
+					"life": 1.30,
+					"max_life": 1.30,
+					"speed": 135.0 if phase == 1 else 158.0,
+					"sprite": sp
+				})
+				enemy_manager.spawn_enemy_projectile(c_pos, to_p * 200.0, damage * 0.62, "res://assets/svg/projectiles/majin_note_bolt.svg")
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 1.55 if phase == 1 else 1.20
+		"endless_encore_swarm":
+			var center_sw: Vector2 = saved.get("target_pos", player.global_position)
+			var sw_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
+			for i in range(7):
+				var ang := (TAU / 7.0) * float(i) + 0.3
+				var c_pos := center_sw + Vector2.from_angle(ang) * 125.0
+				c_pos.x = clampf(c_pos.x, 32.0, ARENA_SIZE - 32.0)
+				c_pos.y = clampf(c_pos.y, 32.0, ARENA_SIZE - 32.0)
+				var sp: Sprite2D = null
+				if get_parent() != null:
+					sp = Sprite2D.new()
+					sp.texture = sw_tex
+					sp.position = c_pos
+					sp.scale = Vector2(0.92, 0.92)
+					sp.modulate = Color(0.65, 0.52, 1.0, 0.80)
+					sp.z_index = 4
+					get_parent().add_child(sp)
+				_majin_clones.append({
+					"pos": c_pos,
+					"life": 1.40,
+					"max_life": 1.40,
+					"speed": 130.0 if phase == 1 else 155.0,
+					"sprite": sp
+				})
+			AudioManager.play_sfx("boss_warn")
+			_attack_timer = 1.65 if phase == 1 else 1.25
+		"sega_cd_time_warp":
+			GameState.boss_defeated.emit("MAJIN SONIC: [TIME_STONE] > WARP_LOOP()")
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_cd_warp.svg", position, 0.6, 2.3, 0.45)
+			for i in range(10):
+				var dir1 := Vector2.from_angle((TAU / 10.0) * float(i))
+				var dir2 := Vector2.from_angle((TAU / 10.0) * float(i) + 0.31)
+				enemy_manager.spawn_enemy_projectile(position, dir1 * 185.0, damage * 0.65, "res://assets/svg/projectiles/majin_ring_saw.svg")
+				enemy_manager.spawn_enemy_projectile(position, dir2 * 145.0, damage * 0.60, "res://assets/svg/projectiles/majin_stare_orb.svg")
+			AudioManager.play_sfx("explosion")
+			_attack_timer = 1.60 if phase == 1 else 1.20
 		"double_clone_ambush":
 			GameState.boss_defeated.emit("MAJIN SONIC: [DOUBLE_AMBUSH] > FUN IS INFINITE!")
 			var center_dbl: Vector2 = saved.get("target_pos", player.global_position if is_instance_valid(player) else position)
