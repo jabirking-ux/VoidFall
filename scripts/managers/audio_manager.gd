@@ -88,7 +88,7 @@ func _synth_chime(freq_start: float, freq_end: float, duration: float, gain: flo
 		var t := float(i) / float(count)
 		var freq := lerpf(freq_start, freq_end, 1.0 - pow(1.0 - t, 2.0))
 		phase += TAU * freq / float(SAMPLE_RATE)
-		var sample := sin(phase) * 0.72 + sin(phase * 2.0) * 0.20 + sin(phase * 3.0) * 0.08 * exp(-t * 8.0)
+		var sample := sin(phase) * 0.68 + sin(phase * 2.0) * 0.20 + sin(phase * 3.0) * 0.08 * exp(-t * 8.0) + sin(phase * 4.0) * 0.04 * exp(-t * 10.0)
 		var attack := minf(1.0, t / 0.06)
 		var tail := minf(1.0, (1.0 - t) / 0.08)
 		var env := attack * tail * exp(-t * 5.0) * gain
