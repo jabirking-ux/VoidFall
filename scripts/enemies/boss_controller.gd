@@ -628,6 +628,7 @@ func _start_telegraph_for_pattern(pattern: String) -> void:
 				"radius": 46.0
 			}
 		"mazin_mirror_wall":
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_mirror_wall.svg", position + (player.global_position - position).normalized() * 48.0, 0.8, 1.8, 0.35)
 			_active_telegraph = {
 				"type": "mazin_mirror_wall",
 				"timer": 0.44 if phase == 1 else 0.34,
@@ -1084,6 +1085,7 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.45 if phase == 1 else 1.10
 		"mazin_mirror_wall":
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_mirror_wall.svg", position + (player.global_position - position).normalized() * 48.0, 0.8, 1.8, 0.35)
 			var to_p := (player.global_position - position).normalized()
 			var perp := Vector2(-to_p.y, to_p.x)
 			var wall_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
@@ -1112,6 +1114,7 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 			_attack_timer = 1.55 if phase == 1 else 1.20
 		"endless_encore_swarm":
 			var center_sw: Vector2 = saved.get("target_pos", player.global_position)
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_encore_swarm.svg", center_sw, 0.6, 2.2, 0.40)
 			var sw_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
 			for i in range(7):
 				var ang := (TAU / 7.0) * float(i) + 0.3
@@ -1138,7 +1141,7 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 			_attack_timer = 1.65 if phase == 1 else 1.25
 		"sega_cd_time_warp":
 			GameState.boss_defeated.emit("MAJIN SONIC: [TIME_STONE] > WARP_LOOP()")
-			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_cd_warp.svg", position, 0.6, 2.3, 0.45)
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_time_stone_warp.svg", position, 0.6, 2.3, 0.45)
 			for i in range(10):
 				var dir1 := Vector2.from_angle((TAU / 10.0) * float(i))
 				var dir2 := Vector2.from_angle((TAU / 10.0) * float(i) + 0.31)
@@ -1183,6 +1186,7 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 			AudioManager.play_sfx("bolt")
 			_attack_timer = 1.45 if phase == 1 else 1.10
 		"mazin_mirror_wall":
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_mirror_wall.svg", position + (player.global_position - position).normalized() * 48.0, 0.8, 1.8, 0.35)
 			var to_p := (player.global_position - position).normalized()
 			var perp := Vector2(-to_p.y, to_p.x)
 			var wall_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
@@ -1211,6 +1215,7 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 			_attack_timer = 1.55 if phase == 1 else 1.20
 		"endless_encore_swarm":
 			var center_sw: Vector2 = saved.get("target_pos", player.global_position)
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_encore_swarm.svg", center_sw, 0.6, 2.2, 0.40)
 			var sw_tex := _load_svg_texture("res://assets/svg/enemies/majin_sonic_walk_0.svg", 0.5, Color(0.459, 0.369, 0.769))
 			for i in range(7):
 				var ang := (TAU / 7.0) * float(i) + 0.3
@@ -1237,7 +1242,7 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 			_attack_timer = 1.65 if phase == 1 else 1.25
 		"sega_cd_time_warp":
 			GameState.boss_defeated.emit("MAJIN SONIC: [TIME_STONE] > WARP_LOOP()")
-			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_cd_warp.svg", position, 0.6, 2.3, 0.45)
+			_spawn_majin_effect_sprite("res://assets/svg/effects/majin_time_stone_warp.svg", position, 0.6, 2.3, 0.45)
 			for i in range(10):
 				var dir1 := Vector2.from_angle((TAU / 10.0) * float(i))
 				var dir2 := Vector2.from_angle((TAU / 10.0) * float(i) + 0.31)
