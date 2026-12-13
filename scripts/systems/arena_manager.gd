@@ -52,7 +52,6 @@ func _ready() -> void:
 		get_tree().set_auto_accept_quit(false)
 		GameState.is_hacker_fight = false
 		if player:
-			player.base_max_hp = 600.0
 			player.max_hp = 600.0
 			player.current_hp = 600.0
 			GameState.hp_changed.emit(600.0, 600.0)
