@@ -301,6 +301,44 @@ impl VoidfallSim {
         z ^= z >> 31;
         ((z >> 40) as f32) / ((1u64 << 24) as f32)
     }
+
+    #[func]
+    fn compute_majin_ring_positions(
+        &self,
+        center_x: f32,
+        center_y: f32,
+        count: i32,
+        radius: f32,
+        angle_offset: f32,
+        arena_size: f32,
+    ) -> PackedFloat32Array {
+        let mut out = PackedFloat32Array::new();
+        let n = count.max(1) as usize;
+        let max_coord = (arena_size - 32.0).max(32.0);
+        for i in 0..n {
+            let ang = angle_offset + std::f32::consts::TAU * (i as f32) / (n as f32);
+            let px = (center_x + ang.cos() * radius).clamp(32.0, max_coord);
+            let py = (center_y + ang.sin() * radius).clamp(32.0, max_coord);
+            out.push(px);
+            out.push(py);
+        }
+        out
+    }
+
+    #[func]
+    fn compute_boss_phase_mult(&self, hp: f32, max_hp: f32) -> f32 {
+        if max_hp <= 0.0 {
+            return 1.0;
+        }
+        let ratio = hp / max_hp;
+        if ratio <= 0.25 {
+            1.35
+        } else if ratio <= 0.50 {
+            1.18
+        } else {
+            1.0
+        }
+    }
 }
 
 fn props_to_godot_array(props: &[ArenaProp]) -> Array<VarDictionary> {
