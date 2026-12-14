@@ -56,7 +56,7 @@ func _ready() -> void:
 			player.current_hp = 600.0
 			GameState.hp_changed.emit(600.0, 600.0)
 		_pending_endless_intro = true
-		_pending_bonus_levels = 2
+		_pending_bonus_levels = 5
 		GameState.add_xp(GameState.next_xp_threshold)
 
 
