@@ -163,7 +163,7 @@ func _on_boss_spawned(boss_name: String, max_hp: float) -> void:
 func _apply_majin_fake_hp_bar() -> void:
 	# Fun is infinite: the bar always reads 100% and spills off the right edge of the screen.
 	var label_name := "ORIGIN X MAJIN" if GameState.selected_stage_id == "origin_x" else "MAJIN SONIC"
-	_boss_name_label.text = "%s  [HP: ∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞]" % label_name
+	_boss_name_label.text = label_name
 	_boss_panel.clip_contents = false
 	_boss_hp_bar.clip_contents = false
 	_boss_hp_bar.pivot_offset = Vector2.ZERO
