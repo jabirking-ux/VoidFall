@@ -247,6 +247,7 @@ func _physics_process(delta: float) -> void:
 	if boss_id == "h4ck3r":
 		_step_allies(delta)
 		_step_hacker_aura(delta)
+		_step_hacker_passives(delta)
 	_step_majin_effects(delta)
 
 	_update_visuals(delta)
@@ -334,9 +335,9 @@ func get_attack_patterns() -> Array[String]:
 			patterns = ["spawn_mini_princes", "royal_attack", "dash_slam", "block"]
 		"h4ck3r":
 			if phase >= 3:
-				patterns = ["kernel_panic", "alt_f4_fakeout", "firewall_breach", "corrupt_blink", "glitch_teleport", "reverse_controls", "lag_spike", "spawn_ban_gems", "hack_barrage", "summon_all_kind"]
+				patterns = ["kernel_panic", "alt_f4_fakeout", "firewall_breach", "ddos_flood", "sql_injection", "corrupt_blink", "glitch_teleport", "reverse_controls", "lag_spike", "spawn_ban_gems", "hack_barrage", "summon_all_kind"]
 			else:
-				patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
+				patterns = ["reverse_controls", "lag_spike", "hitbox_desync", "memory_leak", "firewall_breach", "alt_f4_fakeout", "ddos_flood", "sql_injection", "spawn_ban_gems", "packet_loss", "corrupt_blink", "glitch_teleport", "hack_barrage", "summon_all_kind", "block"]
 		"majin_sonic":
 			patterns = ["infinite_clones", "musical_note_barrage", "fun_is_infinite_stare", "double_vision_swap", "sega_screen_flash", "sonic_cd_warp", "spin_roll", "encore_laser_cross", "eternal_laugh_ring", "clone_ambush_ring", "clone_choir_barrage", "mazin_mirror_wall", "endless_encore_swarm", "sega_cd_time_warp"]
 			if phase >= 2:
@@ -500,6 +501,22 @@ func _start_telegraph_for_pattern(pattern: String) -> void:
 				"max_timer": 0.55,
 				"target_pos": position,
 				"radius": 60.0
+			}
+		"ddos_flood":
+			_active_telegraph = {
+				"type": "ddos_flood",
+				"timer": 0.48,
+				"max_timer": 0.48,
+				"target_pos": position,
+				"radius": 58.0
+			}
+		"sql_injection":
+			_active_telegraph = {
+				"type": "sql_injection",
+				"timer": 0.40,
+				"max_timer": 0.40,
+				"target_pos": player.global_position,
+				"radius": 38.0
 			}
 		"spawn_ban_gems":
 			_active_telegraph = {
@@ -898,6 +915,23 @@ func _execute_telegraph_pattern(t_type: String, saved: Dictionary) -> void:
 				player.trigger_screen_shake(11.0)
 			AudioManager.play_sfx("explosion")
 			_attack_timer = 1.55
+		"ddos_flood":
+			GameState.boss_defeated.emit("H4CK3R: [DDOS_FLOOD] > flooding_arena_ports()")
+			var proj_svg := _get_boss_proj_svg()
+			for i in range(16):
+				var dir := Vector2.from_angle((TAU / 16.0) * float(i))
+				var spd := 175.0 if i % 2 == 0 else 230.0
+				enemy_manager.spawn_enemy_projectile(position, dir * spd, damage * 0.60, proj_svg)
+			AudioManager.play_sfx("explosion")
+			_attack_timer = 1.35
+		"sql_injection":
+			GameState.boss_defeated.emit("H4CK3R: [SQL_INJECTION] > DROP TABLE player_hp;")
+			var proj_svg := _get_boss_proj_svg()
+			var aim := (player.global_position - position).normalized()
+			for deg in [-16.0, -8.0, 0.0, 8.0, 16.0]:
+				enemy_manager.spawn_enemy_projectile(position, aim.rotated(deg_to_rad(deg)) * 285.0, damage * 0.68, proj_svg)
+			AudioManager.play_sfx("bolt")
+			_attack_timer = 1.15
 		"spawn_ban_gems":
 			var pm: PickupManager = enemy_manager.pickup_manager if enemy_manager else null
 			if pm:
@@ -1639,6 +1673,29 @@ func _spawn_hacker_aura() -> void:
 			sp.z_index = 2
 			add_child(sp)
 			_hacker_aura_nodes.append(sp)
+
+
+var _pulse_blink_timer: float = 4.2
+var _timer_range_timer: float = 5.0
+
+
+func _step_hacker_passives(delta: float) -> void:
+	# PulseBlink: periodic lateral micro-blink + 4-way glitch pulse.
+	_pulse_blink_timer -= delta
+	if _pulse_blink_timer <= 0.0:
+		_pulse_blink_timer = 3.2 if phase >= 2 else 4.5
+		if is_instance_valid(player):
+			var offset := Vector2.from_angle(randf() * TAU) * randf_range(55.0, 90.0)
+			position += offset
+			_clamp_pos()
+			var proj_svg := _get_boss_proj_svg()
+			for deg in [0.0, 90.0, 180.0, 270.0]:
+				enemy_manager.spawn_enemy_projectile(position, Vector2.from_angle(deg_to_rad(deg)) * 170.0, damage * 0.45, proj_svg)
+	# TimerRange: periodic attack-cooldown compression.
+	_timer_range_timer -= delta
+	if _timer_range_timer <= 0.0:
+		_timer_range_timer = 5.0
+		_attack_timer = maxf(0.15, _attack_timer - 0.35)
 
 
 func _step_hacker_aura(delta: float) -> void:
