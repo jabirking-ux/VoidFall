@@ -1675,7 +1675,7 @@ func _spawn_hacker_aura() -> void:
 			_hacker_aura_nodes.append(sp)
 
 
-var _pulse_blink_timer: float = 2.4
+var _pulse_blink_timer: float = 1.5
 var _timer_range_timer: float = 4.5
 var _lag_range_timer: float = 6.0
 var _backtrack_timer: float = 7.5
@@ -1686,7 +1686,7 @@ func _step_hacker_passives(delta: float) -> void:
 	# PulseBlink: frequent lateral micro-blink + 4-way glitch pulse.
 	_pulse_blink_timer -= delta
 	if _pulse_blink_timer <= 0.0:
-		_pulse_blink_timer = 1.7 if phase >= 2 else 2.4
+		_pulse_blink_timer = 0.8 if phase >= 2 else 1.5
 		if is_instance_valid(player):
 			var offset := Vector2.from_angle(randf() * TAU) * randf_range(55.0, 90.0)
 			position += offset
