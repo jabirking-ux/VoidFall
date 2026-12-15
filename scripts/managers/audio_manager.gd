@@ -227,9 +227,9 @@ func _synth_ambient_loop(stage_id: String = "") -> AudioStreamWAV:
 			[349.23, 440.0, 523.25, 698.46, 523.25, 440.0, 349.23, 329.63],
 			[277.18, 349.23, 440.0, 554.37, 440.0, 349.23, 277.18, 220.0],
 		]
-		arp_rate = 8.0
+		arp_rate = 10.0
 		bass_rate = 8.0
-		pad_gain = 0.30
+		pad_gain = 0.34
 	elif "thorn" in stage_id or "forest" in stage_id:
 		# E Dorian eerie woodland
 		bass_roots = [82.41, 98.0, 110.0, 92.50]
