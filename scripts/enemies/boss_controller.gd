@@ -1675,15 +1675,18 @@ func _spawn_hacker_aura() -> void:
 			_hacker_aura_nodes.append(sp)
 
 
-var _pulse_blink_timer: float = 4.2
-var _timer_range_timer: float = 5.0
+var _pulse_blink_timer: float = 2.4
+var _timer_range_timer: float = 4.5
+var _lag_range_timer: float = 6.0
+var _backtrack_timer: float = 7.5
+var _backtrack_saved_pos: Vector2 = Vector2.ZERO
 
 
 func _step_hacker_passives(delta: float) -> void:
-	# PulseBlink: periodic lateral micro-blink + 4-way glitch pulse.
+	# PulseBlink: frequent lateral micro-blink + 4-way glitch pulse.
 	_pulse_blink_timer -= delta
 	if _pulse_blink_timer <= 0.0:
-		_pulse_blink_timer = 3.2 if phase >= 2 else 4.5
+		_pulse_blink_timer = 1.7 if phase >= 2 else 2.4
 		if is_instance_valid(player):
 			var offset := Vector2.from_angle(randf() * TAU) * randf_range(55.0, 90.0)
 			position += offset
@@ -1691,11 +1694,42 @@ func _step_hacker_passives(delta: float) -> void:
 			var proj_svg := _get_boss_proj_svg()
 			for deg in [0.0, 90.0, 180.0, 270.0]:
 				enemy_manager.spawn_enemy_projectile(position, Vector2.from_angle(deg_to_rad(deg)) * 170.0, damage * 0.45, proj_svg)
-	# TimerRange: periodic attack-cooldown compression.
+	# TimerRange: teleport near player, trigger lag stutter, and speed up.
 	_timer_range_timer -= delta
 	if _timer_range_timer <= 0.0:
-		_timer_range_timer = 5.0
+		_timer_range_timer = 4.5
+		if is_instance_valid(player):
+			position = player.global_position + Vector2.from_angle(randf() * TAU) * randf_range(70.0, 120.0)
+			_clamp_pos()
+		speed = minf(speed * 1.06, 130.0)
 		_attack_timer = maxf(0.15, _attack_timer - 0.35)
+		Engine.time_scale = 0.25
+		if is_inside_tree() and get_tree() != null:
+			get_tree().create_timer(0.22, true, false, true).timeout.connect(func() -> void:
+				Engine.time_scale = 1.0
+			)
+	# LagRange: proximity lag spike when player is within 160px.
+	_lag_range_timer -= delta
+	if _lag_range_timer <= 0.0:
+		_lag_range_timer = 6.0
+		if is_instance_valid(player) and position.distance_to(player.global_position) <= 160.0:
+			GameState.boss_defeated.emit("H4CK3R: [LAG_RANGE] > packet_jitter()")
+			Engine.time_scale = 0.20
+			if is_inside_tree() and get_tree() != null:
+				get_tree().create_timer(0.28, true, false, true).timeout.connect(func() -> void:
+					Engine.time_scale = 1.0
+				)
+	# Backtrack: periodically rewinds position and recovers 8 HP.
+	_backtrack_timer -= delta
+	if _backtrack_timer <= 0.0:
+		_backtrack_timer = 7.5
+		if _backtrack_saved_pos != Vector2.ZERO:
+			position = _backtrack_saved_pos
+			_clamp_pos()
+			hp = minf(max_hp, hp + 8.0)
+			GameState.boss_hp_changed.emit(hp, max_hp)
+			GameState.boss_defeated.emit("H4CK3R: [BACKTRACK] > rolling_back_state()")
+		_backtrack_saved_pos = position
 
 
 func _step_hacker_aura(delta: float) -> void:
