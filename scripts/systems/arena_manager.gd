@@ -75,7 +75,7 @@ func _process(_delta: float) -> void:
 		_start_endless_majin_intro()
 	if _endless_music_player != null and is_instance_valid(_endless_music_player) and _endless_music_player.playing and _endless_music_player.stream != null:
 		var len_sec := _endless_music_player.stream.get_length()
-		if len_sec > 5.0 and _endless_music_player.get_playback_position() >= len_sec - 3.0:
+		if len_sec > 6.5 and _endless_music_player.get_playback_position() >= len_sec - 4.5:
 			_endless_music_player.play(2.0)
 
 
