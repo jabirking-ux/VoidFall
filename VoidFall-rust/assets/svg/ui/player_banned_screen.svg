@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" shape-rendering="crispEdges">
+  <rect width="1280" height="720" fill="#040614"/>
+  <!-- Glitch scanlines -->
+  <g opacity="0.25">
+    <rect x="0" y="64" width="1280" height="4" fill="#13389e"/>
+    <rect x="0" y="148" width="1280" height="2" fill="#ff254e"/>
+    <rect x="0" y="290" width="1280" height="6" fill="#0a1a5c"/>
+    <rect x="0" y="420" width="1280" height="3" fill="#1e4fd6"/>
+    <rect x="0" y="560" width="1280" height="5" fill="#ff254e"/>
+    <rect x="0" y="650" width="1280" height="3" fill="#13389e"/>
+  </g>
+  <!-- Center terminal frame -->
+  <rect x="220" y="130" width="840" height="420" fill="#070b24" stroke="#1e4fd6" stroke-width="6"/>
+  <rect x="232" y="142" width="816" height="396" fill="none" stroke="#ff254e" stroke-width="2" opacity="0.7"/>
+  <!-- Top bar -->
+  <rect x="220" y="130" width="840" height="44" fill="#0d1b4c"/>
+  <rect x="240" y="144" width="16" height="16" fill="#ff254e"/>
+  <rect x="266" y="144" width="16" height="16" fill="#5c8aff"/>
+  <rect x="292" y="144" width="16" height="16" fill="#1e4fd6"/>
+  <!-- Ban Hammer / Dark Blue Gem icon -->
+  <g transform="translate(592, 195) scale(8)">
+    <path d="M5 1h2v1h1v2h1v4H8v2H7v1H5v-1H4V8H3V4h1V2h1V1z" fill="#04071a"/>
+    <rect x="5" y="2" width="2" height="8" fill="#0a1a5c"/>
+    <rect x="4" y="4" width="4" height="4" fill="#13389e"/>
+    <rect x="5" y="3" width="2" height="5" fill="#1e4fd6"/>
+    <rect x="5" y="3" width="1" height="3" fill="#5c8aff"/>
+  </g>
+  <!-- BANNED text -->
+  <text x="640" y="355" text-anchor="middle" font-family="monospace" font-size="68" font-weight="bold" fill="#ff254e" letter-spacing="8">BANNED</text>
+  <text x="640" y="405" text-anchor="middle" font-family="monospace" font-size="24" fill="#5c8aff" letter-spacing="3">H4CK3R: /ban Player --reason="TRAP_GEM_COLLECTED"</text>
+  <text x="640" y="452" text-anchor="middle" font-family="monospace" font-size="20" fill="#9fb8ff">CONNECTION TERMINATED. YOU MUST REJOIN.</text>
+  <text x="640" y="505" text-anchor="middle" font-family="monospace" font-size="16" fill="#ff6b85" opacity="0.85">[ERR_PLAYER_BANNED_0x4F4] // ALL INPUTS LOCKED</text>
+</svg>

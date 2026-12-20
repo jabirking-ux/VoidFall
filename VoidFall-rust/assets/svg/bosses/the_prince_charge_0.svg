@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges">
+  <g id="shadow">
+    <ellipse cx="22" cy="44" rx="14" ry="2" fill="#120e1f"/>
+  </g>
+  <g id="cape_trail">
+    <polygon points="2,14 18,16 16,32 4,34 8,24" fill="#0b0914"/>
+    <polygon points="3,15 17,17 15,31 5,32 9,24" fill="#a41623"/>
+    <polygon points="6,18 15,19 14,27 7,28" fill="#f7254e"/>
+  </g>
+  <g id="body">
+    <polygon points="14,16 28,14 30,36 16,36" fill="#0b0914"/>
+    <polygon points="15,17 27,15 29,35 17,35" fill="#4a3b75"/>
+    <rect x="19" y="18" width="6" height="10" fill="#f4c430"/>
+  </g>
+  <g id="head">
+    <polygon points="20,9 30,9 31,16 21,16" fill="#0b0914"/>
+    <polygon points="21,10 29,10 30,15 22,15" fill="#f1ecf8"/>
+    <polygon points="20,6 22,9 25,5 28,9 30,6 30,10 20,10" fill="#f4c430"/>
+    <rect x="26" y="12" width="3" height="2" fill="#4cc9f0"/>
+  </g>
+  <g id="lance">
+    <polygon points="22,20 46,23 22,26" fill="#0b0914"/>
+    <polygon points="23,21 44,23 23,25" fill="#f4c430"/>
+    <polygon points="30,22 43,23 30,24" fill="#f1ecf8"/>
+  </g>
+</svg>

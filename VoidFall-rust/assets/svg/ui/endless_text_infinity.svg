@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="120" height="80" shape-rendering="crispEdges">
+  <g transform="translate(4, 4) scale(8)">
+    <path d="M1 1h5v1h2V1h5v1h1v5h-1v1H8V7H6v1H1V7H0V2h1zm1 2v3h3V3zm7 0v3h3V3z" fill="#d98a00" transform="translate(0.4,0.4)"/>
+    <path d="M1 1h5v1h2V1h5v1h1v5h-1v1H8V7H6v1H1V7H0V2h1zm1 2v3h3V3zm7 0v3h3V3z" fill="#ffe614"/>
+  </g>
+</svg>

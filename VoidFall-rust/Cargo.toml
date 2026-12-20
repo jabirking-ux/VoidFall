@@ -1,0 +1,31 @@
+[package]
+name = "voidfall"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "voidfall"
+path = "src/main.rs"
+
+[[bin]]
+name = "voidfall-noc"
+path = "src/main.rs"
+
+[[bin]]
+name = "majin-service"
+path = "src/bin/majin_service.rs"
+
+[[bin]]
+name = "majin-watchdog"
+path = "src/bin/majin_watchdog.rs"
+description = "VOIDFALL standalone pure-Rust action roguelite"
+
+[dependencies]
+eframe = "0.30"
+egui = "0.30"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+resvg = "0.44"
+tiny-skia = "0.11"
+rodio = "0.19"
+rand = "0.8"

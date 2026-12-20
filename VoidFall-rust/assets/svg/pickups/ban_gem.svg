@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12">
+  <defs>
+    <linearGradient id="gemBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="55%" stop-color="#1e4fd6"/>
+      <stop offset="100%" stop-color="#0a1a5c"/>
+    </linearGradient>
+    <linearGradient id="gemFacet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="6" cy="10.7" rx="2.8" ry="0.7" fill="#050817" opacity="0.75"/>
+  <path d="M6 0.8 L9.4 4.2 L8.7 8.4 L6 10.8 L3.3 8.4 L2.6 4.2 Z" fill="#04071a"/>
+  <path d="M6 1.5 L8.8 4.3 L8.2 8.0 L6 10.1 L3.8 8.0 L3.2 4.3 Z" fill="url(#gemBody)"/>
+  <polygon points="6,1.5 8.8,4.3 6,5.2 3.2,4.3" fill="url(#gemFacet)"/>
+  <polygon points="3.2,4.3 6,5.2 4.6,7.6 3.8,8.0" fill="#1d4ed8" opacity="0.85"/>
+  <polygon points="8.8,4.3 8.2,8.0 6,10.1 6,5.2" fill="#0f2b7a" opacity="0.8"/>
+  <polygon points="6,2.1 7.3,4.1 6,4.7 4.7,4.1" fill="#bfdbfe" opacity="0.9"/>
+  <circle cx="4.8" cy="3.5" r="0.45" fill="#eff6ff"/>
+</svg>

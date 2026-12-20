@@ -1,0 +1,100 @@
+{
+  "stages": [
+    {
+      "id": "forgotten_forest",
+      "name": "Forgotten Forest",
+      "description": "Overgrown ancient woods tainted by encroaching void rifts.",
+      "biome_palette": "forest",
+      "boss_id": "thorn_warden",
+      "duration_sec": 600.0,
+      "unlocked_by_default": true,
+      "ground_tile": "res://assets/svg/environment/forest_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/forest_tree.svg",
+      "hazard_sprite": "res://assets/svg/environment/void_bramble.svg"
+    },
+    {
+      "id": "ancient_ruins",
+      "name": "Ancient Ruins",
+      "description": "Shattered obsidian courtyards where forgotten runes still pulse.",
+      "biome_palette": "ruins",
+      "boss_id": "rune_sovereign",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/ruins_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/ruins_pillar.svg",
+      "hazard_sprite": "res://assets/svg/environment/void_rift_hazard.svg"
+    },
+    {
+      "id": "volcanic_wasteland",
+      "name": "Volcanic Wasteland",
+      "description": "Scorched basalt crags and magma fissures beneath an ash sky.",
+      "biome_palette": "volcanic",
+      "boss_id": "archon_of_ashes",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/volcanic_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/volcanic_crag.svg",
+      "hazard_sprite": "res://assets/svg/environment/magma_vent.svg"
+    },
+    {
+      "id": "frozen_ruins",
+      "name": "Frozen Ruins",
+      "description": "Shattered glacial citadels where astral frost preserves ancient monoliths.",
+      "biome_palette": "frozen",
+      "boss_id": "glacial_monarch",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/frozen_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/frozen_obelisk.svg",
+      "hazard_sprite": "res://assets/svg/environment/frost_geyser.svg"
+    },
+    {
+      "id": "corrupted_temple",
+      "name": "Corrupted Temple",
+      "description": "A sunken obsidian sanctum pulsing with crimson-void rituals.",
+      "biome_palette": "temple",
+      "boss_id": "crimson_seraph",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/temple_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/temple_statue.svg",
+      "hazard_sprite": "res://assets/svg/environment/blood_altar_hazard.svg"
+    },
+    {
+      "id": "the_kingdom",
+      "name": "The Kingdom",
+      "description": "The gilded obsidian citadel where the fallen royal line awaits.",
+      "biome_palette": "the_kingdom",
+      "boss_id": "the_prince",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/ruins_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/temple_statue.svg",
+      "hazard_sprite": "res://assets/svg/environment/void_rift_hazard.svg"
+    },
+    {
+      "id": "endless_majin",
+      "name": "Endless Act ∞",
+      "description": "Fun is infinite. Face Majin Sonic (Dummy).",
+      "biome_palette": "ruins",
+      "boss_id": "majin_sonic",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/majin_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/majin_pillar.svg",
+      "hazard_sprite": "res://assets/svg/environment/majin_rift_hazard.svg"
+    },
+    {
+      "id": "origin_x",
+      "name": "Origin X ∞",
+      "description": "Infinity distorted. Face Origin X Majin.",
+      "biome_palette": "ruins",
+      "boss_id": "origin_x_majin",
+      "duration_sec": 600.0,
+      "unlocked_by_default": false,
+      "ground_tile": "res://assets/svg/environment/majin_ground.svg",
+      "obstacle_sprite": "res://assets/svg/environment/majin_pillar.svg",
+      "hazard_sprite": "res://assets/svg/environment/majin_rift_hazard.svg"
+    }
+  ]
+}

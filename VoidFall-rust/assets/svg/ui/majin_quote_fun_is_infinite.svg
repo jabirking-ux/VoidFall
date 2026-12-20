@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 56" width="420" height="56" shape-rendering="crispEdges">
+  <rect x="2" y="2" width="416" height="52" rx="6" fill="#07051a" stroke="#755ec4" stroke-width="3"/>
+  <rect x="6" y="6" width="408" height="44" rx="4" fill="none" stroke="#1442eb" stroke-width="1.5" opacity="0.8"/>
+  <!-- Mini Majin icon -->
+  <g transform="translate(14, 12) scale(2)">
+    <rect x="2" y="1" width="10" height="12" fill="#040d8c"/>
+    <rect x="3" y="3" width="8" height="9" fill="#755ec4"/>
+    <rect x="4" y="4" width="2" height="3" fill="#000000"/>
+    <rect x="8" y="4" width="2" height="3" fill="#000000"/>
+    <rect x="4" y="8" width="6" height="3" fill="#000000"/>
+  </g>
+  <!-- Pixel blocks spelling "FUN IS INFINITE!" -->
+  <g transform="translate(52, 16) scale(3)">
+    <!-- F U N -->
+    <path d="M0 0h4v1.5H1.5v1.5h2v1.5h-2V8H0z" fill="#ffe614"/>
+    <path d="M5 0h1.5v6.5h1.5V0H9.5v8H5z" fill="#ffe614"/>
+    <path d="M11 0h1.5l2 4.5V0H16v8h-1.5l-2-4.5V8H11z" fill="#ffe614"/>
+    <!-- I S -->
+    <path d="M19 0h3v1.5h-.75v5H22V8h-3V6.5h.75v-5H19z" fill="#c7ecff"/>
+    <path d="M23.5 0h4v1.5H25v1.5h2.5V8h-4V6.5H26V4.5h-2.5z" fill="#c7ecff"/>
+    <!-- I N F I N I T E ! -->
+    <path d="M31 0h3v1.5h-.75v5H34V8h-3V6.5h.75v-5H31z" fill="#ffffff"/>
+    <path d="M35.5 0H37l2 4.5V0h1.5v8H39l-2-4.5V8h-1.5z" fill="#ffffff"/>
+    <path d="M42 0h4v1.5h-2.5v1.5h2v1.5h-2V8H42z" fill="#ffffff"/>
+    <path d="M47.5 0h3v1.5h-.75v5h.75V8h-3V6.5h.75v-5h-.75z" fill="#ffffff"/>
+    <path d="M52 0h1.5l2 4.5V0H57v8h-1.5l-2-4.5V8H52z" fill="#ffffff"/>
+    <path d="M58.5 0h3v1.5h-.75v5h.75V8h-3V6.5h.75v-5h-.75z" fill="#ffffff"/>
+    <path d="M63 0h4.5v1.5H66V8h-1.5V1.5H63z" fill="#ffffff"/>
+    <path d="M69 0h4v1.5h-2.5v1.5h2v1.5h-2v2H73V8h-4z" fill="#ffffff"/>
+    <path d="M75 0h2v5.5h-2zm0 6.5h2V8h-2z" fill="#ff254e"/>
+  </g>
+</svg>

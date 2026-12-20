@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Crimson royal plume / tail -->
+  <polygon points="1,4 5,7 5,9 1,12 2.5,8" fill="#f7254e" stroke="#0b0914" stroke-width="0.75" stroke-linejoin="round"/>
+  <polygon points="2,6 5,7.5 5,8.5 2,10" fill="#a41623"/>
+  <!-- Golden lance body -->
+  <polygon points="4,6.5 11,6.5 11,9.5 4,9.5" fill="#f4c430" stroke="#0b0914" stroke-width="0.75"/>
+  <!-- Royal crossguard -->
+  <rect x="9" y="4.5" width="1.5" height="7" rx="0.5" fill="#f4c430" stroke="#0b0914" stroke-width="0.75"/>
+  <!-- Crimson/gold lance tip -->
+  <polygon points="10.5,5.5 15.5,8 10.5,10.5" fill="#f1ecf8" stroke="#0b0914" stroke-width="0.8" stroke-linejoin="round"/>
+  <polygon points="11,6.8 14.2,8 11,9.2" fill="#f7254e"/>
+</svg>

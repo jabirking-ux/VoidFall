@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" shape-rendering="crispEdges">
+  <g id="shadow">
+    <rect x="4" y="10" width="4" height="1" fill="#120e1f"/>
+  </g>
+  <g id="outline">
+    <path d="M5 1h2v1h1v2h1v4H8v2H7v1H5v-1H4V8H3V4h1V2h1V1z" fill="#0b0914"/>
+  </g>
+  <g id="body">
+    <rect x="5" y="2" width="2" height="8" fill="#103259"/>
+    <rect x="4" y="4" width="4" height="4" fill="#1f6fb2"/>
+    <rect x="5" y="3" width="2" height="5" fill="#4cc9f0"/>
+  </g>
+  <g id="highlights">
+    <rect x="5" y="3" width="1" height="3" fill="#caf0f8"/>
+    <rect x="4" y="4" width="1" height="1" fill="#caf0f8"/>
+  </g>
+</svg>

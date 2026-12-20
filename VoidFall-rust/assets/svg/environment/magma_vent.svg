@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <defs>
+    <radialGradient id="magmaPool" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="35%" stop-color="#ff7b00"/>
+      <stop offset="75%" stop-color="#c24914"/>
+      <stop offset="100%" stop-color="#5c2008"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="8" cy="8.5" rx="7.0" ry="5.2" fill="#0b0914"/>
+  <path d="M1.6 8.6 C1.8 5.4, 4.7 3.7, 8.0 3.8 C11.4 3.9, 14.3 5.7, 14.3 8.6 C14.3 11.4, 11.5 13.2, 8.0 13.1 C4.5 13.0, 1.4 11.5, 1.6 8.6 Z" fill="#2a161a"/>
+  <path d="M2.6 8.4 C3.0 6.1, 5.4 4.8, 8.1 4.9 C10.8 5.0, 13.1 6.3, 13.2 8.5 C13.3 10.6, 10.9 11.9, 8.0 11.9 C5.1 11.9, 2.3 10.5, 2.6 8.4 Z" fill="#382126"/>
+  <path d="M4.0 5.3 C5.3 4.8, 6.8 4.7, 8.0 4.9" fill="none" stroke="#6d434c" stroke-width="0.6" stroke-linecap="round"/>
+  <ellipse cx="8" cy="8.5" rx="4.4" ry="2.8" fill="url(#magmaPool)"/>
+  <ellipse cx="8" cy="8.3" rx="2.0" ry="1.0" fill="#ffd166" opacity="0.9"/>
+  <circle cx="6.2" cy="2.6" r="0.55" fill="#ff7b00" opacity="0.9"/>
+  <circle cx="10.2" cy="1.8" r="0.45" fill="#ffd166" opacity="0.9"/>
+  <circle cx="8.6" cy="3.1" r="0.35" fill="#ff9f1c" opacity="0.8"/>
+</svg>

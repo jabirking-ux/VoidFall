@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <circle cx="64" cy="64" r="58" fill="none" stroke="#11289c" stroke-width="6" stroke-dasharray="16 8" opacity="0.9"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#4cc9f0" stroke-width="4" stroke-dasharray="12 6" opacity="0.92"/>
+  <circle cx="64" cy="64" r="33" fill="none" stroke="#f2fbff" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.88"/>
+  <polygon points="82.0,64.0 122.0,68.0 122.0,60.0" fill="#f2fbff" opacity="0.9"/><polygon points="76.7,76.7 102.2,107.8 107.8,102.2" fill="#4cc9f0" opacity="0.9"/><polygon points="64.0,82.0 60.0,122.0 68.0,122.0" fill="#f2fbff" opacity="0.9"/><polygon points="51.3,76.7 20.2,102.2 25.8,107.8" fill="#4cc9f0" opacity="0.9"/><polygon points="46.0,64.0 6.0,60.0 6.0,68.0" fill="#f2fbff" opacity="0.9"/><polygon points="51.3,51.3 25.8,20.2 20.2,25.8" fill="#4cc9f0" opacity="0.9"/><polygon points="64.0,46.0 68.0,6.0 60.0,6.0" fill="#f2fbff" opacity="0.9"/><polygon points="76.7,51.3 107.8,25.8 102.2,20.2" fill="#4cc9f0" opacity="0.9"/>
+  <circle cx="64" cy="64" r="20" fill="#081458" opacity="0.72"/>
+  <circle cx="64" cy="64" r="11" fill="#f2fbff" opacity="0.95"/>
+</svg>

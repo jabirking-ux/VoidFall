@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
+  <g transform="translate(0,-1)">
+  <g id="shadow">
+    <rect x="2" y="13" width="12" height="2" fill="#120e1f"/>
+  </g>
+  <g id="body">
+    <!-- Hunched wolf/wraith outline -->
+    <rect x="3" y="4" width="9" height="6" fill="#0b0914"/>
+    <rect x="2" y="6" width="11" height="4" fill="#0b0914"/>
+    <!-- Ears -->
+    <rect x="3" y="2" width="2" height="2" fill="#0b0914"/>
+    <rect x="7" y="2" width="2" height="2" fill="#0b0914"/>
+    <!-- Tail -->
+    <rect x="12" y="5" width="3" height="2" fill="#0b0914"/>
+    <rect x="13" y="4" width="2" height="1" fill="#0b0914"/>
+    <!-- Legs idle -->
+    <rect x="3" y="10" width="2" height="4" fill="#0b0914"/>
+    <rect x="6" y="10" width="2" height="3" fill="#0b0914"/>
+    <rect x="10" y="10" width="2" height="4" fill="#0b0914"/>
+    <!-- Inner shadow fur -->
+    <rect x="4" y="5" width="7" height="4" fill="#1c162e"/>
+    <rect x="3" y="6" width="9" height="3" fill="#261d3d"/>
+    <rect x="12" y="5" width="2" height="1" fill="#2c164d"/>
+    <rect x="4" y="10" width="1" height="3" fill="#261d3d"/>
+    <rect x="10" y="10" width="1" height="3" fill="#261d3d"/>
+  </g>
+  <g id="armor">
+    <!-- Hunched spine ridge -->
+    <rect x="5" y="4" width="5" height="2" fill="#2c164d"/>
+    <rect x="6" y="5" width="4" height="1" fill="#5c2799"/>
+  </g>
+  <g id="details">
+    <!-- Glowing crimson eyes -->
+    <rect x="3" y="6" width="2" height="1" fill="#f7254e"/>
+    <rect x="6" y="6" width="1" height="1" fill="#f7254e"/>
+    <rect x="3" y="6" width="1" height="1" fill="#ff8fa3"/>
+    <!-- Steel claws -->
+    <rect x="2" y="13" width="2" height="1" fill="#9aa3b8"/>
+    <rect x="9" y="13" width="2" height="1" fill="#9aa3b8"/>
+  </g>
+  <g id="highlights">
+    <rect x="4" y="3" width="1" height="1" fill="#5c2799"/>
+    <rect x="8" y="3" width="1" height="1" fill="#5c2799"/>
+  </g>
+  </g>
+</svg>

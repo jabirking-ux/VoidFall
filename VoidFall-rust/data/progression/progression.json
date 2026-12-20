@@ -1,0 +1,86 @@
+{
+  "meta_upgrades": [
+    {
+      "id": "meta_might",
+      "name": "Void Infusion",
+      "description": "+5% Base Damage per rank.",
+      "max_rank": 5,
+      "base_cost": 40,
+      "cost_step": 35,
+      "stat": "might",
+      "per_rank": 0.05
+    },
+    {
+      "id": "meta_vitality",
+      "name": "Astral Vessel",
+      "description": "+15 Max HP per rank.",
+      "max_rank": 5,
+      "base_cost": 30,
+      "cost_step": 30,
+      "stat": "max_hp",
+      "per_rank": 15.0
+    },
+    {
+      "id": "meta_agility",
+      "name": "Rift Stride",
+      "description": "+4% Move Speed per rank.",
+      "max_rank": 5,
+      "base_cost": 35,
+      "cost_step": 30,
+      "stat": "move_speed_mult",
+      "per_rank": 0.04
+    },
+    {
+      "id": "meta_armor",
+      "name": "Obsidian Plating",
+      "description": "+1 Armor per rank.",
+      "max_rank": 3,
+      "base_cost": 60,
+      "cost_step": 50,
+      "stat": "armor",
+      "per_rank": 1.0
+    },
+    {
+      "id": "meta_greed",
+      "name": "Shard Harvester",
+      "description": "+15% Void Shards earned per rank.",
+      "max_rank": 5,
+      "base_cost": 45,
+      "cost_step": 40,
+      "stat": "shard_gain",
+      "per_rank": 0.15
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_blood",
+      "name": "First Shatter",
+      "description": "Defeat 100 enemies in a single run.",
+      "reward_shards": 50
+    },
+    {
+      "id": "slayer_1000",
+      "name": "Void Reaper",
+      "description": "Defeat 1,000 enemies total.",
+      "reward_shards": 100
+    },
+    {
+      "id": "harbinger_down",
+      "name": "Harbinger's End",
+      "description": "Defeat the Void Harbinger mini-boss.",
+      "reward_shards": 120
+    },
+    {
+      "id": "archon_slain",
+      "name": "Ashen Crown",
+      "description": "Defeat the Archon of Ashes and complete a run.",
+      "reward_shards": 300
+    },
+    {
+      "id": "weapon_evolved",
+      "name": "Ascended Arsenal",
+      "description": "Evolve any weapon during a run.",
+      "reward_shards": 80
+    }
+  ]
+}

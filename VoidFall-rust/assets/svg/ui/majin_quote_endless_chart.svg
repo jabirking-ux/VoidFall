@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 56" width="420" height="56" shape-rendering="crispEdges">
+  <rect x="2" y="2" width="416" height="52" rx="6" fill="#07051a" stroke="#755ec4" stroke-width="3"/>
+  <rect x="6" y="6" width="408" height="44" rx="4" fill="none" stroke="#1442eb" stroke-width="1.5" opacity="0.8"/>
+  <!-- FNF-style colored arrows -->
+  <g transform="translate(18, 16)">
+    <polygon points="10,0 20,12 14,12 14,24 6,24 6,12 0,12" fill="#c24b99"/>
+    <polygon points="34,24 44,12 38,12 38,0 30,0 30,12 24,12" fill="#00ffff"/>
+    <polygon points="48,12 60,2 60,8 72,8 72,16 60,16 60,22" fill="#12fa05"/>
+    <polygon points="100,12 88,2 88,8 76,8 76,16 88,16 88,22" fill="#f9393f"/>
+  </g>
+  <!-- Pixel "[ENDLESS_CHART]" + music notes -->
+  <g transform="translate(132, 16) scale(3)">
+    <path d="M0 0h4v1.5H1.5v1.5h2v1.5h-2v2H4V8H0z" fill="#c7ecff"/>
+    <path d="M5.5 0H7l2 4.5V0h1.5v8H9l-2-4.5V8H5.5z" fill="#c7ecff"/>
+    <path d="M12 0h3.5l1 1.5v5l-1 1.5H12zm1.5 1.5v5h1.5v-5z" fill="#c7ecff"/>
+    <path d="M18 0h1.5v6.5H22V8h-4z" fill="#c7ecff"/>
+    <path d="M23.5 0h4v1.5H25v1.5h2v1.5h-2v2h2.5V8h-4z" fill="#c7ecff"/>
+    <path d="M29 0h4v1.5h-2.5v1.5H33V8h-4V6.5h2.5v-2H29z" fill="#c7ecff"/>
+    <path d="M34.5 0h4v1.5H36v1.5h2.5V8h-4V6.5H37v-2h-2.5z" fill="#c7ecff"/>
+    <!-- Music notes -->
+    <path d="M44 1h2v5h-2zm2 0h3v1.5h-3z" fill="#ffe614"/>
+    <rect x="42" y="5" width="4" height="3" fill="#ffe614"/>
+    <path d="M52 1h5v1.5h-5zm0 0h1.5v5H52zm3.5 0H57v5h-1.5z" fill="#755ec4"/>
+    <rect x="50" y="5" width="3" height="3" fill="#755ec4"/>
+    <rect x="54" y="5" width="3" height="3" fill="#755ec4"/>
+  </g>
+</svg>

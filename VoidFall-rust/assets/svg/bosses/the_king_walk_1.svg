@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" shape-rendering="crispEdges">
+  <g transform="translate(0,-1)">
+  <g id="shadow">
+    <ellipse cx="24" cy="45" rx="14" ry="2" fill="#120e1f"/>
+    <ellipse cx="24" cy="44" rx="10" ry="1" fill="#261d3d"/>
+  </g>
+  <g id="royal_mantle">
+    <path d="M9,16 L39,16 L42,41 L32,39 L24,43 L16,39 L6,41 Z" fill="#0b0914"/>
+    <path d="M10,17 L38,17 L40,39 L32,37 L24,41 L16,37 L8,39 Z" fill="#540b18"/>
+    <path d="M13,18 L35,18 L36,36 L24,39 L12,36 Z" fill="#a41623"/>
+    <rect x="11" y="17" width="26" height="2" fill="#f1ecf8"/>
+  </g>
+  <g id="plate_armor">
+    <polygon points="15,17 33,17 31,37 17,37" fill="#0b0914"/>
+    <polygon points="16,18 32,18 30,36 18,36" fill="#261d3d"/>
+    <polygon points="18,19 30,19 28,33 20,33" fill="#4a3b75"/>
+    <rect x="22" y="21" width="4" height="10" fill="#f4c430"/>
+    <rect x="19" y="24" width="10" height="2" fill="#f4c430"/>
+  </g>
+  <g id="pauldrons">
+    <polygon points="9,15 16,14 16,22 10,22" fill="#0b0914"/>
+    <polygon points="10,16 15,15 15,21 11,21" fill="#f4c430"/>
+    <polygon points="32,14 39,15 38,22 32,22" fill="#0b0914"/>
+    <polygon points="33,15 38,16 37,21 33,21" fill="#f4c430"/>
+  </g>
+  <g id="crown_and_head">
+    <polygon points="18,9 30,9 31,17 17,17" fill="#0b0914"/>
+    <polygon points="19,10 29,10 30,16 18,16" fill="#261d3d"/>
+    <rect x="20" y="12" width="3" height="2" fill="#f7254e"/>
+    <rect x="25" y="12" width="3" height="2" fill="#f7254e"/>
+    <polygon points="16,9 18,2 21,6 24,1 27,6 30,2 32,9" fill="#0b0914"/>
+    <polygon points="17,9 18,3 21,7 24,2 27,7 30,3 31,9" fill="#f4c430"/>
+    <rect x="23" y="5" width="2" height="2" fill="#f7254e"/>
+  </g>
+  <g id="greatsword">
+    <rect x="38" y="4" width="4" height="28" fill="#0b0914"/>
+    <rect x="39" y="5" width="2" height="26" fill="#f1ecf8"/>
+    <rect x="36" y="31" width="8" height="2" fill="#f4c430"/>
+    <rect x="39" y="33" width="2" height="5" fill="#a41623"/>
+  </g>
+  </g>
+</svg>

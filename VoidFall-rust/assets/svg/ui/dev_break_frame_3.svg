@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#060414" opacity="0.90"/>
+  <!-- Scattered broken Dev Console shards -->
+  <polygon points="150,240 210,210 230,260 165,275" fill="#0d0921" stroke="#755ec4" stroke-width="3"/>
+  <polygon points="270,255 340,235 355,280 285,290" fill="#0d0921" stroke="#ff254e" stroke-width="3"/>
+  <polygon points="400,230 475,245 455,285 390,270" fill="#0d0921" stroke="#1442eb" stroke-width="3"/>
+  <!-- Center grinning Majin Sonic -->
+  <g transform="translate(256, 70) scale(2)">
+    <circle cx="32" cy="32" r="26" fill="#040d8c" stroke="#000000" stroke-width="3"/>
+    <ellipse cx="32" cy="36" rx="16" ry="20" fill="#755ec4" stroke="#000000" stroke-width="2"/>
+    <rect x="21" y="24" width="7" height="9" fill="#000000"/>
+    <rect x="36" y="24" width="7" height="9" fill="#000000"/>
+    <path d="M20 38 Q32 56 44 38 Z" fill="#000000"/>
+    <rect x="24" y="40" width="16" height="5" fill="#755ec4"/>
+  </g>
+  <!-- Pixel "NO DEV!" -->
+  <g transform="translate(232, 296) scale(3)">
+    <path d="M0 0h1.5l2 4.5V0H5v8H3.5l-2-4.5V8H0z" fill="#ff254e"/>
+    <path d="M7 0h4v8H7zm1.5 1.5v5h1v-5z" fill="#ff254e"/>
+    <path d="M15 0h3.5l1 1.5v5l-1 1.5H15zm1.5 1.5v5h1.5v-5z" fill="#ffe614"/>
+    <path d="M21 0h4v1.5h-2.5v1.5h2v1.5h-2v2H25V8h-4z" fill="#ffe614"/>
+    <path d="M26.5 0H28l1.5 5.5L31 0h1.5L30 8h-1.5z" fill="#ffe614"/>
+    <path d="M34 0h2v5.5h-2zm0 6.5h2V8h-2z" fill="#ff254e"/>
+  </g>
+</svg>

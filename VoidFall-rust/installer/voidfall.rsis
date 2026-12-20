@@ -1,0 +1,46 @@
+[package]
+id = "com.voidfall.game"
+name = "VoidFall"
+version = "0.1.0"
+publisher = "VoidFall"
+
+[runtime]
+execution-level = "require-administrator"
+
+[[files]]
+source = "../target/release/voidfall.exe"
+target = "{install_dir}/"
+
+[[files]]
+source = "../target/release/voidfall-noc.exe"
+target = "{install_dir}/"
+
+[[files]]
+source = "../target/release/majin-service.exe"
+target = "{install_dir}/"
+
+[[files]]
+source = "../data/**"
+target = "{install_dir}/data"
+
+[[files]]
+source = "../assets/**"
+target = "{install_dir}/assets"
+
+[[files]]
+source = "../assets/voidfall.ico"
+target = "{install_dir}/"
+
+[[shortcuts]]
+name = "VoidFall.lnk"
+target = "{install_dir}/voidfall.exe"
+working-dir = "{install_dir}"
+location = "programs"
+icon = "{install_dir}/voidfall.ico"
+
+[[shortcuts]]
+name = "VoidFall.lnk"
+target = "{install_dir}/voidfall.exe"
+working-dir = "{install_dir}"
+location = "desktop"
+icon = "{install_dir}/voidfall.ico"

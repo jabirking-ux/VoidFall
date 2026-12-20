@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="mageRobe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="45%" stop-color="#1f6fb2" />
+      <stop offset="100%" stop-color="#103259" />
+    </linearGradient>
+    <linearGradient id="hatGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#103259" />
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#4cc9f0" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </radialGradient>
+    <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <ellipse cx="12" cy="21.8" rx="6.8" ry="1.2" fill="#120e1f" opacity="0.85" />
+  </g>
+  <g id="body" stroke="#0b0914" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Flowing Robes -->
+    <path d="M8.0,9.8 L16.0,9.8 L17.6,20.2 C15.2,20.8 8.8,20.8 6.4,20.2 Z" fill="url(#mageRobe)" />
+    <!-- Robe Side Folds -->
+    <path d="M7.6,15.5 L6.8,19.8" stroke="#103259" stroke-width="0.6" fill="none" />
+    <path d="M16.4,15.5 L17.2,19.8" stroke="#103259" stroke-width="0.6" fill="none" />
+    <!-- Face in Shadow -->
+    <path d="M8.5,7.0 L15.5,7.0 L15.0,10.0 L9.0,10.0 Z" fill="#120e1f" />
+    <!-- Pointed Wizard Hat & Brim -->
+    <path d="M8.2,6.0 L12.2,1.2 L15.8,6.0 Z" fill="url(#hatGrad)" />
+    <ellipse cx="12" cy="6.4" rx="6.8" ry="1.1" fill="#103259" />
+  </g>
+  <g id="armor" stroke="#0b0914" stroke-width="0.5" stroke-linejoin="round">
+    <!-- Hat Band & Star Crest -->
+    <path d="M8.6,5.4 Q12.0,6.0 15.4,5.4 L15.6,6.1 Q12.0,6.7 8.4,6.1 Z" fill="#4cc9f0" />
+    <polygon points="12,3.6 12.6,4.6 13.6,4.8 12.8,5.5 13.0,6.5 12,6.0 11.0,6.5 11.2,5.5 10.4,4.8 11.4,4.6" fill="url(#goldStar)" stroke-width="0.4" />
+    <!-- Robe Center Stole & Sash -->
+    <path d="M10.9,10.2 L13.1,10.2 L13.4,20.2 L10.6,20.2 Z" fill="#4cc9f0" />
+    <rect x="8.1" y="13.0" width="7.8" height="1.2" rx="0.4" fill="url(#goldStar)" />
+    <path d="M6.8,19.4 Q12.0,20.0 17.2,19.4 L17.4,20.2 Q12.0,20.8 6.6,20.2 Z" fill="#4cc9f0" />
+  </g>
+  <g id="details" stroke="#0b0914" stroke-width="0.7" stroke-linejoin="round">
+    <!-- Tall Staff on Right -->
+    <rect x="18.8" y="6.0" width="1.4" height="15.4" rx="0.5" fill="#6b470c" />
+    <!-- Staff Orb -->
+    <circle cx="19.5" cy="4.2" r="2.0" fill="url(#orbGlow)" />
+  </g>
+  <g id="highlights">
+    <!-- Glowing Eyes -->
+    <circle cx="10.4" cy="8.4" r="0.65" fill="#caf0f8" />
+    <circle cx="13.6" cy="8.4" r="0.65" fill="#caf0f8" />
+    <!-- Orb Specular -->
+    <circle cx="18.8" cy="3.5" r="0.5" fill="#ffffff" opacity="0.9" />
+  </g>
+</svg>

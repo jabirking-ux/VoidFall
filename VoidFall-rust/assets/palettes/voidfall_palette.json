@@ -1,0 +1,86 @@
+{
+  "name": "VOIDFALL Master Palette",
+  "version": "1.0.0",
+  "pixel_grid": {
+    "unit_px": 1,
+    "character_viewbox": "0 0 24 24",
+    "enemy_small_viewbox": "0 0 16 16",
+    "enemy_medium_viewbox": "0 0 24 24",
+    "enemy_large_viewbox": "0 0 32 32",
+    "boss_viewbox": "0 0 48 48",
+    "weapon_viewbox": "0 0 16 16",
+    "projectile_viewbox": "0 0 12 12",
+    "tile_viewbox": "0 0 16 16",
+    "prop_viewbox": "0 0 32 32",
+    "icon_viewbox": "0 0 16 16"
+  },
+  "colors": {
+    "outline_primary": "#0b0914",
+    "outline_secondary": "#1c162e",
+    "shadow_deep": "#120e1f",
+    "shadow_mid": "#261d3d",
+
+    "void_dark": "#2c164d",
+    "void_mid": "#5c2799",
+    "void_bright": "#9d4edd",
+    "void_glow": "#e0aaff",
+
+    "astral_dark": "#103259",
+    "astral_mid": "#1f6fb2",
+    "astral_bright": "#4cc9f0",
+    "astral_glow": "#caf0f8",
+
+    "crimson_dark": "#540b18",
+    "crimson_mid": "#a41623",
+    "crimson_bright": "#f7254e",
+    "crimson_glow": "#ff8fa3",
+
+    "ember_dark": "#5c2008",
+    "ember_mid": "#c24914",
+    "ember_bright": "#ff7b00",
+    "ember_glow": "#ffd166",
+
+    "toxic_dark": "#14361e",
+    "toxic_mid": "#2d7a3c",
+    "toxic_bright": "#64df6b",
+    "toxic_glow": "#b7f79c",
+
+    "steel_dark": "#2b2d3c",
+    "steel_mid": "#555b70",
+    "steel_bright": "#9aa3b8",
+    "steel_highlight": "#e2e8f0",
+
+    "gold_dark": "#6b470c",
+    "gold_mid": "#c48b1c",
+    "gold_bright": "#f4c430",
+    "gold_highlight": "#fff3b0",
+
+    "forest_ground_dark": "#15241b",
+    "forest_ground_mid": "#1f3827",
+    "forest_ground_light": "#2d5235",
+    "forest_foliage_dark": "#1b3b2b",
+    "forest_foliage_mid": "#2f6b47",
+    "forest_foliage_light": "#4ca165",
+
+    "ruins_stone_dark": "#1e1b29",
+    "ruins_stone_mid": "#353147",
+    "ruins_stone_light": "#555070",
+
+    "volcanic_rock_dark": "#1f1215",
+    "volcanic_rock_mid": "#382126",
+    "volcanic_rock_light": "#57353c",
+
+    "ui_bg_dark": "#0f0c1a",
+    "ui_bg_panel": "#1a152b",
+    "ui_border": "#4a3b75",
+    "ui_border_highlight": "#9d4edd",
+    "ui_text_primary": "#f1ecf8",
+    "ui_text_muted": "#a398bf",
+
+    "rarity_common": "#9aa3b8",
+    "rarity_uncommon": "#64df6b",
+    "rarity_rare": "#4cc9f0",
+    "rarity_epic": "#9d4edd",
+    "rarity_evolution": "#f4c430"
+  }
+}

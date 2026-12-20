@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <defs>
+    <linearGradient id="steelBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="50%" stop-color="#9aa3b8" />
+      <stop offset="100%" stop-color="#555b70" />
+    </linearGradient>
+    <linearGradient id="darkArmor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#555b70" />
+      <stop offset="100%" stop-color="#2b2d3c" />
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#f4c430" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="hornGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#9aa3b8" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+  </defs>
+  <g id="shadow">
+    <ellipse cx="12" cy="21.8" rx="7.5" ry="1.3" fill="#120e1f" opacity="0.85" />
+  </g>
+  <g id="body" stroke="#0b0914" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Heavy Legs & Greaves (grounded) -->
+    <path d="M7.2,15.8 L10.8,15.8 L10.6,21.2 L7.0,21.2 Z" fill="url(#darkArmor)" />
+    <path d="M13.2,15.8 L16.8,15.8 L17.0,21.2 L13.4,21.2 Z" fill="url(#darkArmor)" />
+    <path d="M7.8,17.2 L10.0,17.2 L9.8,19.8 L7.9,19.8 Z" fill="#555b70" stroke="none" />
+    <path d="M14.0,17.2 L16.2,17.2 L16.1,19.8 L14.2,19.8 Z" fill="#555b70" stroke="none" />
+    <!-- Armored Torso (1px breath down) -->
+    <path d="M6.8,10.8 L17.2,10.8 L16.8,16.2 L7.2,16.2 Z" fill="url(#darkArmor)" />
+    <path d="M8.8,11.5 L15.2,11.5 L14.5,15.1 L9.5,15.1 Z" fill="url(#steelBody)" stroke-width="0.5" />
+    <!-- Horned Steel Helm (1px down) -->
+    <path d="M7.4,5.2 C7.4,3.8 16.6,3.8 16.6,5.2 L16.6,9.8 C16.6,10.5 7.4,10.5 7.4,9.8 Z" fill="url(#steelBody)" />
+    <!-- Left & Right Horns -->
+    <path d="M7.6,6.2 C6.2,5.8 5.2,4.4 5.8,2.4 C6.8,3.2 7.4,4.2 8.0,5.2 Z" fill="url(#hornGrad)" />
+    <path d="M16.4,6.2 C17.8,5.8 18.8,4.4 18.2,2.4 C17.2,3.2 16.6,4.2 16.0,5.2 Z" fill="url(#hornGrad)" />
+  </g>
+  <g id="armor" stroke="#0b0914" stroke-width="0.7" stroke-linejoin="round">
+    <!-- Massive Pauldrons -->
+    <path d="M3.6,11.2 C3.6,9.4 7.8,9.2 8.2,10.6 L8.0,14.2 C6.2,14.6 3.8,13.8 3.6,11.2 Z" fill="url(#steelBody)" />
+    <path d="M20.4,11.2 C20.4,9.4 16.2,9.2 15.8,10.6 L16.0,14.2 C17.8,14.6 20.2,13.8 20.4,11.2 Z" fill="url(#steelBody)" />
+    <!-- Belt & Buckle -->
+    <rect x="7.0" y="15.2" width="10.0" height="1.3" rx="0.4" fill="#2b2d3c" />
+    <rect x="10.8" y="15.0" width="2.4" height="1.7" rx="0.3" fill="url(#goldTrim)" />
+  </g>
+  <g id="details" stroke="#0b0914" stroke-width="0.7" stroke-linejoin="round">
+    <!-- Heavy Tower Shield on Left (1px down) -->
+    <path d="M1.6,11.6 L7.2,11.6 L7.2,19.2 C7.2,20.6 4.4,21.4 4.4,21.4 C4.4,21.4 1.6,20.6 1.6,19.2 Z" fill="url(#darkArmor)" />
+    <path d="M2.2,12.2 L6.6,12.2 L6.6,12.9 L2.2,12.9 Z" fill="url(#goldTrim)" stroke="none" />
+    <path d="M4.0,13.8 L4.8,13.8 L4.8,19.6 L4.0,19.6 Z" fill="url(#goldTrim)" stroke="none" />
+    <path d="M2.8,15.8 L6.0,15.8 L6.0,16.6 L2.8,16.6 Z" fill="url(#goldTrim)" stroke="none" />
+  </g>
+  <g id="highlights">
+    <!-- Glowing Visor Slit -->
+    <path d="M8.8,7.2 L15.2,7.2 L14.8,8.1 L9.2,8.1 Z" fill="#4cc9f0" stroke="#0b0914" stroke-width="0.4" />
+    <path d="M9.6,7.4 L14.4,7.4" stroke="#caf0f8" stroke-width="0.4" stroke-linecap="round" />
+    <!-- Specular Highlights -->
+    <path d="M9.5,4.9 C11.0,4.5 13.0,4.5 14.5,4.9" stroke="#f8fafc" stroke-width="0.6" stroke-linecap="round" fill="none" />
+    <path d="M4.6,10.5 C5.4,10.1 6.4,10.1 7.2,10.4" stroke="#f8fafc" stroke-width="0.5" stroke-linecap="round" fill="none" />
+    <path d="M16.8,10.4 C17.6,10.1 18.6,10.1 19.4,10.5" stroke="#f8fafc" stroke-width="0.5" stroke-linecap="round" fill="none" />
+  </g>
+</svg>

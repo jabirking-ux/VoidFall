@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <defs>
+    <radialGradient id="voidGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f3e8ff"/>
+      <stop offset="30%" stop-color="#c084fc"/>
+      <stop offset="65%" stop-color="#6b21a8"/>
+      <stop offset="100%" stop-color="#120e1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="8" cy="8" rx="7.2" ry="5.6" fill="#0b0914"/>
+  <path d="M1.8 8 C2.2 4.6, 5.2 2.8, 8.2 3.1 C11.8 3.4, 14.2 5.4, 14.0 8.2 C13.8 11.1, 10.9 12.9, 7.8 12.8 C4.6 12.7, 1.5 10.9, 1.8 8 Z" fill="#1b1030"/>
+  <ellipse cx="8" cy="8" rx="6.0" ry="4.5" fill="url(#voidGlow)"/>
+  <path d="M3.4 7.8 C4.4 5.5, 7.6 4.7, 10.6 5.8 C12.0 6.3, 12.8 7.5, 12.3 8.8 C11.5 10.4, 8.4 11.1, 5.7 10.1 C4.2 9.5, 3.0 8.7, 3.4 7.8 Z" fill="none" stroke="#9d4edd" stroke-width="0.65" opacity="0.75"/>
+  <ellipse cx="8" cy="8" rx="2.7" ry="1.6" fill="#e0aaff" opacity="0.9"/>
+  <ellipse cx="8" cy="8" rx="1.4" ry="0.75" fill="#faf5ff"/>
+  <circle cx="3.2" cy="4.2" r="0.55" fill="#c084fc" opacity="0.85"/>
+  <circle cx="12.6" cy="11.4" r="0.5" fill="#9d4edd" opacity="0.85"/>
+  <circle cx="12.8" cy="4.8" r="0.35" fill="#e0aaff" opacity="0.8"/>
+</svg>

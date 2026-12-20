@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" fill="#060414" opacity="0.88"/>
+  <!-- Left & right halves of shattered DEV CONSOLE -->
+  <g transform="translate(-26, -8) rotate(-7 240 180)">
+    <rect x="170" y="90" width="145" height="190" rx="8" fill="#0d0921" stroke="#755ec4" stroke-width="4"/>
+    <rect x="184" y="108" width="90" height="14" fill="#ffe614"/>
+    <rect x="184" y="140" width="110" height="24" rx="4" fill="#141c6b" stroke="#4cc9f0" stroke-width="2"/>
+    <rect x="184" y="180" width="100" height="16" fill="#755ec4"/>
+  </g>
+  <g transform="translate(28, 12) rotate(8 400 180)">
+    <rect x="325" y="90" width="145" height="190" rx="8" fill="#0d0921" stroke="#ff254e" stroke-width="4"/>
+    <rect x="430" y="104" width="24" height="24" rx="4" fill="#ff254e"/>
+    <rect x="340" y="140" width="110" height="24" rx="4" fill="#141c6b" stroke="#755ec4" stroke-width="2"/>
+    <rect x="340" y="180" width="100" height="16" fill="#ffe614"/>
+  </g>
+  <!-- Glitch lightning cracks -->
+  <path d="M320 60 L300 130 L335 165 L295 230 L330 300" fill="none" stroke="#ffe614" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M320 60 L300 130 L335 165 L295 230 L330 300" fill="none" stroke="#c7ecff" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Majin clones pulling apart -->
+  <g transform="translate(60, 110)">
+    <circle cx="32" cy="32" r="24" fill="#040d8c" stroke="#000000" stroke-width="3"/>
+    <ellipse cx="36" cy="36" rx="14" ry="18" fill="#755ec4" stroke="#000000" stroke-width="2"/>
+    <rect x="27" y="26" width="6" height="8" fill="#000000"/>
+    <rect x="39" y="26" width="6" height="8" fill="#000000"/>
+    <path d="M26 38 Q36 52 46 38 Z" fill="#000000"/>
+  </g>
+  <g transform="translate(510, 140)">
+    <circle cx="32" cy="32" r="24" fill="#040d8c" stroke="#000000" stroke-width="3"/>
+    <ellipse cx="28" cy="36" rx="14" ry="18" fill="#755ec4" stroke="#000000" stroke-width="2"/>
+    <rect x="19" y="26" width="6" height="8" fill="#000000"/>
+    <rect x="31" y="26" width="6" height="8" fill="#000000"/>
+    <path d="M18 38 Q28 52 38 38 Z" fill="#000000"/>
+  </g>
+</svg>
