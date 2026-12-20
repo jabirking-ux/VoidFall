@@ -1,0 +1,43 @@
+name: Release VoidFall Rust
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install rsis-cli
+        run: cargo install --git https://github.com/vanything/rsis rsis-cli
+
+      - name: Build release binaries
+        working-directory: VoidFall-rust
+        run: cargo build --release --bin voidfall --bin voidfall-noc --bin majin-service
+
+      - name: Build RSIS installer
+        working-directory: VoidFall-rust
+        env:
+          RSIS_BRANDING_ICON: ${{ github.workspace }}\VoidFall-rust\assets\voidfall.ico
+        run: rsis build installer\voidfall.rsis
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            VoidFall-rust/installer/out/VoidFall-Setup.exe
+            VoidFall-rust/target/release/voidfall.exe
+            VoidFall-rust/target/release/voidfall-noc.exe
+            VoidFall-rust/target/release/majin-service.exe
